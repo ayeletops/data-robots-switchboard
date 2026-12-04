@@ -4,7 +4,7 @@ The current presentation is a real browser application for a touch-enabled Andro
 
 ## Start on this Mac
 
-Double-click the root `Start Switchboard.command` from the project root, or run:
+After cloning, run `chmod +x "Start Switchboard.command"` once if you want to double-click the root launcher. Or run:
 
 ```sh
 python3 code/switchboard-touch/scripts/start-demo.py
