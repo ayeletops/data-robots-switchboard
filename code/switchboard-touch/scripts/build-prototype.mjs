@@ -1,0 +1,21 @@
+import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
+import {stripTypeScriptTypes} from 'node:module';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=p=>readFileSync(path.join(root,p),'utf8');
+const strip=p=>stripTypeScriptTypes(read(p),{mode:'strip'});
+const engine=strip('lib/switchboard.ts');
+writeFileSync(path.join(root,'public/engine.js'),engine);
+writeFileSync(path.join(root,'public/classification.js'),strip('lib/news-feeds.ts'));
+const namespace=(source,exports)=>`(()=>{\n${source.replace(/^export\s+(?=(?:async\s+)?(?:function|const|let|class))/gm,'')}\nreturn {${exports}};\n})()`;
+const News=namespace(strip('lib/news-feeds.ts'),'FEEDS,OUTLETS,loadFeeds');
+const Voice=namespace(strip('app/api/voice/route.ts'),'voiceHealth,handleVoice,handleVoices');
+const assets={};
+for(const [name,type] of [['index.html','text/html; charset=utf-8'],['switchboard.css','text/css; charset=utf-8'],['switchboard.js','text/javascript; charset=utf-8'],['engine.js','text/javascript; charset=utf-8'],['classification.js','text/javascript; charset=utf-8'],['outlets.js','text/javascript; charset=utf-8'],['board-view.js','text/javascript; charset=utf-8'],['notification-sound.js','text/javascript; charset=utf-8'],['operator-panel.css','text/css; charset=utf-8'],['narrator-panel.js','text/javascript; charset=utf-8'],['narrator-panel.css','text/css; charset=utf-8']])assets['/'+name]={body:read('public/'+name),type};
+const worker=`// Built from project sources by scripts/build-prototype.mjs.\nconst News=${News};\nconst Voice=${Voice};\nconst assets=${JSON.stringify(assets)};\nexport default {async fetch(request,env){\nconst url=new URL(request.url);\nif(url.pathname==='/api/health'&&request.method==='GET')return Response.json({voice:Voice.voiceHealth(env),feeds:News.FEEDS.map(({id,name})=>({id,name})),outlets:News.OUTLETS},{headers:{'Cache-Control':'no-store'}});\nif(url.pathname==='/api/voices'&&request.method==='GET')return Voice.handleVoices(request,env);\nif(url.pathname==='/api/voice'&&request.method==='POST')return Voice.handleVoice(request,env);\nif(url.pathname==='/api/feeds'&&request.method==='GET'){const requested=url.searchParams.get('sources');const ids=requested===null?News.FEEDS.map(f=>f.id):requested.split(',').map(id=>id.trim()).filter(Boolean);if(!ids.length||ids.some(id=>!News.OUTLETS.some(f=>f.id===id)))return Response.json({error:'Unknown feed source'},{status:400});try{const result=await News.loadFeeds([...new Set(ids)]);return Response.json(result,{status:result.sources.some(source=>source.ok)?200:502,headers:{'Cache-Control':'no-store'}});}catch{return Response.json({error:'Feed service unavailable'},{status:502});}}\nconst asset=assets[url.pathname==='/'?'/index.html':url.pathname];if(!asset||request.method!=='GET')return new Response('Not found',{status:404});\nreturn new Response(asset.body,{headers:{'Content-Type':asset.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'}});\n}};\n`;
+mkdirSync(path.join(root,'dist/server'),{recursive:true});mkdirSync(path.join(root,'dist/.openai'),{recursive:true});
+writeFileSync(path.join(root,'dist/server/index.js'),worker);
+if(existsSync(path.join(root,'.openai/hosting.json')))writeFileSync(path.join(root,'dist/.openai/hosting.json'),read('.openai/hosting.json')); 
+console.log(JSON.stringify({built:true,engine:true,assets:Object.keys(assets),workerBytes:Buffer.byteLength(worker)}));
