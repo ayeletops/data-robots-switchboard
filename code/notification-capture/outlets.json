@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-04",
+  "selectionStatus": "The user selected exactly these seven outlets.",
+  "verificationScope": "Current official Google Play app identity only; a package allowlist is not evidence of installation, alert delivery, or complete publisher-push coverage.",
+  "outlets": [
+    {
+      "id": "ynet",
+      "name": "ynet",
+      "packageId": "com.goldtouch.ynet",
+      "storeTitle": "ynet",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.goldtouch.ynet",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false
+    },
+    {
+      "id": "n12",
+      "name": "N12",
+      "packageId": "com.channel2.mobile.ui",
+      "storeTitle": "דיווחים ומבזקים בזמן אמת | N12",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.channel2.mobile.ui",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false
+    },
+    {
+      "id": "haaretz",
+      "name": "Haaretz",
+      "packageId": "com.haaretz",
+      "storeTitle": "הארץ - Haaretz",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.haaretz",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false
+    },
+    {
+      "id": "walla",
+      "name": "Walla",
+      "packageId": "com.walla",
+      "storeTitle": "וואלה",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.walla",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false
+    },
+    {
+      "id": "maariv",
+      "name": "Maariv",
+      "packageId": "com.globalbit.maariv.app",
+      "storeTitle": "מעריב חדשות - האפליקציה הרשמית",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.globalbit.maariv.app",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false
+    },
+    {
+      "id": "channel14",
+      "name": "Channel 14",
+      "packageId": "com.gaiamobile.channel20",
+      "storeTitle": "C14 החדשות של ישראל | ערוץ 14",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.gaiamobile.channel20",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false
+    },
+    {
+      "id": "channel13",
+      "name": "Channel 13",
+      "packageId": "com.applicaster.iReshet",
+      "storeTitle": "רשת 13+ צפייה בכל תוכניות רשת",
+      "officialStoreUrl": "https://play.google.com/store/apps/details?id=com.applicaster.iReshet",
+      "officialDeveloperUrl": "https://play.google.com/store/apps/developer?id=%D7%A8%D7%A9%D7%AA+13",
+      "identityVerified": true,
+      "publisherPushDeviceTested": false,
+      "caveat": "This currently listed official Reshet 13+ app emphasizes streaming/entertainment. News-push capability is not established. The historical com.news13 listing was inaccessible and is not silently substituted or claimed connected."
+    }
+  ]
+}
