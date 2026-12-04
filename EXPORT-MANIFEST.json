@@ -1,0 +1,355 @@
+{
+  "snapshotDate": "2026-12-04",
+  "sourceCommit": "9cd3ff66941625d0f48a38ac16716ce11235cc9e",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 404,
+      "sha256": "9e5bff6da0e6475829bb9185a3c29d4b38636169e17662cdd52901b9be839c60"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 1742,
+      "sha256": "ade7c395055839bdfa4f3c42f405dd24907e616dd29baedf0c538c3b126ceaf3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4427,
+      "sha256": "c42db9afb6fe8846b171d81203ead4587062a07808d52bfdf8c05486b569b364"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 477,
+      "sha256": "4318cd120d4ee3366cd9baf6eb99ca06e5cd74f15366f6738a03e72845eed9c3"
+    },
+    {
+      "path": "Start Switchboard.command",
+      "bytes": 103,
+      "sha256": "cbd984284eb5669b2fd4b11689d5e36ec4114e2fe8942a2f4abe63827dd9ac79"
+    },
+    {
+      "path": "code/notification-capture/README.md",
+      "bytes": 13715,
+      "sha256": "16841df0c22dca8eaab0f05c48cfb9ad1d80eec9533731a1db7888d0cf19cc53"
+    },
+    {
+      "path": "code/notification-capture/android/AndroidManifest.xml",
+      "bytes": 1235,
+      "sha256": "f79e7f515d11bb2d6b0b40e6c180b28dca54676ae9e4aa4dc8cdeb474ce46295"
+    },
+    {
+      "path": "code/notification-capture/android/src/org/datarobots/capture/CaptureService.java",
+      "bytes": 6233,
+      "sha256": "ecbf8862d66455f16956a42087535be0bef4fa5efff33706f240816e13f23e72"
+    },
+    {
+      "path": "code/notification-capture/android/src/org/datarobots/capture/CaptureStore.java",
+      "bytes": 2383,
+      "sha256": "2b530f422eed457663f7ef9f8a2909f7de97d2e05051b3a14845eb0c7c5b4c37"
+    },
+    {
+      "path": "code/notification-capture/android/src/org/datarobots/capture/MainActivity.java",
+      "bytes": 8365,
+      "sha256": "deaf54d289752160ae20ea1e6b2f6aa1272d616583996e95bcaa42d0852960a0"
+    },
+    {
+      "path": "code/notification-capture/bridge.py",
+      "bytes": 17218,
+      "sha256": "aad113b48c0663bf1487d7387a6ec60f88590afa8ea28cd14f868184e044f486"
+    },
+    {
+      "path": "code/notification-capture/build_android.py",
+      "bytes": 3480,
+      "sha256": "c033abb1ede7b301ac7263ea5d9dcff0a451dd3a8ec19561ba926636087eb75a"
+    },
+    {
+      "path": "code/notification-capture/configure_emulator.py",
+      "bytes": 2325,
+      "sha256": "7ec27fb33fc40912dd5296f14e7c69b9654847727ff1078a30ff45f003e70afc"
+    },
+    {
+      "path": "code/notification-capture/install_sdk.py",
+      "bytes": 4595,
+      "sha256": "81527d558d57e40aac1b788db82bae6e6e628d0843c8acddeaa066820270ea04"
+    },
+    {
+      "path": "code/notification-capture/outlets.json",
+      "bytes": 2960,
+      "sha256": "21a855a651e98b52954877cbc3ef38e3be294bb1628f2c2ed650ac1880d6541e"
+    },
+    {
+      "path": "code/notification-capture/test_bridge.py",
+      "bytes": 7057,
+      "sha256": "f1b5b3b6fc5a230fbdeb98815eae144dbc701e44b655fa1cc4884c6d963e48e8"
+    },
+    {
+      "path": "code/notification-capture/test_emulator.py",
+      "bytes": 5416,
+      "sha256": "01c792548b99827856c542f13da7959c23d24a3b50e5aa8b79c8afda53dd8af3"
+    },
+    {
+      "path": "code/switchboard/controller-patch/README.md",
+      "bytes": 10858,
+      "sha256": "243f5fb02b6aa7e9a9239dbf80ff4a7c516f10e4aa7fc57edf67379cc8221c6c"
+    },
+    {
+      "path": "code/switchboard/controller-patch/controller-patch.ino",
+      "bytes": 4749,
+      "sha256": "6b5112325fcc58267a7b403d8effb108bc77a3b6bfe48300f48c6fd0ab39ec4c"
+    },
+    {
+      "path": "code/switchboard/controller-patch/tests/Arduino.h",
+      "bytes": 1206,
+      "sha256": "b485f0620a25063f4ff419b8d47f3b7e56722a14a8cc85bba603db9a3fed1bb9"
+    },
+    {
+      "path": "code/switchboard/controller-patch/tests/check.cpp",
+      "bytes": 4310,
+      "sha256": "2d46dc86b83e700069df8cf7a942f550da270685c3317e8d6f10ee53ebc0c3c1"
+    },
+    {
+      "path": "code/switchboard-touch/.env.example",
+      "bytes": 307,
+      "sha256": "6efa224da00da6d1e67a8ae88312a195d8fa2a6bc4e9933758ccc1f100852c65"
+    },
+    {
+      "path": "code/switchboard-touch/.gitignore",
+      "bytes": 628,
+      "sha256": "41c617d3b14264ac12247720804c9518501ddc56b027c4b9d658886de9b41542"
+    },
+    {
+      "path": "code/switchboard-touch/README.md",
+      "bytes": 9503,
+      "sha256": "c12fa5bb6f329f5f4208d720cf67761ad2b45ddb1a30535636aeb05534f93f57"
+    },
+    {
+      "path": "code/switchboard-touch/app/api/feeds/route.ts",
+      "bytes": 697,
+      "sha256": "add33fb5a63cac523f7dd271636e0202e2595fe971ca9ef4a328c7cae483d756"
+    },
+    {
+      "path": "code/switchboard-touch/app/api/health/route.ts",
+      "bytes": 591,
+      "sha256": "2be56f5f70a8081e65725432a9b4bc7c2cc0995aaf41ef8a59f8f763a88e8f38"
+    },
+    {
+      "path": "code/switchboard-touch/app/api/voice/route.ts",
+      "bytes": 12411,
+      "sha256": "c4efab7820bc6695e8baee09995203bbc8056c7c52c8a05c7bb96d5a5143ff1b"
+    },
+    {
+      "path": "code/switchboard-touch/app/api/voices/route.ts",
+      "bytes": 175,
+      "sha256": "4ac503fda8501d473146f4b9206babd3a3108790514fe633cbeeaa452cdd10fb"
+    },
+    {
+      "path": "code/switchboard-touch/lib/news-feeds.ts",
+      "bytes": 15635,
+      "sha256": "9c2718324d9d276fa907e7d9ad188d0c64dc06398861f20095b0f49cb8b0ed45"
+    },
+    {
+      "path": "code/switchboard-touch/lib/switchboard.ts",
+      "bytes": 16870,
+      "sha256": "314ce95f07673f96fb28b91270a9d1bfd159dcfae6accc86455b7a0bc6dad55c"
+    },
+    {
+      "path": "code/switchboard-touch/package.json",
+      "bytes": 355,
+      "sha256": "8155858bec105900a59bff1761fa3fae1e0a672017d45023c2623b81b0e9a83e"
+    },
+    {
+      "path": "code/switchboard-touch/public/board-view.js",
+      "bytes": 2528,
+      "sha256": "c99eecd89282e24eda3ae10025934a59d3cb2148797544a862cf736d48a37cf7"
+    },
+    {
+      "path": "code/switchboard-touch/public/classification.js",
+      "bytes": 15635,
+      "sha256": "174696894f13b280f9df644d85cc364d0a8b7725b91c4f13038e008bd48fa386"
+    },
+    {
+      "path": "code/switchboard-touch/public/engine.js",
+      "bytes": 16870,
+      "sha256": "fbe37c711b806ed2de85517e539ed72421d2b3fa23c43736f753063e087d8d60"
+    },
+    {
+      "path": "code/switchboard-touch/public/favicon.svg",
+      "bytes": 712,
+      "sha256": "e6d2e59b7b5bbb0342e0fb496dfc262decbfe4426bbb7b047aec8d467d1dc6f7"
+    },
+    {
+      "path": "code/switchboard-touch/public/index.html",
+      "bytes": 11954,
+      "sha256": "fac1a3387e9988243ef7e5308b843a60afe987f91a3e041f23f91cce150d4ab5"
+    },
+    {
+      "path": "code/switchboard-touch/public/narrator-panel.css",
+      "bytes": 4394,
+      "sha256": "90ba4daa31efbc57bf6bd541315b2e2028e9cd293f3bb7d02cd8e57b9363928d"
+    },
+    {
+      "path": "code/switchboard-touch/public/narrator-panel.js",
+      "bytes": 8911,
+      "sha256": "e9574e186b7614e55434136a4182e32cf7b495ca9aa87c001d34af96ff4e8a3d"
+    },
+    {
+      "path": "code/switchboard-touch/public/notification-sound.js",
+      "bytes": 3898,
+      "sha256": "da7b67dd30aaca35422d58dab65466627fe09e71f59afc2908b3fe2941da2894"
+    },
+    {
+      "path": "code/switchboard-touch/public/operator-panel.css",
+      "bytes": 22010,
+      "sha256": "f0b0d92e4234cc0c761ee688b6e82ecd0f75d2158885c212f17be2d4e78fa353"
+    },
+    {
+      "path": "code/switchboard-touch/public/outlets.js",
+      "bytes": 4011,
+      "sha256": "71eb69054f1cd44b93231c1a856ab4511b2aea165c995e53d6c9859968c33e42"
+    },
+    {
+      "path": "code/switchboard-touch/public/switchboard.css",
+      "bytes": 16353,
+      "sha256": "6aa214b93c60a8ddb82511dad0301a84313b3ec31a228ab3d1831b67024f86b4"
+    },
+    {
+      "path": "code/switchboard-touch/public/switchboard.js",
+      "bytes": 46758,
+      "sha256": "76f5efd12d21e71773a5c6573d7cc1883c2018f892fc5221a6d95a1f34854b1c"
+    },
+    {
+      "path": "code/switchboard-touch/scripts/build-prototype.mjs",
+      "bytes": 3579,
+      "sha256": "4dc3e95c8fc28420eb89b97d86064f6e8d78846f3fb85e93a9c2a0b46b129a9d"
+    },
+    {
+      "path": "code/switchboard-touch/scripts/dev.mjs",
+      "bytes": 10061,
+      "sha256": "74db1ee527af1fb6a07b6a870eb935c379e3a920c7d039108f6b7dcb17d3f54d"
+    },
+    {
+      "path": "code/switchboard-touch/scripts/export-alert-preview.mjs",
+      "bytes": 1612,
+      "sha256": "dfb8cc2b7f12fd72ea0e3122da6932ad44b20303b731a8f226ecc3d34e724c31"
+    },
+    {
+      "path": "code/switchboard-touch/scripts/record-feeds.py",
+      "bytes": 12631,
+      "sha256": "5d8c9debf0c52e8c4141f3232e6949d93ec9e550b362c47635b623f1a475a4dc"
+    },
+    {
+      "path": "code/switchboard-touch/scripts/start-demo.py",
+      "bytes": 1935,
+      "sha256": "285ec2efdc3e3ee27c7f8ad194e85439d550dd96c399e32dda031d22bc5893e3"
+    },
+    {
+      "path": "code/switchboard-touch/tests/board-view.test.mjs",
+      "bytes": 2366,
+      "sha256": "aa532c4576aa3e6673deeff5b610bf84324cf282427dbe528113062aae283ee9"
+    },
+    {
+      "path": "code/switchboard-touch/tests/engine.test.mjs",
+      "bytes": 11255,
+      "sha256": "ac6f95a34099c4cce74543852b3fe9686d503fe2e27ef682b69d358dd909bb11"
+    },
+    {
+      "path": "code/switchboard-touch/tests/feed.test.mjs",
+      "bytes": 9052,
+      "sha256": "7974950607643ec1d7b3d73dd7dd256cfdc952ef320e1c2bb95b5ef3bb541e3e"
+    },
+    {
+      "path": "code/switchboard-touch/tests/integration.test.mjs",
+      "bytes": 8331,
+      "sha256": "1b6855b43536f9a95fec3f2a9a20269606c05ba779bee75f6a4152774e1ad093"
+    },
+    {
+      "path": "code/switchboard-touch/tests/narrator-integration.test.mjs",
+      "bytes": 3815,
+      "sha256": "85833cd66381f5596fa62778541b17d0f4e7599e555f04fffd973e0cb7d62213"
+    },
+    {
+      "path": "code/switchboard-touch/tests/narrators.test.mjs",
+      "bytes": 4737,
+      "sha256": "5a73b013b554d4266aa11dd468680981ffe5dc1fa795a292d3fbe260aba547d2"
+    },
+    {
+      "path": "code/switchboard-touch/tests/notification-sound.test.mjs",
+      "bytes": 4210,
+      "sha256": "737456374d0e190ad45d401c954583c7279f8a8c24f13540427906f5099b566e"
+    },
+    {
+      "path": "code/switchboard-touch/tests/reset.test.mjs",
+      "bytes": 2474,
+      "sha256": "d92d7ff60d4b5d9fb365b78be9da15536dc183f778f873182cf9cee8091857fd"
+    },
+    {
+      "path": "code/switchboard-touch/tests/test_recorder.py",
+      "bytes": 5469,
+      "sha256": "a4995a821375310fe6ce0427d10e4f4e26b7da7f6d37bc2ce9af2aa6792c2f91"
+    },
+    {
+      "path": "docs/DESIGNER-HANDOFF.md",
+      "bytes": 4025,
+      "sha256": "add3cea4b4f26098f2aa1b693fa733fed2ed038231d9c93727ef7929c3b538ce"
+    },
+    {
+      "path": "docs/FEED-CHECK.md",
+      "bytes": 2556,
+      "sha256": "b124a3b4441486f1d9ddd4969a2eb2e04d72458fbfcda803d2604d0b69f24797"
+    },
+    {
+      "path": "docs/PROJECT-PLAN.md",
+      "bytes": 3345,
+      "sha256": "b7b642e8a70c8105998bd12083b374a7a539c5719ce4c118ca297448a02b5732"
+    },
+    {
+      "path": "outputs/switchboard-demo/headphone-cord-preview.jpg",
+      "bytes": 101965,
+      "sha256": "19388b861ca0d999dfc85324cd8c6740b39353ad948793997b34db4b95bde7f0"
+    },
+    {
+      "path": "outputs/switchboard-demo/radar-alerts-preview.wav",
+      "bytes": 773560,
+      "sha256": "b19cd696d567fb11b4f26eda629358e8e57fb51bfe377aa558dee1b585abbde7"
+    },
+    {
+      "path": "package.json",
+      "bytes": 579,
+      "sha256": "ab0dadee49ce5b1eb6fe5a7510fff981425540d53ae5f4e9a065c05cb85e8634"
+    },
+    {
+      "path": "references/visual/README.md",
+      "bytes": 622,
+      "sha256": "9f224763a8cdcba0fc11b59e699e854e4f2a071189a88fdfb01691dd51c4194d"
+    },
+    {
+      "path": "references/visual/analogue-needle-gauges-reference.png",
+      "bytes": 544268,
+      "sha256": "a4792056a47900e0e397f4488cb86d4a01cc5187d7f4bb0dbf0783b9d76fd124"
+    },
+    {
+      "path": "references/visual/industrial-panel-indicator-lamps-reference.png",
+      "bytes": 1720827,
+      "sha256": "6d74c6574b14dd1963759f77852e4b750926f546f0676aacfe945849251fb495"
+    },
+    {
+      "path": "references/visual/telephone-exchange-jacks-reference.png",
+      "bytes": 803355,
+      "sha256": "fcf78d6567afa34350f04f74793816129d01edb2fd99f70d124e9d5f387fe2e6"
+    }
+  ],
+  "excluded": [
+    "credentials",
+    "local event/session archives",
+    "raw feed recordings",
+    "runtime caches",
+    "SDKs",
+    "signing keys",
+    "hosting account binding",
+    "source Git history"
+  ],
+  "portableChanges": [
+    "optional hosting manifest in build script",
+    "current designer handoff and root launcher"
+  ]
+}

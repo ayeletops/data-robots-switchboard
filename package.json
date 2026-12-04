@@ -1,0 +1,17 @@
+{
+  "name": "data-robots-switchboard-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node code/switchboard-touch/scripts/dev.mjs",
+    "demo": "python3 code/switchboard-touch/scripts/start-demo.py",
+    "build": "npm --prefix code/switchboard-touch run build",
+    "test": "npm --prefix code/switchboard-touch test",
+    "test:recorder": "python3 code/switchboard-touch/tests/test_recorder.py",
+    "preview:sounds": "node code/switchboard-touch/scripts/export-alert-preview.mjs"
+  }
+}
