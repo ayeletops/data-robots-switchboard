@@ -14,7 +14,7 @@ Requires **Node.js 24+**, **Python 3.9+**, and a browser. No application npm/pip
 npm run demo
 ```
 
-Open **http://127.0.0.1:8766/**. Keep the launcher running. You can also double-click **Start Switchboard.command**. Setup → Test Hebrew voice → Begin listening. Rehearsal uses invented examples; Live RSS uses published headlines.
+Open **http://127.0.0.1:8766/**. Keep the launcher running. For the Mac shortcut, run `chmod +x "Start Switchboard.command"` once after cloning, then double-click **Start Switchboard.command**. Setup → Test Hebrew voice → Begin listening. Rehearsal uses invented examples; Live RSS uses published headlines.
 
 On another OS, `npm run dev` serves the UI at http://127.0.0.1:5173; narration needs a Hebrew browser voice or a configured ElevenLabs account. Sound-code previews work without a narrator key. The Mac-specific Carmit service requires macOS.
 

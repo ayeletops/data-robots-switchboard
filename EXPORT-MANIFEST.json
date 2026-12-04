@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 4427,
-      "sha256": "c42db9afb6fe8846b171d81203ead4587062a07808d52bfdf8c05486b569b364"
+      "bytes": 4504,
+      "sha256": "da87a6b0f9e40701875095d1775f62fc52e09afca4871df42baed27cbd665304"
     },
     {
       "path": "README.txt",
@@ -119,8 +119,8 @@
     },
     {
       "path": "code/switchboard-touch/README.md",
-      "bytes": 9503,
-      "sha256": "c12fa5bb6f329f5f4208d720cf67761ad2b45ddb1a30535636aeb05534f93f57"
+      "bytes": 9540,
+      "sha256": "bbb8b0e1daa53b763cd01e4311ceebbba38e105ed3a05976ab62e206374d386b"
     },
     {
       "path": "code/switchboard-touch/app/api/feeds/route.ts",
