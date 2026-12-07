@@ -1,6 +1,6 @@
 # PDR — System design and analysis tools
 
-Working implementation, 7 December 2026. Latest user decisions: recorded acoustic instruments, touchscreen only, continuous press to listen. These supersede the headphone/drag interaction and oscillator alerts. The current app is on the local `feature/operator-console` branch. The design is a reviewable prototype; the exact codebook and instrument timbres are editable choices.
+Working implementation, 7 December 2026. Latest user decisions: recorded acoustic instruments, touchscreen only, direct press to listen without an operator shift. These supersede the headphone/drag interaction, oscillator alerts and explicit shift control. Legacy shift data remains readable in archived records. The current app is on the local `feature/operator-console` branch. The design is a reviewable prototype; the exact codebook and instrument timbres are editable choices.
 
 ## Layers and their tools
 
@@ -12,7 +12,7 @@ Working implementation, 7 December 2026. Latest user decisions: recorded acousti
 | Related-topic analysis | Independent Hebrew/English regular-expression rules in `analyzeTopics`; generated into browser `classification.js` | Available headline/summary → several related-topic IDs with method `transparent-keyword-multitag-v1` | Transparent keyword estimates. Negation, ambiguous names, incomplete headlines and context can produce mistakes; no numerical confidence is invented |
 | Source identity / spatial code | Editable `public/codebook.js`, dated `outlets.js` generated from the TypeScript registry | Exact source IDs/names and known app packages → one of 26 fixed source zones | Identity rather than editorial priority; two or three sockets per zone |
 | Queue / availability | Pure TypeScript state machine in `lib/switchboard.ts`, generated as `public/engine.js` | Received → preparing → queued → offered → playing → heard/interrupted/expired/error | FIFO among eligible ready items within source zones. New items do not evict offered ones. Response clock starts at offer; playing audio is protected |
-| Operator shifts | Pure `public/operator-state.js` | Shift start/end plus item events → anonymous shift records and event attribution | A new shift inherits the ongoing board. Unattended events are separate. Heard means successful playback completion, not comprehension |
+| Legacy operator shifts | Pure `public/operator-state.js` | Archived shift start/end plus item events → preserved shift records and event attribution | New activity does not require or create shifts; existing archives retain their original shift data |
 | Musical note assignment | Deterministic `noteForArrival` in `public/codebook.js` | Unique intake ordinal → C4 D4 E4 G4 A4 C5 D5 E5 G5 A5 for pitched instruments; an independent recurring item rhythm | Arrival-order musical sequence. Retries, source revisions and repeated reminders retain the original item's note; a new shift does not restart it |
 | Category instrument | `public/musical-sound.js`, Web Audio `AudioBufferSourceNode`, `decodeAudioData`, gain envelopes and a notification compressor | Publisher primary category → locally bundled acoustic recording | 18 CC0 VCSL recordings, 15 instrument identities. Pitched instruments use nearest-anchor transposition; unpitched percussion stays at recorded pitch; every item has an independent repeating rhythm. Unknown category uses claves. No oscillator/beep fallback |
 | Continuous press to listen | Pointer capture and keyboard handlers in `public/console.js`; existing connect/disconnect/finish state transitions | Held button → headline playback; release/cancellation/focus loss → interruption | No headphone mechanism. Only successful completion while held counts as heard. Early release clears the item rather than pausing or requeuing it |
@@ -35,20 +35,20 @@ The working vocabulary has the user's ten categories, plus four clearly marked p
 
 ## Timing and recording boundaries
 
-The new face defaults to 52 sockets and a 60-second offer window; Setup supports 78 sockets and 30 seconds. These are implementation settings for review, not claims that the final exhibition values were selected.
+The new face defaults to 52 sockets and a 30-second offer window; Setup supports 78 sockets with the same window. These are implementation settings for review, not claims that the final exhibition values were selected.
 
-RSS polls establish a baseline, excluding old headlines unless the operator explicitly includes a labelled startup backlog. Newly observed entries in a poll are ordered by supplied publication time before ingestion. The musical ordinal therefore records this client's intake order; it does not establish a perfect real-time chronology across publishers. Rehearsal fixtures and imported recordings retain their synthetic/replay provenance.
+RSS polls establish a baseline, excluding old headlines unless Setup explicitly includes a labelled startup backlog. Newly observed entries in a poll are ordered by supplied publication time before ingestion. The musical ordinal therefore records this client's intake order; it does not establish a perfect real-time chronology across publishers. Rehearsal fixtures and imported recordings retain their synthetic/replay provenance.
 
-All received items enter the archive before preparation. Infrastructure errors remain errors, not visitor misses. Global archives survive new shifts. Each transition records its operator association or unattended state. Receiving, offering and hearing an item can happen in different shifts.
+All received items enter the archive before preparation. Infrastructure errors remain errors, not visitor misses. Global archives survive stream changes. New transitions are not grouped by shift; imported or earlier archived records keep their existing operator associations.
 
-The gallery-only navigation revision was rolled back at the user's request and preserved under ignored `work/revisions/`. The current version keeps visible Board / Manual / Log navigation and input selection in Setup. Subsequent user instructions replace the headphone mechanism with hold-to-listen touch buttons and recorded instruments. A square Stop control now stops the current headline. A front-panel Live/Demo selector from the saved revision is not shipped.
+The gallery-only navigation revision was rolled back at the user's request and preserved under ignored `work/revisions/`. The current version keeps visible Board / Manual / Log navigation and input selection in Setup. Subsequent user instructions replace the headphone mechanism with direct press-and-hold touch buttons and recorded instruments; a separate shift control is not required. A square Stop control now stops the current headline. A front-panel Live/Demo selector from the saved revision is not shipped.
 
 ## Files a designer is likely to edit
 
 - `code/switchboard-touch/public/console.css`: geometry, material, colors and responsive layout.
 - `code/switchboard-touch/public/codebook.js`: topic colors, source lookup, musical scale and instrument assignments.
 - `code/switchboard-touch/public/index.html`: page and manual structure.
-- `code/switchboard-touch/public/console.js`: live interaction, manual drawing, news log and operator controls.
+- `code/switchboard-touch/public/console.js`: direct live interaction, manual drawing and event log.
 - `code/switchboard-touch/public/musical-sound.js`: recorded acoustic sampler, pitch transposition, per-item voice cancellation and instrument playback.
 - `code/switchboard-touch/public/item-signal.js`: each item’s stable repeating rhythm, synchronized light pulses and rehearsal shuffle bags.
 - `code/switchboard-touch/lib/news-feeds.ts`: source registry and analysis rules.
@@ -79,7 +79,7 @@ The exporter checks for real audio frames and refuses to claim empty speech file
 
 ## Verification and limits
 
-The restored implementation builds and all 82 application tests and six recorder tests pass. New checks cover fixed zones and queue promotion, shift inheritance/unattended attribution, note stability, primary-versus-related provenance, 78-socket restore, interruption handling, CSV protection and real frames in every bundled speech file. Browser inspection confirmed operator start, a 180 ms release logged Interrupted, complete 5.5-second pointer and 6-second keyboard holds logged Heard in full, a changing rehearsal, and the matching manual. The test archive showed two heard items and a separate interrupted item. Automated audio checks validate all sample checksums and nonempty PCM data, piano transposition, drum pitch preservation, load-failure retry, 78 distinct rhythms, stable rhythm preservation across revisions, shuffle-bag coverage, rehearsal reload continuation and late completion after release.
+At an earlier validation point, the restored implementation passed 82 application tests and six recorder tests. That browser check exercised shift-based interactions; the current design removes the shift control and permits direct listening, while retaining legacy shift records for archives. Focused regression tests cover 30-second deadlines and direct connections without shift attribution. The notification blink now runs as a CSS animation independent of the board refresh loop: 300 ms per cycle with a 30 ms dark phase; reduced-motion users see steady tiles. Node.js is unavailable in the current environment, so the updated suite could not be rerun. The earlier checks also covered fixed zones and queue promotion, note stability, primary-versus-related provenance, 78-socket restore, interruption handling, CSV protection, bundled speech audio, and rehearsal behavior.
 
 The most recent user-directed layout restoration keeps visible board/manual/log navigation, verified in the browser. The user subsequently authorized pushing this restored version for designer collaboration.
 

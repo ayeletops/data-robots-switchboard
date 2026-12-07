@@ -4,9 +4,9 @@ Current direction, 7 December 2026. This revision implements the user's latest d
 
 ## The experience
 
-A crowded, text-free listening board gives a gallery visitor many simultaneous demands on their attention. The visitor takes an anonymous shift, then chooses which illuminated button to hold. A headline plays only while that button is held. Other incoming signals continue. Listening costs time and sustained physical attention; the board keeps receiving news across shifts.
+A crowded, text-free listening board gives a gallery visitor many simultaneous demands on their attention. The visitor presses and holds any blinking notification tile to listen; no operator shift is required. A headline plays only while that button is held. Other incoming signals continue. Listening costs time and sustained physical attention; the board keeps receiving news.
 
-Use a frameless pixel-inspired instrument panel with a black field and crisp square geometry. Keep socket rings and sidebar instrument markings; remove the outer frame, zone separators, and top/bottom rulers. Each signal has one 92%-black (`#141414`) circular touch button without an outline at rest, surrounded by 15 92%-black square or horizontal rectangular subcategory pixels. Pixels fill their assigned grid cells, touching at edges without overlapping. On every call pulse, the main button flashes its main-category color and morphs into a square; active subcategory pixels flash their own subcategory colors instead. A small white center mark shows which item is playing. Preserve the outlet layout and category-color assignments. There is no simulated lead, jack, patching gesture or headphone-based interaction.
+Use a frameless pixel-inspired instrument panel with a black field and crisp square geometry. Keep socket rings and sidebar instrument markings; remove the outer frame, zone separators, and top/bottom rulers. Each signal has one 92%-black (`#141414`) circular touch button without an outline at rest, surrounded by 15 92%-black square or horizontal rectangular subcategory pixels. Pixels fill their assigned grid cells, touching at edges without overlapping. On every call pulse, the main button flashes its main-category color and morphs into a square; active subcategory pixels flash their own subcategory colors instead. While held for listening, the category-colored square and active subcategory pixels remain visible without a center play icon or border. Preserve the outlet layout and category-color assignments. There is no simulated lead, jack, patching gesture or headphone-based interaction.
 
 The main face has no visible topic or outlet text. Source identity comes from stable position. The central control morphs between circle and square with the signal; fixed pixel positions identify detected related topics. Sound reinforces the primary category. The readable Manual and Log are available for teaching and explanation. The current restored navigation exposes all three views; do not silently reintroduce the rolled-back gallery-only layout.
 
@@ -20,14 +20,13 @@ The page and instrument background, main button and idle subcategory pixels are 
 
 ## Press to listen
 
-1. Use the person-shaped operator control to start a shift. Its dedicated duty light stays on.
-2. Press and keep holding a calling button. Its own reminder stops as the prepared headline plays.
-3. Release to stop immediately. Release before completion records **Interrupted**, clears that button and allows a waiting item from that source to take its place. It does not pause or requeue the interrupted item.
+1. A pending notification's large square and related pixels blink together in the same socket for up to 30 seconds.
+2. Press and keep holding any calling tile. Its own flicker stops as the prepared headline plays; other calls continue.
+3. Release to stop immediately. Release before completion records **Interrupted**, clears that tile and allows a waiting item from that source to take its place. It does not pause or requeue the interrupted item.
 4. Only natural playback completion while held records **Heard in full**. Holding after completion does not automatically start a replacement item.
 5. The square **Stop** control stops current headline playback. Touch cancellation, loss of pointer capture, focus loss or hiding the page also stop an unfinished hold.
-6. End the shift with the operator control. The queue and ongoing intake continue for the next visitor. The ended shift can be reviewed in the log.
 
-A mouse hold and a held Space/Enter key on a focused button provide equivalents during development. A short tap is a short attempt, never a command to play a whole headline. The final touch display still needs field testing, especially long presses, accidental release and touch target size.
+A mouse hold and a held Space/Enter key on a focused button provide equivalents during development. A short tap is a short attempt, never a command to play a whole headline. Historical shift records remain in archived logs, but new activity is not grouped by shift. The final touch display still needs field testing, especially long presses, accidental release and touch target size.
 
 ## Recorded instrument codebook
 
@@ -61,7 +60,7 @@ The 18 bundled WAV recordings come from the **Versilian Community Sample Library
 
 ## Time, backlog and record
 
-The current offer window is 60 seconds, with 30 available in Setup. Its countdown starts when prepared audio is offered on the board. Queued items have no response countdown, and new arrivals do not evict existing items. A held, playing headline can finish beyond its offer deadline.
+Pending notification tiles blink in place, with the large square and related pixels flashing together, until pressed by touch or mouse or they expire 30 seconds after being offered. Queued items start their countdown only when offered a socket; new arrivals do not evict existing items. A held, playing headline can finish beyond its offer deadline.
 
 The backlog gauge measures prepared items waiting off the board, from zero to 52; its upper marker means the scale is exceeded. The other gauge remains reserved: no invented urgency or importance score is implemented.
 
