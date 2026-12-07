@@ -70,7 +70,7 @@
 .instrument{box-shadow:none}
 .socket.playing .touch-target:after{display:none}
 @keyframes notification-flicker{0%,89.99%{opacity:1}90%,100%{opacity:0}}
-.socket.available .socket-assembly{animation:notification-flicker 300ms steps(1,end) infinite}
+.socket.available .socket-assembly{animation:notification-flicker 350ms steps(1,end) infinite}
 @media(prefers-reduced-motion:reduce){.socket.available .socket-assembly{animation:none}}
 .signal-rail:after,.screw{display:none}
 .signal-rail i{border:0}
@@ -83,5 +83,17 @@
 @media(max-width:430px){.socket-assembly{width:min(100%,55px)}}
 .stop-button{border-radius:0}
 .instrument-rail{border-left:0}
+.instrument-rail{--ink:#fff;--line:#fff;justify-content:space-evenly;gap:0;color:#fff}
+.instrument-rail button:disabled{opacity:1}
+.instrument-rail button:focus-visible{outline-color:#fff}
+.backlog-counter{display:grid;place-items:center;flex:0 0 auto;width:48px;height:116px;border:1px solid #fff;background:transparent}
+.backlog-bars{display:grid;grid-template-rows:repeat(12,minmax(0,1fr));justify-items:center;align-items:center;gap:6px;width:40px;height:100px}
+.backlog-bar{display:block;width:calc(100% - 4px);height:var(--bar-thickness);max-height:100%;background:#fff}
+.backlog-bar.filled{width:100%}
+.rail-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
+.reset-button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #fff;border-radius:0;background:none;color:var(--ink)}
+.reset-button svg{width:44px;height:44px}
+.reset-button:hover{background:#ffffff1a}
+@media(max-width:800px){.backlog-counter{flex:0 0 auto;height:116px}.backlog-bars{height:100px}}
 .console-nav button{border:0}
 .socket-diagram{background:none}

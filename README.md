@@ -2,6 +2,8 @@
 
 A dense, text-free touchscreen news board. **Press and continuously hold a blinking notification tile to listen. Release to stop.** Only a headline completed while held counts as heard; an early release is logged as interrupted. No operator shift is required. There is no headphone cord or drag mechanism.
 
+The reset button below Stop archives the current stream in the log and starts a fresh board with the same input settings. Existing records are preserved.
+
 Start with the [designer handoff](docs/DESIGNER-HANDOFF.md) and [PDR: tools and analysis layers](docs/PDR.md).
 
 The prototype has 26 fixed outlet zones and 52 touch buttons (78 optional). The background, main button and idle perimeter pixels rest at 92% black (`#141414`). Each button morphs into a square as it blinks in its socket. Fifteen square or horizontal rectangular subcategory pixels fill their separate layout cells without overlapping. The main square and active subcategory pixels flash together, each in its own category color. The app also has a cumulative news log and a blueprint manual; the square Stop control stops headline playback. Current navigation exposes Board / Manual / Log; input selection is in Setup.

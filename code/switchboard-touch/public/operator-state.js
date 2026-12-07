@@ -1,5 +1,5 @@
 import * as E from './engine.js';
-import {socketLayout,noteForArrival,CODEBOOK_REVISION} from './codebook.js?v=8';
+import {socketLayout,noteForArrival,CODEBOOK_REVISION} from './codebook.js?v=9';
 import {rhythmForItem} from './item-signal.js';
 export {E};
 export function createConsole(now,settings={}){return {version:2,board:E.createSession(now,{socketCount:26*(settings.slots||2),waitingMs:(settings.waiting||30)*1000,socketOutlets:socketLayout(settings.slots||2)}),shifts:[],activeShiftId:null,mode:settings.mode||'simulated',codebookRevision:CODEBOOK_REVISION,sourceMeta:{}};}

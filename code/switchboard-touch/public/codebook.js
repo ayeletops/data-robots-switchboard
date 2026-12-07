@@ -2,9 +2,9 @@ import {OUTLETS} from './outlets.js';
 export {OUTLETS};
 // One editable codebook drives the face, technical manual, log and sound.
 // Topic colors follow the user's supplied swatches; instrument choices remain editable.
-export const CODEBOOK_REVISION='A.6';
+export const CODEBOOK_REVISION='A.7';
 export const TOPICS=[
-  {id:'politics',name:'Politics & government',color:'#100F26',instrument:'piano'},
+  {id:'politics',name:'Politics & government',color:'#2C2D50',instrument:'piano'},
   {id:'local',name:'Local news',color:'#4C92B7',instrument:'woodblock'},
   {id:'world',name:'World news',color:'#A83955',instrument:'harp'},
   {id:'economics',name:'Economics',color:'#465B48',instrument:'harpsichord'},

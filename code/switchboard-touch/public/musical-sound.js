@@ -1,4 +1,4 @@
-import {topic,noteForArrival} from './codebook.js?v=8';
+import {topic,noteForArrival} from './codebook.js?v=9';
 import {rhythmForItem} from './item-signal.js';
 import {INSTRUMENT_SAMPLES} from './instrument-samples.js';
 
