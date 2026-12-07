@@ -16,6 +16,7 @@ export interface RawNotification {
   publisherCategories?: string[];
   relatedTopics?: string[];
   analysisMethod?: string;
+  alertRhythm?: {version: string; cycleMs: number; offsetsMs: number[]};
   title?: string;
   publishedAt?: string;
   url?: string;

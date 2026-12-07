@@ -1,78 +1,45 @@
 # DATA ROBOTS — News Switchboard
 
-## Current working version — 7 December 2026
+A dense, text-free touchscreen news board. **Press and continuously hold an illuminated button to listen. Release to stop.** Only a headline completed while held counts as heard; an early release is logged as interrupted. There is no headphone cord or drag mechanism.
 
-Start with the [PDR and layer/tool map](docs/PDR.md). The restored prototype has 26 fixed outlet zones, 52 sockets (78 optional), a publisher main-category halo, inferred related-topic lamps, pentatonic arrival notes with category instruments, anonymous listener shifts, a cumulative news log, and a blueprint manual.
+Start with the [designer handoff](docs/DESIGNER-HANDOFF.md) and [PDR: tools and analysis layers](docs/PDR.md).
 
-Requires Node.js 24+, Python 3.9+ and a browser; no npm/pip packages need installing. Run:
+The prototype has 26 fixed outlet zones and 52 touch buttons (78 optional), a publisher main-category halo, independently analysed related-topic lights, anonymous listener shifts, a cumulative news log and a blueprint manual. The person control starts/ends a shift; the square Stop control stops headline playback. Current navigation exposes Board / Manual / Log; input selection is in Setup.
+
+Alerts use **recordings of actual acoustic instruments**: piano, drums, harp, marimba and others. Arrival order creates a pentatonic sequence; each item repeats its own stable tone and rhythm, with unpitched percussion retaining its natural pitch. New arrivals add patterns; held or finished items stop calling. Recordings are bundled locally under CC0, with [source provenance and checksums](references/instruments/manifest.json). Use **Manual → Run changing demo** for shuffled arrivals every four seconds, or audition instruments individually. Narrated Hebrew exercise headlines use a separate temporary test voice.
+
+## Run locally
+
+Requires **Node.js 24+**, **Python 3.9+**, and a browser. No npm/pip application packages need installing.
 
 ```sh
 npm run dev -- --port 8810
 ```
 
-Open **http://127.0.0.1:8810/**. Bundled Hebrew rehearsal speech works without an account. Live input selection is in Setup; Board / Manual / Log navigation is visible in this restored version. The gallery-only revision with separate Stop and Live/Demo controls was rolled back at the user's request.
-
-The default offer window is 60 seconds, with 30 seconds available in Setup. Waiting items remain in the backlog; playing items are protected from expiry. Only completed playback counts as heard. Main-category identity comes from publisher metadata; the related-topic layer uses transparent keyword rules. Twelve of 26 outlet brands have dated RSS verification; RSS is distinct from captured app notifications. See the PDR for current limits and test commands.
-
-## Earlier prototype documentation
-
-The following describes the earlier 20-socket interface, preserved at **/legacy.html**, and its optional Mac/Android bridge. Its older geometry, source list and sound code do not describe the current default face. The current PDR supersedes those details.
-
-A touchscreen prototype for a physical news switchboard. Put on headphones, watch incoming lamps, and choose which news to hear by dragging the orange cord to a lit socket or tapping the socket. One cord follows the active socket. More news arrives while you listen.
-
-**Designer: start with [the handoff](docs/DESIGNER-HANDOFF.md).** The narrator and physical fabrication are still in development.
-
-![Current prototype](outputs/switchboard-demo/headphone-cord-preview.jpg)
-
-## Run the demo
-
-Requires **Node.js 24+**, **Python 3.9+**, and a browser. No application npm/pip packages are required. On a Mac with the installed Hebrew Carmit voice:
+Open **http://127.0.0.1:8810/**. Rehearsal audio needs no provider account. Setup also offers Live RSS and the paired Android notification bridge. RSS is distinct from captured app pushes; twelve of the 26 brand positions have dated RSS verification. See the PDR for live narration, bridge requirements and remaining limits.
 
 ```sh
-npm run demo
-```
-
-Open **http://127.0.0.1:8766/**. Keep the launcher running. For the Mac shortcut, run `chmod +x "Start Switchboard.command"` once after cloning, then double-click **Start Switchboard.command**. Setup → Test Hebrew voice → Begin listening. Rehearsal uses invented examples; Live RSS uses published headlines.
-
-On another OS, `npm run dev` serves the UI at http://127.0.0.1:5173; narration needs a Hebrew browser voice or a configured ElevenLabs account. Sound-code previews work without a narrator key. The Mac-specific Carmit service requires macOS.
-
-For the Android touch TV, use the Mac's LAN address on port8766, pair at `/pair`, and keep the Mac awake. Obtain the private pairing code from `/api/local-pairing` in the paired loopback Mac browser. Do not share that code or expose the bridge publicly.
-
-## Current behavior
-
-- Twenty compact sockets (4×5), one narration at a time, single headphone cord.
-- Binary on/off lamps; outlet blink patterns and distinct radar-sound registers; category beep rhythms. No importance ranking.
-- Total received / Heard / Missed, plus a separate FIFO waiting meter. Heard means playback finished. Missed includes expired and interrupted items; logs retain the distinction.
-- Offered items expire after a configurable answer window (default25s; the author's test browser uses90s). Queued items have no timer; playing items cannot expire mid-sentence.
-- Reset clears the board and preserves browser session logs, exportable as JSON/CSV.
-- Input modes: labelled rehearsal, live RSS, recorded replay and Android-captured notifications.
-
-## Sources and voice
-
-Selected outlets: **ynet, N12, Haaretz, Walla, Maariv, Channel14, Channel13**. Five RSS connections are verified: ynet/N12/Walla/Maariv/Channel14. Haaretz is blocked; Channel13 RSS remains unconnected. RSS polling is near-live and is not complete phone-push coverage. [Latest check](docs/FEED-CHECK.md).
-
-**Carmit is a temporary test narrator; its Hebrew pronunciation has been rejected as final quality.** The ElevenLabs account narrator picker is built but no account/key is supplied. To connect your own account, copy `code/switchboard-touch/.env.example` to `.env.local` in that same app folder, enter values locally, and restart the UI server. Never commit keys. The creator chooses the final voice after auditioning Hebrew.
-
-[Listen to radar alerts](outputs/switchboard-demo/radar-alerts-preview.wav): seven outlet registers with two-short rhythm, followed by four category patterns at the Walla register. The preview uses the same medium level as the prototype.
-
-## Project map
-
-| Path | Purpose |
-| --- | --- |
-| `docs/DESIGNER-HANDOFF.md` | Current design direction, decisions, files to edit |
-| `docs/PROJECT-PLAN.md` | Current build plan and deferred decisions |
-| `code/switchboard-touch/` | UI, state engine, RSS/TTS APIs, tests |
-| `code/notification-capture/` | Android listener source and Mac bridge |
-| `code/switchboard/controller-patch/` | Six-jack hardware starter; not final12-socket firmware |
-| `references/visual/` | User-provided discussion references, not shipped interface assets |
-| `outputs/switchboard-demo/` | Current screenshot and generated alert sample |
-
-```sh
-npm test
 npm run build
+npm test
 npm run test:recorder
 ```
 
-The touchscreen engine/sound/API suite has62 passing checks. Android publisher capture, actual TV input/audio and the final physical board still need field testing. The hardware starter is not an implemented audio-switching circuit.
+The offer window defaults to 60 seconds, with 30 available in Setup. Waiting items remain in the backlog; a held, playing item is protected from expiry. Incoming/heard/expired/interrupted/error histories and anonymous shifts are saved in this browser. Export JSON/CSV before moving computers; browser records do not sync with this repository.
 
-This repository is a clean designer-sharing snapshot. It excludes local archives, recordings, runtime audio caches, account credentials, debug signing keys, installed SDKs and the private hosting repository's Git history/configuration. The hosted preview is owner-private and does not automatically grant a designer access. No third-party reference-image reuse licence is granted here.
+## Files to edit
+
+| Path | Purpose |
+| --- | --- |
+| `docs/DESIGNER-HANDOFF.md` | Current interaction, visual and sound specification |
+| `docs/PDR.md` | Tools used at each analysis/code layer, limitations and verification |
+| `code/switchboard-touch/public/console.css` | Touchscreen and technical manual styling |
+| `code/switchboard-touch/public/codebook.js` | Shared topic colors, instruments, musical scale and source positions |
+| `code/switchboard-touch/public/console.js` | Hold-to-listen interaction, manual, log and operator controls |
+| `code/switchboard-touch/public/musical-sound.js` | Recorded instrument loading and playback |
+| `code/switchboard-touch/lib/` | Queue state and RSS/topic analysis sources |
+| `code/notification-capture/` | Existing Android listener and Mac bridge |
+| `references/instruments/` | CC0 licence, pinned sample manifest and upstream reference |
+
+The previous 20-socket interface remains at **/legacy.html** as historical reference. The current face supersedes its headphone cord, click/drag behavior, radar sounds and older source list. The rolled-back gallery-only layout remains a local ignored revision, not the current shipped layout.
+
+This sharing repository excludes credentials, private archives, installed SDKs and runtime caches. Final Hebrew narration, actual publisher-app push delivery and physical touch-display input/audio still need field testing. Reference photos are discussion material, not licensed interface backgrounds.

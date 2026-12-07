@@ -1,10 +1,44 @@
 import {topic,noteForArrival} from './codebook.js';
-export function musicalCue(item){return {...noteForArrival(item.arrivalIndex||0),instrument:topic(item.primaryCategory).instrument};}
-/** Synthesized instrument families, not sampled or authentic military sounds. */
-export function playMusicalCue(context,item,{level=.055,offset=0,destination=context.destination}={}){
-  const cue=musicalCue(item),start=context.currentTime+offset,duration=.23;
-  const voice=context.createGain();voice.gain.setValueAtTime(0,start);voice.gain.linearRampToValueAtTime(level,start+.008);voice.gain.exponentialRampToValueAtTime(.0001,start+duration);voice.connect(destination);
-  const modes={reed:['square',1,.18],woodblock:['sine',2.71,.55],bell:['sine',2.76,.6],pluck:['triangle',2,.15],flute:['sine',2,.06],glass:['sine',3.5,.4],marimba:['sine',3.99,.28],'warm keys':['triangle',1,.04],breath:['triangle',2,.08],'soft chime':['sine',2.01,.2],'muted brass':['sawtooth',1,.1],'bass pluck':['triangle',.5,.25],'rounded keys':['sine',2,.17],'hollow bell':['sine',1.5,.3],'neutral sine':['sine',2,.01]};
-  const [type,ratio,mix]=modes[cue.instrument]||modes['neutral sine'];
-  const first=context.createOscillator(),second=context.createOscillator(),partial=context.createGain();first.type=type;first.frequency.value=cue.frequency;second.type='sine';second.frequency.value=cue.frequency*ratio;partial.gain.value=mix;first.connect(voice);second.connect(partial);partial.connect(voice);first.start(start);second.start(start);first.stop(start+duration);second.stop(start+duration);first.onended=()=>{first.disconnect();second.disconnect();partial.disconnect();voice.disconnect();};return cue;
+import {rhythmForItem} from './item-signal.js';
+import {INSTRUMENT_SAMPLES} from './instrument-samples.js';
+
+const banks=new WeakMap();
+export function musicalCue(item){
+  const arrival=Math.max(0,item.arrivalIndex||0),instrument=topic(item.primaryCategory).instrument;
+  const percussive=INSTRUMENT_SAMPLES.some(s=>s.instrument===instrument&&s.rootMidi===null);
+  return {...noteForArrival(arrival),instrument,percussive,rhythm:rhythmForItem(item)};
+}
+/** Decode local recordings once per audio context. A failed load remains silent and can be retried. */
+export async function prepareInstrumentBank(context,{fetcher=globalThis.fetch}={}){
+  let bank=banks.get(context);
+  if(bank?.ready)return;
+  if(bank?.loading)return bank.loading;
+  bank={ready:false,buffers:new Map(),voices:new Set()};banks.set(context,bank);
+  bank.loading=Promise.all(INSTRUMENT_SAMPLES.map(async sample=>{
+    const response=await fetcher(sample.url,{signal:AbortSignal.timeout(15000)});
+    if(!response.ok)throw new Error(`Instrument recording unavailable: ${sample.instrument}`);
+    const buffer=await context.decodeAudioData(await response.arrayBuffer());
+    if(!buffer.length||!Number.isFinite(buffer.duration)||buffer.duration<=0)throw new Error(`Empty instrument recording: ${sample.instrument}`);
+    bank.buffers.set(sample.url,buffer);
+  })).then(()=>{bank.ready=true;}).catch(error=>{banks.delete(context);throw error;});
+  return bank.loading;
+}
+export function stopMusicalCues(context,itemId=null){const bank=banks.get(context);if(!bank)return;for(const source of bank.voices){if(itemId&&source.signalId!==itemId)continue;try{source.stop();}catch{}bank.voices.delete(source);}}
+/** Actual acoustic recordings, transposed from the nearest anchor; drums retain their recorded pitch. */
+export function playMusicalCue(context,item,{level=.2,offset=0,destination=context.destination}={}){
+  const bank=banks.get(context);if(!bank?.ready)throw new Error('Instrument recordings have not loaded');
+  const cue=musicalCue(item),anchors=INSTRUMENT_SAMPLES.filter(s=>s.instrument===cue.instrument);
+  const sample=anchors.reduce((best,s)=>Math.abs((s.rootMidi??cue.midi)-cue.midi)<Math.abs((best.rootMidi??cue.midi)-cue.midi)?s:best);
+  const buffer=bank.buffers.get(sample.url),rate=cue.percussive?1:2**((cue.midi-sample.rootMidi)/12);
+  const hits=[0];
+  for(const hit of hits){
+    if(bank.voices.size>=96)break;
+    const start=context.currentTime+Math.max(0,offset)+hit,duration=Math.min(buffer.duration/rate,1.1);
+    const source=context.createBufferSource(),gain=context.createGain();source.buffer=buffer;source.playbackRate.value=rate;source.signalId=item.id;
+    const amplitude=Math.min(.4,Math.max(0,level))/Math.sqrt(hits.length);
+    gain.gain.setValueAtTime(0,start);gain.gain.linearRampToValueAtTime(amplitude,start+.003);gain.gain.setValueAtTime(amplitude,start+Math.max(.003,duration-.09));gain.gain.linearRampToValueAtTime(0,start+duration);
+    source.connect(gain);gain.connect(destination);bank.voices.add(source);
+    source.onended=()=>{source.disconnect();gain.disconnect();bank.voices.delete(source);};source.start(start);source.stop(start+duration);
+  }
+  return cue;
 }

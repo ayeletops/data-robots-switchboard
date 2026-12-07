@@ -1,52 +1,76 @@
-# Designer handoff
+# Designer handoff — touchscreen listening board
 
-**7 December update:** Start with [the current PDR](PDR.md), which supersedes the earlier visual and interaction specifications below. The current prototype uses 26 fixed outlet zones with 52 sockets (78 optional), category halos and related-topic lamps, pentatonic arrival notes with category instruments, anonymous shifts, a cumulative log, and a blueprint manual. The restored version has visible Board / Manual / Log navigation and input selection in Setup. Run `npm run dev -- --port 8810` and open `http://127.0.0.1:8810/`. The earlier interface is preserved at `/legacy.html`.
+Current direction, 7 December 2026. This revision implements the user's latest decisions: recorded acoustic instruments, touchscreen controls only, and continuous **press to listen**. The headphone cord, plug, drag interaction and click-to-play behavior are superseded. [PDR](PDR.md) maps the tools used at every analysis and code layer.
 
-The rest of this document records the earlier prototype for context.
+## The experience
 
-Current direction, 4 December 2026. User has explicitly authorized this GitHub sharing; the prototype's final voice and physical design are still open.
+A crowded, text-free listening board gives a gallery visitor many simultaneous demands on their attention. The visitor takes an anonymous shift, then chooses which illuminated button to hold. A headline plays only while that button is held. Other incoming signals continue. Listening costs time and sustained physical attention; the board keeps receiving news across shifts.
 
-## Experience
+Keep the dense black instrument-panel language, precise circular geometry, fine rules, small lamps and analogue backlog gauge. The center of each signal is a touch button, not a cable socket. The pressed center and steady halo show which item is playing. There is no simulated lead, jack, patching gesture or headphone-based interaction.
 
-A news switchboard with the atmosphere of a phone exchange / war room / COMINT listening post. It should communicate pressure, divided attention and missed information. Drag the headphone cord to a lit socket or touch the socket to hear its Hebrew headline; switching interrupts the previous item. Only one item can play at a time.
+The main face has no visible topic or outlet text. Source identity comes from stable position. Primary topic identity uses the large colored halo; the smaller lights at fixed angles show related topics. Sound reinforces the primary category. The readable Manual and Log are available for teaching and explanation. The current restored navigation exposes all three views; do not silently reintroduce the rolled-back gallery-only layout.
 
-## Confirmed visual and interaction decisions
+## Geometry and meaning
 
-- Use the latest dark telephone-exchange reference: worn dark metal, brass jack rims, ivory numbered tags and small domed lamps.
-- Twenty closely spaced sockets in a 4×5 touchscreen grid, without row divider lines or visible number tags. This is the implemented demo layout; final fabricated grid still open.
-- Lights are on/off only. No category/outlet color or brightness encoding.
-- Exactly one headphone cord. It can be dragged to a lit socket and follows the active socket; it rests unplugged after finish, disconnect or stop. No accumulated cables or listening trail.
-- Main-board text stays minimal: legends, Total received / Heard / Missed and the separate waiting meter. Setup, narrator chooser and session records stay in dialogs behind icon controls.
-- No priority ranking or personalized editorial ordering. Ready items queue FIFO when all sockets are occupied.
-- Analogue gauges were requested, but the creator will define their parameters later. Do not invent intensity, relevance or anxiety scores.
-- A later style guide can refine the screen without rewriting the state engine.
+There are 26 fixed outlet zones, in codebook order, read left to right across rows. Each zone has two buttons: **52 total**. Setup also supports three per outlet: **78 total**. New items use a free button within their own outlet zone. Other zones cannot borrow that location. A source's location does not imply importance, political alignment or an assigned topic.
 
-The old colorful synth direction and accumulating patch leads are superseded. The design is implemented with CSS/SVG; reference photos are discussion material, not backgrounds to paste into the screen.
+The source roster is ynet, N12, Channel 13, Kan, Channel 14, i24NEWS, Walla, Haaretz, Israel Hayom, Maariv, Hamal, mako, V1, Calcalist, Globes, TheMarker, Bizportal, ICE, Arutz 7, Srugim, Kikar HaShabbat, Behadrei Haredim, 0404, Hidabroot, ONE and Sport 5. A position reserves a brand identity; it does not establish that its live transport is connected.
 
-## Sound and narration
+The main halo uses the publisher's single unambiguous supplied category. Unknown or ambiguous publisher framing remains neutral. Related topics are independently inferred by Hebrew/English keyword rules, with their method retained in the log. Several can illuminate together. Inferred labels must never silently replace missing publisher framing.
 
-Alerts should be dry, rough and electronic, like radar/control-room signals, without musical chords or reverb. Outlet controls register, category controls short/long rhythm. Both mappings are identification codes and carry no importance meaning. Setup provides sound auditions independent of narration.
+## Press to listen
 
-Carmit is the current Mac test voice and has unacceptable final pronunciation. ElevenLabs narrator selection is implemented but unconnected. The creator chooses a voice and will approve pronunciation through actual Hebrew listening, especially names, numbers and acronyms. Do not treat Carmit or any invented narrator portrait as approved.
+1. Use the person-shaped operator control to start a shift. Its dedicated duty light stays on.
+2. Press and keep holding a calling button. Its own reminder stops as the prepared headline plays.
+3. Release to stop immediately. Release before completion records **Interrupted**, clears that button and allows a waiting item from that source to take its place. It does not pause or requeue the interrupted item.
+4. Only natural playback completion while held records **Heard in full**. Holding after completion does not automatically start a replacement item.
+5. The square **Stop** control stops current headline playback. Touch cancellation, loss of pointer capture, focus loss or hiding the page also stop an unfinished hold.
+6. End the shift with the operator control. The queue and ongoing intake continue for the next visitor. The ended shift can be reviewed in the log.
 
-## Files to change
+A mouse hold and a held Space/Enter key on a focused button provide equivalents during development. A short tap is a short attempt, never a command to play a whole headline. The final touch display still needs field testing, especially long presses, accidental release and touch target size.
 
-| File under `code/switchboard-touch/public/` | Role |
+## Recorded instrument codebook
+
+Instrument assignment follows the **main category**. Related-topic lamps add no extra sounds. These assignments are editable working choices; the requirement to use instrument recordings is the user's decision.
+
+| Main category | Instrument |
 | --- | --- |
-| `operator-panel.css` | Current visual overrides; loaded last |
-| `switchboard.css` | Base and dialog styles; older rules can be superseded |
-| `index.html` | Board structure, counters, setup and log dialogs |
-| `switchboard.js` | UI wiring, socket grid, playback and cord positioning |
-| `board-view.js` | Binary lamp codes, display counts, single cord geometry |
-| `notification-sound.js` | Outlet registers, category patterns, radar synthesis |
-| `narrator-panel.js`, `.css` | Account voice catalogue and Hebrew auditions |
+| Politics & government | Grand piano |
+| Local news | Woodblock |
+| World news | Concert harp |
+| Economics | Harpsichord |
+| Health | Soprano recorder |
+| Science & technology | Vibraphone |
+| Sport | Snare drum |
+| Culture | Marimba |
+| Environment | Kalimba |
+| Weather | Glockenspiel |
+| Security / military — proposed topic | Timpani |
+| Crime / justice — proposed topic | Bass drum |
+| Society / education — proposed topic | Tenor saxophone |
+| Religion / faith — proposed topic | Tubular bells |
+| Publisher category unknown | Claves; no inferred primary category |
 
-Preserve stable DOM IDs, accessible labels, touch targets, notification states, and backend contracts. At1920×1080 the layout should fit without scrolling; at narrow widths it must avoid horizontal overflow. Test actual touch/audio on the exhibition TV.
+Every unique incoming item advances the musical sequence: **C4 D4 E4 G4 A4 C5 D5 E5 G5 A5**, then repeats. Pitched instruments transpose a recording from the nearest bundled anchor. Drums, woodblock and claves retain their recorded pitch. Timpani is treated as percussion because this selected recording has no verified root pitch. Every item, pitched or unpitched, gets its own three-strike rhythm and independent 2.8–4.18 second repeat cycle. That rhythm repeats unchanged and also drives its white arrival light. The first 78 arrival patterns are distinct. The exact three-strike patterns and cycle lengths are assistant implementation choices; the user requires a distinct recurring rhythm per item.
 
-## Current counts and timing
+A single item repeats the same recorded tone in its assigned rhythm; it does not play a tune internally. Reminders retain their original instrument, note and rhythm. New items add different patterns; held items stop their own pattern immediately, and completed, interrupted or expired items leave the soundscape. Revisions and new shifts do not restart the sequence. Intake order is this client's observed order, not a guaranteed global chronology between outlets. The manual includes individual instrument auditions, a one-pass instrument palette, and **Run changing demo**. The latter archives the current stream and starts new shuffled category/outlet arrivals every four seconds. It is a changing rehearsal rather than a repeating orchestral clip. Repeated fixture texts remain labelled synthetic.
 
-Heard increments only at the end of audio playback. Interruptions and expiry are Missed in the summary; the log keeps individual statuses. Ready-but-unoffered items are Waiting, not Missed. Processing/errors are separate. Answer window options15/25/45/90 seconds begin when a lamp is offered, not when queued; playing audio is protected. The screenshot is a technical test session, not a live-news arrival-rate claim.
+The source library uses a different octave naming convention: filename C4 sounds at MIDI 72. The runtime anchors use sounding MIDI pitch, verified from the recordings.
 
-## Review deliverables
+The 18 bundled WAV recordings come from the **Versilian Community Sample Library**, released as CC0. There are 15 distinct instrument identities, including the unknown-category signal; piano, harpsichord and recorder have two anchors. [Provenance and processing](../references/instruments/manifest.json) includes pinned source paths, checksums and the licence. Audio works from local files with no instrument-service account or runtime audio CDN. A failed load produces a notice and silence, never a replacement electronic beep. Headline narration remains a separate layer.
 
-Please propose visual refinements around the current mechanism, including scale, material treatment, legends and icon controls. Keep gauge values and final voice uncommitted until the creator defines/approves them. No physical dimensions or production circuit are finalized.
+## Time, backlog and record
+
+The current offer window is 60 seconds, with 30 available in Setup. Its countdown starts when prepared audio is offered on the board. Queued items have no response countdown, and new arrivals do not evict existing items. A held, playing headline can finish beyond its offer deadline.
+
+The backlog gauge measures prepared items waiting off the board, from zero to 52; its upper marker means the scale is exceeded. The other gauge remains reserved: no invented urgency or importance score is implemented.
+
+The log retains every incoming item, publisher framing, related-topic analysis, observed timing, source revisions, shifts and outcomes. It distinguishes heard, expired, interrupted, unresolved and system-error records. An interrupted item remains readable in the log after its button clears. Receiving, offering and listening can occur in different shifts. Unattended events remain separate. JSON and protected CSV exports travel between machines; browser storage itself does not sync through Git.
+
+## Working together
+
+Edit `code/switchboard-touch/public/console.css` for the face and printed-manual appearance, `codebook.js` for shared positions/colors/instrument assignments, `console.js` for interaction and rendering, and `musical-sound.js` for sample playback. Edit the TypeScript state/feed sources instead of generated `engine.js` and `classification.js`.
+
+Run `npm run dev -- --port 8810`; open `http://127.0.0.1:8810/`. No npm or pip application packages need installing. The bundled exercise is synthetic and labelled as rehearsal in the manual and log. Setup selects live RSS or the Android bridge. Twelve RSS addresses have dated verification; the others remain disconnected. Real publisher-app push delivery, final narrator quality and the physical touch screen require field validation.
+
+The earlier 20-socket interface remains at `/legacy.html` as historical reference. Its cord, alert beeps and older design rules do not describe this default touchscreen face.

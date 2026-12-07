@@ -1,0 +1,192 @@
+{
+  "library": "Versilian Community Sample Library",
+  "author": "Versilian Studios LLC and VCSL contributors",
+  "repository": "https://github.com/sgossner/VCSL",
+  "revision": "c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "samples": [
+    {
+      "instrument": "piano",
+      "rootMidi": 72,
+      "sourcePath": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C4_v2_rr1_Player.wav",
+      "file": "piano-60.wav",
+      "url": "/audio/instruments/piano-60.wav",
+      "sourceSha256": "69845de40a38ed6501746520f9f385ae56200a4372faed48178e64a32a75e58c",
+      "sha256": "92807efb6a464784a290b2cfbe352850a06131d72de7904d0411ce3fe1bc04ce",
+      "duration": 1.6
+    },
+    {
+      "instrument": "piano",
+      "rootMidi": 84,
+      "sourcePath": "Chordophones/Zithers/Grand Piano, Kawai/Sustains/GPiano_sus_C5_v2_rr1_Player.wav",
+      "file": "piano-72.wav",
+      "url": "/audio/instruments/piano-72.wav",
+      "sourceSha256": "f56e64651eed9bdc88abb53eff3beb9a6e89d787f29fef7758f04b6da09397c9",
+      "sha256": "d9fa49014de5a3841fdb5c7f24aca66ae67a3daa6581de7f795a85ede95bb602",
+      "duration": 1.6
+    },
+    {
+      "instrument": "woodblock",
+      "rootMidi": null,
+      "sourcePath": "Idiophones/Struck Idiophones/Woodblock/wood_click3_vl2.wav",
+      "file": "woodblock.wav",
+      "url": "/audio/instruments/woodblock.wav",
+      "sourceSha256": "eb93ee3fa02d66588a48b34d8b686638dd4e90433c8c75f2397a3dbc35c61d10",
+      "sha256": "04083a3226f35cf17f041e551afb3c02aaf9b2a9dfd98f99de1079830065b43c",
+      "duration": 0.91506
+    },
+    {
+      "instrument": "harp",
+      "rootMidi": 84,
+      "sourcePath": "Chordophones/Composite Chordophones/Concert Harp/KSHarp_C5_mf1.wav",
+      "file": "harp-72.wav",
+      "url": "/audio/instruments/harp-72.wav",
+      "sourceSha256": "7c8b862f6fd3f1442ed87537af976d84bda8c05a5b4900e8907d570b5202a517",
+      "sha256": "145082936475222024b420e118d3a4f61066c3cd05526c487271cbf127e003c7",
+      "duration": 1.6
+    },
+    {
+      "instrument": "harpsichord",
+      "rootMidi": 72,
+      "sourcePath": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C4_rr1_Main.wav",
+      "file": "harpsichord-60.wav",
+      "url": "/audio/instruments/harpsichord-60.wav",
+      "sourceSha256": "57b13d0ce01a8ad50c09ad1d7ecda3df1298c73ab9dc49988fbdf9dc2ce277a5",
+      "sha256": "f4829ddf3ed11bd4e9678808489145b30d7f2cc6af58cf14a1d5e6cf3c9d53b9",
+      "duration": 1.6
+    },
+    {
+      "instrument": "harpsichord",
+      "rootMidi": 84,
+      "sourcePath": "Chordophones/Zithers/Harpsichord, French/Sustains/Harpsi2_Normal_C5_rr1_Main.wav",
+      "file": "harpsichord-72.wav",
+      "url": "/audio/instruments/harpsichord-72.wav",
+      "sourceSha256": "63132dd11bb1a0b9ca09b89183e86c8020afadc7d48812432448450b354fe3cd",
+      "sha256": "aa1770ce816e5183c4f44f49800249938bc9f371346a60e5c755d5e2ccaec03f",
+      "duration": 1.6
+    },
+    {
+      "instrument": "recorder",
+      "rootMidi": 72,
+      "sourcePath": "Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Staccato/SopRecorder_Stac_C4_rr1_Main.wav",
+      "file": "recorder-60.wav",
+      "url": "/audio/instruments/recorder-60.wav",
+      "sourceSha256": "4a7069b80f20cce50c64067ec3383dc3622ef3e95e004193c6bf5b8e867b25f9",
+      "sha256": "e8b11729d2d632435187a3f07ce650653352789f5a061bb5152289ed80cea7a5",
+      "duration": 0.50753
+    },
+    {
+      "instrument": "recorder",
+      "rootMidi": 84,
+      "sourcePath": "Aerophones/Edge-blown Aerophones/Baroque Soprano Recorder/Staccato/SopRecorder_Stac_C5_rr1_Main.wav",
+      "file": "recorder-72.wav",
+      "url": "/audio/instruments/recorder-72.wav",
+      "sourceSha256": "b563a3e15f3ce5622d9d7975ac6463f1022202bf095d005e3c50e3951b4f702e",
+      "sha256": "d298da4a02555a7b0dae7bf18488c0fe9501701f11375b00e6cbce5a28864f4e",
+      "duration": 0.4715
+    },
+    {
+      "instrument": "vibraphone",
+      "rootMidi": 84,
+      "sourcePath": "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C5_v2_rr1_Main.wav",
+      "file": "vibraphone-72.wav",
+      "url": "/audio/instruments/vibraphone-72.wav",
+      "sourceSha256": "129c5661e386f3c08a4f777c108815f174d96e02f5fb4b4026a9437905327847",
+      "sha256": "26f931daae8547df6721ac35726e5548b5e1b55ca0587aa319b47b1a23b46d60",
+      "duration": 1.6
+    },
+    {
+      "instrument": "snare drum",
+      "rootMidi": null,
+      "sourcePath": "Membranophones/Struck Membranophones/Snare Drum, Modern 1/Snare2_HitSN_v3_rr1_Mid.wav",
+      "file": "snare-drum.wav",
+      "url": "/audio/instruments/snare-drum.wav",
+      "sourceSha256": "3d71765aa0d1e13260abeb003720aef0841432df601883177bf70e97d9af6c99",
+      "sha256": "f614b360e94683ac30f5f09a3f196b8422d01d2baecef63475397b5e25791b6a",
+      "duration": 1.6
+    },
+    {
+      "instrument": "marimba",
+      "rootMidi": 72,
+      "sourcePath": "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_med_01.wav",
+      "file": "marimba-60.wav",
+      "url": "/audio/instruments/marimba-60.wav",
+      "sourceSha256": "3e88c006eef05e8f7891f8f6027042006199a4ec3b53a0ad7308f9782a52d4df",
+      "sha256": "7dda58c74d5eaff7626a2e0e02c2bec168256f6a6b4b4457e5486d3983275037",
+      "duration": 1.6
+    },
+    {
+      "instrument": "kalimba",
+      "rootMidi": 73,
+      "sourcePath": "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#4_k2_vl3_rr2.wav",
+      "file": "kalimba-61.wav",
+      "url": "/audio/instruments/kalimba-61.wav",
+      "sourceSha256": "79643a37ffc158acb9995390c3c20aa8d0246375e074e2ea38661313e58b6a5f",
+      "sha256": "ca3c7391b336d604412e7b51c9149c4cb78907409528f5a3142c9e2d82c25a5f",
+      "duration": 1.6
+    },
+    {
+      "instrument": "glockenspiel",
+      "rootMidi": 84,
+      "sourcePath": "Idiophones/Struck Idiophones/Glockenspiel/glock_medium_C5_01.wav",
+      "file": "glockenspiel-72.wav",
+      "url": "/audio/instruments/glockenspiel-72.wav",
+      "sourceSha256": "635f898e0bcb6975b96b18efd9c896f6f1b97ff12174a339ada4814e49675660",
+      "sha256": "1621e3de248dd93b599cede85ccd4c3efce55fef3c13b6f42398050761f133a4",
+      "duration": 1.6
+    },
+    {
+      "instrument": "timpani",
+      "rootMidi": null,
+      "sourcePath": "Membranophones/Struck Membranophones/Timpani 1/Hit/Timpani1_Hit_v2_rr1_Sum.wav",
+      "file": "timpani.wav",
+      "url": "/audio/instruments/timpani.wav",
+      "sourceSha256": "cb04c9f4ab7f59442076f3cebe78696e38165abace51b0a99829ec03cc95a5f3",
+      "sha256": "c73f06f0d2903a3b20455856ce6364cf4d93feb241956af16886d2f399c0d978",
+      "duration": 1.6
+    },
+    {
+      "instrument": "bass drum",
+      "rootMidi": null,
+      "sourcePath": "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v3_rr1_Sum.wav",
+      "file": "bass-drum.wav",
+      "url": "/audio/instruments/bass-drum.wav",
+      "sourceSha256": "a2d8829e8b2b59e8afb12fa396b01758827059339c2a84ad066d17b36c82d1ff",
+      "sha256": "78e8f41598778eeb134605f8e2d9d5ebccb81bb3173a464244133ce42417b957",
+      "duration": 1.6
+    },
+    {
+      "instrument": "saxophone",
+      "rootMidi": 72,
+      "sourcePath": "Aerophones/Reed Aerophones/Tenor Saxophone/Staccato/BrettTenor_Staccato_Main_C4_vl2_rr3.wav",
+      "file": "saxophone-60.wav",
+      "url": "/audio/instruments/saxophone-60.wav",
+      "sourceSha256": "ac031056028134f678e82661dc25f09df6287c537f74e2f43e7a36051fb7bd35",
+      "sha256": "58f89d32f9615842fab34ec5cc0e9d8a699d116ac201d0d304842fbf2c90e2c3",
+      "duration": 0.53497
+    },
+    {
+      "instrument": "tubular bells",
+      "rootMidi": 72,
+      "sourcePath": "Idiophones/Struck Idiophones/Tubular Bells 1/chimes_C4_p_rr1.wav",
+      "file": "tubular-bells-60.wav",
+      "url": "/audio/instruments/tubular-bells-60.wav",
+      "sourceSha256": "c0f357155823646012c5d86628eedf122f162f813bfeed7337e72bf1a8d37c63",
+      "sha256": "5b5fcc2952fb98e05924692ff100fc3d7c083a7dcb192bd590698b405d7340f5",
+      "duration": 1.6
+    },
+    {
+      "instrument": "claves",
+      "rootMidi": null,
+      "sourcePath": "Idiophones/Struck Idiophones/Claves/Claves1_Hit_v2_rr1_Mid.wav",
+      "file": "claves.wav",
+      "url": "/audio/instruments/claves.wav",
+      "sourceSha256": "bcabe27330761309eb4b4f6207e6e3b4be59815df86449ac05bfb9b81f19efc9",
+      "sha256": "4c401f639ea9464ed93d2e5a20c47f712735ce3de764c743313f50ee6642968f",
+      "duration": 1.08324
+    }
+  ],
+  "processing": "Mono PCM16 / 44100 Hz; onset trim; peak normalization; max 1.6 s; edge fades. No synthesized instrument audio.",
+  "pitchConvention": "VCSL filename C4 recordings sound at MIDI 72 (C5 in scientific pitch notation). Runtime anchors use sounding MIDI pitch, confirmed from the audio; filenames retain the original selection keys."
+}

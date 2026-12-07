@@ -1,3 +1,5 @@
+> Current implementation update, 7 December 2026: [Designer handoff](DESIGNER-HANDOFF.md) and [PDR](PDR.md) supersede earlier interaction/sound plans below. The default face now uses touchscreen-only continuous press to listen, recorded acoustic instruments, and a stable individual rhythm for every item. Manual → Run changing demo starts shuffled arrivals. The previous headphone cord and click/drag mechanism remain only in the historical legacy interface.
+
 # Current project plan
 
 4 December 2026. This document summarizes current decisions rather than carrying forward older concept history.
