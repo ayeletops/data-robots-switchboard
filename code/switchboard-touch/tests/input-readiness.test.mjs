@@ -10,7 +10,8 @@ test('real RSS can use an available Hebrew device voice without a cloud account'
  assert.equal(inputReadiness({mode:'rss',feedCount:12,voices:he}).ready,true);
  assert.equal(inputReadiness({mode:'rss',feedCount:0,voices:he}).ready,false);
  assert.equal(inputReadiness({mode:'rss',feedCount:12,voices:[]}).ready,false);
- assert.equal(inputReadiness({mode:'simulated',voice:'cloud'}).ready,true);
+ assert.equal(inputReadiness({mode:'simulated',voice:'cloud'}).ready,false);
+ assert.equal(inputReadiness({mode:'simulated',voice:'auto',voices:he}).ready,true);
 });
 test('connected but quiet RSS reports its excluded baseline and actual new arrivals',()=>{
  const text=liveFeedSummary({kind:'rss',checkedAt:1,working:12,total:12,baselineCount:429,baselineExcluded:true,newCount:0,newTotal:0});assert.match(text,/12\/12 publisher/);assert.match(text,/429.*excluded/);assert.match(text,/0 newly observed/);assert.match(liveFeedSummary({error:'Collector not connected'}),/unavailable/);

@@ -1,9 +1,9 @@
 import {OUTLETS,TOPICS} from './codebook.js';
-import {assignGeneratedMainTopic} from './demo-topic.js';
+import {assignGeneratedMainTopic,stripGeneratedAnnouncement} from './demo-topic.js';
 
 export const DEMO_REVISION='mixed-headlines-v1';
 const normalize=value=>String(value||'').normalize('NFKC').toLowerCase().replace(/https?:\/\/\S+/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
-export function headlineKey(item){return normalize(item.title||item.text);}
+export function headlineKey(item){return normalize(item.raw?.generated||item.raw?.synthetic?stripGeneratedAnnouncement(item.title||item.text):item.title||item.text);}
 const contexts=['בשכונת הנחל','ברובע הגנים','במרכז האזורי','במתחם התחנה','בקריית המחקר','בבית הקהילה','בקמפוס העירוני','באזור התעשייה','במרכז המבקרים','בשכונת החורש','במתחם הנמל','במרכז הספורט'];
 const actions={
  politics:['ועדה ציבורית דנה בתוכנית לשיפור השירות לתושב','פורסם מסמך הצעות לקראת דיון במועצה','נפתח שימוע ציבורי על תוכנית פיתוח'],
@@ -34,13 +34,13 @@ export function generatedFiller(serial,now=Date.now()){
  const action=choices[Number(remainder%BigInt(choices.length))];remainder/=BigInt(choices.length);
  const context=contexts[Number(remainder%BigInt(contexts.length))];remainder/=BigInt(contexts.length);
  const format=formats[Number(remainder%BigInt(formats.length))];remainder/=BigInt(formats.length);
- const amount=(remainder+3n).toString(),title=`תרחיש דמיוני להדגמה: ${format(action,context,amount)}`;
+ const amount=(remainder+3n).toString(),title=format(action,context,amount);
  return assignGeneratedMainTopic({externalId:`generated-${DEMO_REVISION}-${n}`,source:'simulated',outlet:`Generated filler / ${outlet.name} position`,outletId:outlet.id,title,text:title,category:topic.id,primaryCategory:topic.id,primaryCategoryMethod:'generated-scenario-not-publisher',raw:{synthetic:true,generated:true,demo:true,generator:DEMO_REVISION,serial:n.toString(),generatedAt:now,assignedPositionOnly:true}});
 }
 export function publisherHeadline(item){return {externalId:item.sourceId||item.id,source:item.inputKind==='rss'?'rss':'publisher',outlet:item.sourceName,outletId:item.source,text:item.title||item.text,title:item.title,category:item.category||'unclassified',publisherCategories:item.publisherCategories||[],primaryCategory:item.primaryCategory??null,primaryCategoryMethod:item.primaryCategoryMethod||'not-supplied',relatedTopics:item.relatedTopics||[],analysisMethod:item.analysisMethod||'not-run',publishedAt:item.publishedAt,url:item.url,raw:{demo:true,synthetic:false,demoPaced:true,arrivalContext:'demo-paced-publisher-headline',transport:item.inputKind||'rss',inputId:item.id}};}
 /** Persisted 1:1 mix: alternate real and generated items; generated copy continues alone if feeds are quiet. */
 export class DemoStream{
- constructor(saved={},records=[]){this.lastWasGenerated=saved.lastWasGenerated!==false;this.nextSerial=BigInt(saved.nextSerial||'0');this.seen=new Set(saved.seen||[]);this.queue=[];this.queued=new Set();for(const record of records)for(const item of record.state?.board?.items||[]){const key=headlineKey(item);if(key)this.seen.add(key);if(item.raw?.generated&&item.raw.serial!==undefined)this.nextSerial=this.nextSerial>BigInt(item.raw.serial)?this.nextSerial:BigInt(item.raw.serial)+1n;}for(const item of saved.queue||[])this.add(item);}
+ constructor(saved={},records=[]){this.lastWasGenerated=saved.lastWasGenerated!==false;this.nextSerial=BigInt(saved.nextSerial||'0');this.seen=new Set((saved.seen||[]).flatMap(key=>[key,normalize(stripGeneratedAnnouncement(key))]));this.queue=[];this.queued=new Set();for(const record of records)for(const item of record.state?.board?.items||[]){const key=headlineKey(item);if(key)this.seen.add(key);if(item.raw?.generated&&item.raw.serial!==undefined)this.nextSerial=this.nextSerial>BigInt(item.raw.serial)?this.nextSerial:BigInt(item.raw.serial)+1n;}for(const item of saved.queue||[])this.add(item);}
  add(item){const key=headlineKey(item);if(!key||this.seen.has(key)||this.queued.has(key)||!OUTLETS.some(o=>o.id===(item.outletId||item.source)))return false;this.queue.push(item);this.queued.add(key);return true;}
  observe(rows){const groups=new Map();for(const item of rows.slice().sort((a,b)=>(Date.parse(b.publishedAt)||0)-(Date.parse(a.publishedAt)||0))){if(!OUTLETS.some(o=>o.id===item.source))continue;const list=groups.get(item.source)||[];list.push(publisherHeadline(item));groups.set(item.source,list);}let added=0;while([...groups.values()].some(g=>g.length)&&this.queue.length<130)for(const outlet of OUTLETS){const item=groups.get(outlet.id)?.shift();if(item&&this.queue.length<130&&this.add(item))added++;}return added;}
  next(now=Date.now()){if(!this.lastWasGenerated&&this.queue.length)return this.nextFiller(now);let item;while(this.queue.length){item=this.queue.shift();const key=headlineKey(item);this.queued.delete(key);if(this.seen.has(key))continue;this.seen.add(key);this.lastWasGenerated=false;return item;}return this.nextFiller(now);}

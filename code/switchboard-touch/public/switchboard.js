@@ -403,7 +403,7 @@ $('apply-settings').addEventListener('click',event=>{
 });
 $('test-voice').addEventListener('click',async()=>{
   $('test-voice').disabled=true;const old=settings.voice;settings.voice=$('voice-mode').value;notify('Preparing Hebrew voice test…');
-  try{await checkHealth();const prepared=await getAudio('שלום. זוהי בדיקת שמע של מרכזיית החדשות. האם אתם שומעים אותי?');playReady(prepared);notify('Hebrew test is playing. Verify it through the TV and headphones.');}
+  try{await checkHealth();const prepared=await getAudio('ספרייה שכונתית חדשה תיפתח השבוע לציבור, עם חללי לימוד וסדנאות תרבות.');playReady(prepared);notify('Hebrew test is playing. Verify it through the TV and headphones.');}
   catch(error){notify(error.message);}finally{settings.voice=old;$('test-voice').disabled=false;}
 });
 $('fullscreen').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.().catch(()=>notify('Full screen is controlled by this TV browser. Use its display controls.'));});

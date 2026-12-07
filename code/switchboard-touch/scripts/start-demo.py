@@ -23,14 +23,14 @@ def shutdown(*_):
 
 for sig in (signal.SIGINT,signal.SIGTERM):signal.signal(sig,shutdown)
 subprocess.run(['node','scripts/build-prototype.mjs'],cwd=ui,check=True)
-if not alive('http://127.0.0.1:5173/api/health'):
-    children.append(subprocess.Popen(['node','scripts/dev.mjs'],cwd=ui))
+if not alive('http://127.0.0.1:8810/api/health'):
+    children.append(subprocess.Popen(['node','scripts/dev.mjs','--port','8810'],cwd=ui))
     for _ in range(40):
-        if alive('http://127.0.0.1:5173/api/health'):break
+        if alive('http://127.0.0.1:8810/api/health'):break
         if children[-1].poll() is not None:shutdown()
         time.sleep(.25)
 if not alive('http://127.0.0.1:8766/health'):
-    children.append(subprocess.Popen([sys.executable,str(bridge),'--host','0.0.0.0','--no-print-token'],cwd=project))
+    children.append(subprocess.Popen([sys.executable,str(bridge),'--host','0.0.0.0','--no-print-token','--ui-proxy','http://127.0.0.1:8810'],cwd=project))
     for _ in range(40):
         if alive('http://127.0.0.1:8766/health'):break
         if children[-1].poll() is not None:shutdown()

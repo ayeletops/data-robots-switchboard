@@ -21,6 +21,14 @@ npm run test:recorder
 npm run manual:export
 ```
 
+## Narration setup for designers
+
+In VS Code, open this repository and run **`npm run dev` in its terminal**, then use **http://localhost:8810/**. VS Code Live Server and double-clicking the HTML serve only files; they do not start the Mac speech backend.
+
+**Setup → Test narration** now synthesizes and plays new text through the selected narrator. A completed test confirms that route, rather than merely playing an old bundled WAV. Automatic mode tries available local/cloud routes and can fall back to a Hebrew browser voice. Delayed browser voices are awaited; temporarily unready new items stay in preparation and retry.
+
+For a hosted URL, the user's browser must provide a Hebrew voice or the host must configure a speech provider. A website cannot use the developer's private Mac speech server automatically. When no route is available, Demo and Live report narration unavailable rather than claiming readiness. The instrument samples alone do not prove that speech works. Press and **keep holding** a lit cube to hear its headline.
+
 ## Current behavior
 
 - **Position** identifies source. The next free slot in that outlet's fixed zone receives its oldest audio-ready item. Another outlet cannot borrow it. No position indicates urgency or priority.
@@ -31,7 +39,7 @@ npm run manual:export
 - **New listener** keeps every tile, queue item, deadline and sound pattern. The Log lists every saved listener across all streams, including empty records, plus combined totals. Received/inherited/handed-over/heard outcomes stay distinct.
 - **Stop** is in the top bar and cancels reminders, auditions and narration immediately. Input and logging continue. The **LIVE / DEMO** control shows and switches input.
 
-Demo alternates real publisher headlines and fresh generated fictional scenarios, with generation continuing during feed gaps. Used headline history, generator position and mixing phase persist across listener changes and refreshes. Real titles retain source/link/publication time and paced-demo provenance; fictional text explicitly announces its status and is not attributed as publisher reporting. Strict Live never adds fillers.
+Demo alternates real publisher headlines and fresh generated fictional scenarios, with generation continuing during feed gaps. Used headline history, generator position and mixing phase persist across listener changes and refreshes. Real titles retain source/link/publication time and paced-demo provenance; generated status is shown in the Log and exports and is not attributed as publisher reporting. Strict Live never adds fillers.
 
 Instrument recordings are bundled under CC0 with [source provenance and checksums](references/instruments/manifest.json). The [raindrop audio example](outputs/switchboard-demo/raindrop-rhythms.wav) uses the same rhythm map and bundled samples. Current narration reads the actual item text; the local Mac preview supports installed Carmit through say/afconvert, while device/configured cloud and paired-collector routes remain separate.
 
@@ -49,3 +57,7 @@ Instrument recordings are bundled under CC0 with [source provenance and checksum
 | `docs/DESIGNER-SYNC-WORKFLOW.md` | Shared Git workflow and separate experimental copy |
 
 This repository contains the shared implementation on `feature/operator-console`. Runtime caches, browser records, credentials and installed tools are excluded. Browser logs belong to the browser and origin; export JSON/CSV before transferring computers. Live publishers need internet; real phone pushes need installed apps and a paired collector. Physical touchscreen behavior and the final exhibition narrator still need field testing. Historical layouts/snapshots are reference material and may describe superseded interactions.
+
+User wording update: do not include “תרחיש דמיוני להדגמה” in generated headlines or narration. Keep generated/fictional status in Log and export metadata only. Existing unresolved generated copy is cleaned on restore without replaying earlier headlines; finished history remains unchanged.
+
+Test headline narration now reads an actual current headline rather than a canned greeting. The canned spoken greeting has been removed. The old generated announcement is also removed at the final synthesis boundary, covering queued generated text as well as new arrivals. Generated/fictional disclosure remains in Log and export metadata only. Both local previews receive this fix.
