@@ -1,5 +1,5 @@
 /** Pure, serializable interaction state. Times are milliseconds on the caller's clock. */
-export type SourceKind = "rss" | "push" | "simulated";
+export type SourceKind = "rss" | "publisher" | "push" | "simulated";
 export type RingLevel = "soft" | "medium" | "loud";
 export type ItemStatus = "processing" | "queued" | "pending" | "playing" | "caught" | "interrupted" | "missed" | "error";
 export type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };
@@ -16,7 +16,10 @@ export interface RawNotification {
   publisherCategories?: string[];
   relatedTopics?: string[];
   analysisMethod?: string;
-  alertRhythm?: {version: string; cycleMs: number; offsetsMs: number[]};
+  sourceOrdinal?: number;
+  soundPalette?: string;
+  soundInstrument?: string;
+  alertRhythm?: {version: string; cycleMs: number; offsetsMs: number[]; anchorAt?: number; beatMs?: number; phaseMs?: number; bpm?: number; timeSignature?: string; mainOffsetsMs?: number[]; topicLayers?: string[]};
   title?: string;
   publishedAt?: string;
   url?: string;
@@ -74,7 +77,7 @@ export interface Session {
 }
 
 const STATUSES: ItemStatus[] = ["processing", "queued", "pending", "playing", "caught", "interrupted", "missed", "error"];
-const SOURCES: SourceKind[] = ["rss", "push", "simulated"];
+const SOURCES: SourceKind[] = ["rss", "publisher", "push", "simulated"];
 
 function validTime(now: number): number {
   if (!Number.isFinite(now) || now < 0) throw new Error("A finite, nonnegative timestamp is required.");

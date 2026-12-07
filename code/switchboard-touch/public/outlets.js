@@ -1,5 +1,4 @@
-// Generated dated publisher registry. Source: lib/news-feeds.ts.
-export const OUTLETS = [
+export const OUTLETS=[
   {
     "id": "ynet",
     "name": "ynet",
@@ -24,9 +23,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "Dedicated N12 input unverified; earlier n12-ID feed was mako mixed news.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.n12.co.il/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "channel13",
@@ -38,9 +40,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://13tv.co.il/news/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "kan",
@@ -52,9 +57,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "blocked",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
-    "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "evidenceNote": "Direct publisher access returned HTTP 403. Public Google News RSS index returned HTTP 200 with exact-publisher metadata. Indexed headlines are filtered to the requested publisher domain and may be delayed; this is not direct RSS or actual app push receipt.",
+    "checkedAt": "2026-12-07T15:47:12.271435+00:00",
+    "pushStatus": "collector-test-required",
+    "indexedAvailable": true,
+    "indexedUrl": "https://news.google.com/rss/search?q=site%3Akan.org.il+when%3A7d&hl=he&gl=IL&ceid=IL%3Ahe",
+    "indexedCheckedAt": "2026-12-07T15:53:01.973208+00:00"
   },
   {
     "id": "channel14",
@@ -108,9 +116,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "blocked",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
-    "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "evidenceNote": "Direct publisher access returned HTTP 403. Public Google News RSS index returned HTTP 200 with exact-publisher metadata. Indexed headlines are filtered to the requested publisher domain and may be delayed; this is not direct RSS or actual app push receipt.",
+    "checkedAt": "2026-12-07T15:47:12.271435+00:00",
+    "pushStatus": "collector-test-required",
+    "indexedAvailable": true,
+    "indexedUrl": "https://news.google.com/rss/search?q=site%3Ahaaretz.co.il+when%3A7d&hl=he&gl=IL&ceid=IL%3Ahe",
+    "indexedCheckedAt": "2026-12-07T15:53:01.973208+00:00"
   },
   {
     "id": "israel-hayom",
@@ -150,9 +161,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://hamal.co.il/main",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "mako",
@@ -178,9 +192,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "Current mako navigation links V1 to www.v-1.co.il; brand remains requested.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.v-1.co.il/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "calcalist",
@@ -192,9 +209,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.calcalist.co.il/home/0,7340,L-8,00.html",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "globes",
@@ -220,9 +240,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "blocked",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
-    "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "evidenceNote": "Direct publisher access returned HTTP 403. Public Google News RSS index returned HTTP 200 with exact-publisher metadata. Indexed headlines are filtered to the requested publisher domain and may be delayed; this is not direct RSS or actual app push receipt.",
+    "checkedAt": "2026-12-07T15:47:12.271435+00:00",
+    "pushStatus": "collector-test-required",
+    "indexedAvailable": true,
+    "indexedUrl": "https://news.google.com/rss/search?q=site%3Athemarker.com+when%3A7d&hl=he&gl=IL&ceid=IL%3Ahe",
+    "indexedCheckedAt": "2026-12-07T15:53:01.973208+00:00"
   },
   {
     "id": "bizportal",
@@ -234,9 +257,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.bizportal.co.il/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "ice",
@@ -248,9 +274,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.ice.co.il/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "arutz7",
@@ -304,9 +333,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "blocked",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
-    "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "evidenceNote": "Direct publisher access returned HTTP 403. Public Google News RSS index returned HTTP 200 with exact-publisher metadata. Indexed headlines are filtered to the requested publisher domain and may be delayed; this is not direct RSS or actual app push receipt.",
+    "checkedAt": "2026-12-07T15:47:12.271435+00:00",
+    "pushStatus": "collector-test-required",
+    "indexedAvailable": true,
+    "indexedUrl": "https://news.google.com/rss/search?q=site%3Abhol.co.il+when%3A7d&hl=he&gl=IL&ceid=IL%3Ahe",
+    "indexedCheckedAt": "2026-12-07T15:53:01.973208+00:00"
   },
   {
     "id": "0404",
@@ -318,9 +350,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://0404.co.il/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "hidabroot",
@@ -332,9 +367,12 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.hidabroot.org/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   },
   {
     "id": "one",
@@ -360,8 +398,11 @@ export const OUTLETS = [
     "rssUrl": null,
     "rssStatus": "unverified",
     "rssLabel": "RSS not connected",
-    "evidenceNote": "No usable publisher feed verified in the dated bounded check; no fabricated substitute.",
+    "evidenceNote": "Public publisher headline listing returned HTTP 200; structured JSON/headline anchors parsed directly. This is publisher-page polling, not RSS or captured app pushes.",
     "checkedAt": "2026-12-07T09:42:00Z",
-    "pushStatus": "collector-test-required"
+    "pushStatus": "collector-test-required",
+    "headlinesUrl": "https://www.sport5.co.il/",
+    "headlinesAvailable": true,
+    "headlinesCheckedAt": "2026-12-07T15:47:12.271435+00:00"
   }
 ];

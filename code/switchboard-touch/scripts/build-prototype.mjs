@@ -1,11 +1,13 @@
 import {readFileSync,writeFileSync,mkdirSync,existsSync,readdirSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 import path from 'node:path';
+import {OUTLETS} from '../lib/news-feeds.ts';
 import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>readFileSync(path.join(root,p),'utf8');
 const strip=p=>stripTypeScriptTypes(read(p),{mode:'strip'}).replace(/[\t ]+$/gm,'');
+writeFileSync(path.join(root,'public/outlets.js'),'export const OUTLETS='+JSON.stringify(OUTLETS,null,2)+';\n');
 const engine=strip('lib/switchboard.ts');
 writeFileSync(path.join(root,'public/engine.js'),engine);
 writeFileSync(path.join(root,'public/classification.js'),strip('lib/news-feeds.ts'));
@@ -13,7 +15,7 @@ const namespace=(source,exports)=>`(()=>{\n${source.replace(/^export\s+(?=(?:asy
 const News=namespace(strip('lib/news-feeds.ts'),'FEEDS,OUTLETS,loadFeeds');
 const Voice=namespace(strip('app/api/voice/route.ts'),'voiceHealth,handleVoice,handleVoices');
 const assets={};
-for(const name of ['console.css','console.js','codebook.js','operator-state.js','musical-sound.js','instrument-samples.js','item-signal.js','legacy.html'])assets['/'+name]={body:read('public/'+name),type:name.endsWith('.css')?'text/css; charset=utf-8':name.endsWith('.html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8'};
+for(const name of ['console.css','console.js','codebook.js','operator-state.js','musical-sound.js','instrument-samples.js','item-signal.js','audio-control.js','input-readiness.js','source-sounds.js','manual-data.js','legacy.html'])assets['/'+name]={body:read('public/'+name),type:name.endsWith('.css')?'text/css; charset=utf-8':name.endsWith('.html')?'text/html; charset=utf-8':'text/javascript; charset=utf-8'};
 for(const name of readdirSync(path.join(root,'public/audio')).filter(n=>n.endsWith('.wav')))assets['/audio/'+name]={body:readFileSync(path.join(root,'public/audio',name)).toString('base64'),type:'audio/wav',binary:true};
 for(const name of readdirSync(path.join(root,'public/audio/instruments')).filter(n=>n.endsWith('.wav')))assets['/audio/instruments/'+name]={body:readFileSync(path.join(root,'public/audio/instruments',name)).toString('base64'),type:'audio/wav',binary:true};
 for(const [name,type] of [['index.html','text/html; charset=utf-8'],['switchboard.css','text/css; charset=utf-8'],['switchboard.js','text/javascript; charset=utf-8'],['engine.js','text/javascript; charset=utf-8'],['classification.js','text/javascript; charset=utf-8'],['outlets.js','text/javascript; charset=utf-8'],['board-view.js','text/javascript; charset=utf-8'],['notification-sound.js','text/javascript; charset=utf-8'],['operator-panel.css','text/css; charset=utf-8'],['narrator-panel.js','text/javascript; charset=utf-8'],['narrator-panel.css','text/css; charset=utf-8']])assets['/'+name]={body:read('public/'+name),type};

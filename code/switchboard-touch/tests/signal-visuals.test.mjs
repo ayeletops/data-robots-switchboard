@@ -1,0 +1,7 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {SignalVisuals,audibleContextTime} from '../public/signal-visuals.js';
+const item={id:'one',arrivalIndex:0,offeredAt:0,primaryCategory:'local',relatedTopics:['politics']};
+test('bright light events follow actual scheduled voice starts, not the offered state or timer tick',()=>{const visuals=new SignalVisuals();visuals.record(item,0,5,0);assert.equal(visuals.at(item.id,5).any,false);visuals.record(item,0,5,1);assert.equal(visuals.at(item.id,4.99).any,false);assert.deepEqual(visuals.at(item.id,5.01),{any:true,main:true,topics:[]});assert.equal(visuals.at(item.id,5.09).any,false);});
+test('each related pixel flashes only for its own accent; hold, mute and Stop clear scheduled flashes',()=>{const visuals=new SignalVisuals();visuals.record(item,250,10,1);assert.deepEqual(visuals.at(item.id,10.02),{any:true,main:false,topics:['politics']});visuals.clear(item.id);assert.equal(visuals.at(item.id,10.03).any,false);visuals.record(item,500,11,1);visuals.clear();assert.equal(visuals.at(item.id,11.02).any,false);});
+test('visual output clock includes audio hardware timing and pauses with a suspended context',()=>{assert.equal(audibleContextTime({state:'suspended'},100),-Infinity);assert.equal(audibleContextTime({state:'running',currentTime:10,outputLatency:.08},100),9.92);assert.ok(Math.abs(audibleContextTime({state:'running',currentTime:10,getOutputTimestamp:()=>({contextTime:9.8,performanceTime:1000})},1050)-9.85)<1e-9);});

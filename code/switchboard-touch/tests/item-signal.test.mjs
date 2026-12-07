@@ -1,22 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {rhythmForItem,nextSignalPulse,signalIsLit,shuffledBag} from '../public/item-signal.js';
-import {createConsole,ingestItem} from '../public/operator-state.js';
+import {rhythmForItem,nextSignalPulse,signalIsLit,shuffledBag,scheduledSignalPulses,RHYTHM_VERSION,TOPIC_RHYTHMS,signalBeatStrength,signalAnchor} from '../public/item-signal.js';
+import {createConsole,ingestItem,upgradeAlertRhythms,E,transition} from '../public/operator-state.js';
 
-test('all 78 simultaneously offered arrivals can have distinct stable recurring rhythms',()=>{
- const rhythms=Array.from({length:78},(_,arrivalIndex)=>rhythmForItem({arrivalIndex}));
- assert.equal(new Set(rhythms.map(r=>JSON.stringify(r))).size,78);
- for(const r of rhythms){assert.equal(r.offsetsMs[0],0);assert.equal(r.offsetsMs.length,3);assert.ok(r.offsetsMs[1]>0&&r.offsetsMs[2]>r.offsetsMs[1]&&r.offsetsMs[2]<r.cycleMs);}
- const item={arrivalIndex:12,offeredAt:10000},r=rhythmForItem(item);
- for(const offset of r.offsetsMs){assert.equal(signalIsLit(item,10000+offset+5),true);assert.equal(signalIsLit(item,10000+r.cycleMs+offset+5),true);}
- assert.equal(nextSignalPulse(item,9999),10000);assert.equal(nextSignalPulse(item,10000),10000+r.offsetsMs[1]);assert.equal(nextSignalPulse(item,10000+r.offsetsMs[2]+1),10000+r.cycleMs);
-});
+test('items keep independent stable tempos and staggered phases rather than one shared beat',()=>{const rhythms=Array.from({length:78},(_,arrivalIndex)=>rhythmForItem({arrivalIndex,primaryCategory:'politics',relatedTopics:[]}));assert.equal(new Set(rhythms.map(r=>r.beatMs)).size,78);for(const r of rhythms){assert.equal(r.version,RHYTHM_VERSION);assert.ok(r.beatMs>=500&&r.beatMs<=2060);assert.deepEqual(r.offsetsMs,[0,r.beatMs,r.beatMs*2,r.beatMs*3]);assert.deepEqual(r.topicLayers,[]);}assert.ok(new Set(rhythms.map(r=>r.phaseMs)).size>50);const item={arrivalIndex:12,offeredAt:10000,primaryCategory:'health'},r=rhythmForItem(item),anchor=signalAnchor(item);for(const at of r.offsetsMs){assert.equal(signalIsLit(item,anchor+at+5),true);assert.equal(signalIsLit(item,anchor+r.cycleMs+at+5),true);}assert.equal(nextSignalPulse(item,anchor),anchor+r.beatMs);});
 test('rhythm is archived on first arrival and source revisions retain that exact item signal',()=>{
  let s=createConsole(0);const raw={source:'rss',outlet:'ynet',outletId:'ynet',externalId:'one',text:'first',category:'world'};
  s=ingestItem(s,raw,1);const rhythm=s.board.items[0].alertRhythm;
- s=ingestItem(s,{...raw,externalId:'two'},2);s=ingestItem(s,{...raw,text:'revised'},3);
+ s=ingestItem(s,{...raw,externalId:'two',relatedTopics:['health']},2);s=ingestItem(s,{...raw,text:'revised'},3);
  assert.deepEqual(s.board.items[0].alertRhythm,rhythm);assert.notDeepEqual(s.board.items[1].alertRhythm,rhythm);assert.deepEqual(rhythmForItem(JSON.parse(JSON.stringify(s.board.items[0]))),rhythm);
 });
 test('rehearsal shuffle bags vary arrival order without losing or duplicating any source/category',()=>{
  const input=Array.from({length:26},(_,i)=>i);const bag=shuffledBag(input,()=>.2);assert.notDeepEqual(bag,input);assert.deepEqual([...bag].sort((a,b)=>a-b),input);assert.deepEqual(input,Array.from({length:26},(_,i)=>i));
 });
+
+test('lookahead preserves a constant audio grid across uneven scheduler wakeups without duplicate beats',()=>{const item={arrivalIndex:3,offeredAt:20,expiresAt:10000},beats=[];let cursor;for(let now=0;now<10000;now+=47){const batch=scheduledSignalPulses(item,now,cursor);beats.push(...batch);cursor=batch.at(-1)??cursor;}assert.ok(beats.length>4);assert.equal(new Set(beats).size,beats.length);for(let i=1;i<beats.length;i++)assert.equal(beats[i]-beats[i-1],rhythmForItem(item).beatMs);assert.ok(beats.every(at=>at<item.expiresAt));const resumed=scheduledSignalPulses(item,8000,beats[0]);assert.ok(resumed.every(at=>at>=8020));});
+test('unresolved old burst patterns upgrade without changing their item, source, pitch, listener or deadline',()=>{let s=ingestItem(createConsole(0),{source:'rss',outlet:'ynet',outletId:'ynet',externalId:'old',text:'test',category:'world'},1);s=transition(s,E.audioReady(s.board,s.board.items[0].id,2));const old={version:'acoustic-item-rhythm-v1',cycleMs:2800,offsetsMs:[0,175,350]};s={...s,board:{...s.board,items:[{...s.board.items[0],alertRhythm:old},{...s.board.items[0],id:'completed',status:'caught',alertRhythm:old}]}};const before=s.board.items[0],next=upgradeAlertRhythms(s,10);assert.equal(next.board.id,s.board.id);assert.equal(next.activeShiftId,s.activeShiftId);assert.equal(next.board.items[0].id,before.id);assert.equal(next.board.items[0].expiresAt,before.expiresAt);assert.equal(next.board.items[0].sourceOrdinal,before.sourceOrdinal);assert.equal(next.board.items[0].alertRhythm.version,RHYTHM_VERSION);assert.strictEqual(next.board.items[1].alertRhythm,old);assert.strictEqual(upgradeAlertRhythms(next,11),next);});
+
+test('related topics add distinct offbeat patterns while preserving every main beat and excluding duplicate/main tags',()=>{const base=rhythmForItem({primaryCategory:'politics',relatedTopics:['politics','politics']});assert.deepEqual(base.offsetsMs,[0,500,1000,1500]);const patterns=new Set();for(const id of Object.keys(TOPIC_RHYTHMS)){const r=rhythmForItem({primaryCategory:null,relatedTopics:[id,id]});assert.deepEqual(r.topicLayers,[id]);assert.ok(r.offsetsMs.length>4);assert.ok(base.offsetsMs.every(at=>r.offsetsMs.includes(at)));assert.equal(new Set(r.offsetsMs).size,r.offsetsMs.length);patterns.add(JSON.stringify(r.offsetsMs));}assert.equal(patterns.size,14);const combined=rhythmForItem({primaryCategory:'local',relatedTopics:['weather','health']});assert.deepEqual(combined.topicLayers,['weather','health']);assert.ok(combined.offsetsMs.includes(125));assert.ok(combined.offsetsMs.includes(875));});
+test('different item starts and indices do not collapse onto a shared grid, while accents remain quieter',()=>{const a={arrivalIndex:0,primaryCategory:'local',relatedTopics:['politics'],offeredAt:10},b={...a,arrivalIndex:1,offeredAt:350};assert.notEqual(nextSignalPulse(a,450),nextSignalPulse(b,450));assert.equal(signalBeatStrength(a,510),1);assert.equal(signalBeatStrength(a,260),.55);assert.equal(signalBeatStrength(a,2260),.55);});

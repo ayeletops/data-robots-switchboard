@@ -73,8 +73,11 @@
 
 
 
+
+
+
 const STATUSES               = ["processing", "queued", "pending", "playing", "caught", "interrupted", "missed", "error"];
-const SOURCES               = ["rss", "push", "simulated"];
+const SOURCES               = ["rss", "publisher", "push", "simulated"];
 
 function validTime(now        )         {
   if (!Number.isFinite(now) || now < 0) throw new Error("A finite, nonnegative timestamp is required.");

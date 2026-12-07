@@ -1,77 +1,66 @@
-# Designer handoff — touchscreen listening board
+# Designer handoff — local listening board
 
-Current direction, 7 December 2026. This revision implements the user's latest decisions: recorded acoustic instruments, touchscreen controls only, and continuous **press to listen**. The headphone cord, plug, drag interaction and click-to-play behavior are superseded. [PDR](PDR.md) maps the tools used at every analysis and code layer.
+Shared implementation, 7 December 2026. Designer appearance baseline: `a2f3ce2` on `feature/operator-console`. The complete technical legend is in Manual and `outputs/manual/complete-legend.html`. That legend and the live board use the same codebook, pixel geometry and source sound mappings.
 
-## The experience
+## Experience and face
 
-A crowded, text-free listening board gives a gallery visitor many simultaneous demands on their attention. The visitor presses and holds any blinking notification tile to listen; no operator shift is required. A headline plays only while that button is held. Other incoming signals continue. Listening costs time and sustained physical attention; the board keeps receiving news.
+A crowded, text-free touchscreen demands sustained attention to many simultaneous news calls. Fixed position identifies the outlet. The large button color identifies its publisher-supplied main category; the small pixels show independently inferred related topics. Several pixels can illuminate together. Source identity also has a fixed instrument within the selected trial palette. Pitch and recurring rhythm distinguish items. No location, pitch, blink or color indicates urgency or editorial priority.
 
-The pixel-style reset control sits below Stop. It archives the current stream in the log and starts a fresh board with the same input settings; existing records are preserved.
+There are 26 fixed outlet zones in codebook order, read left to right across rows. Two slots per source give 52 buttons; Setup can enable three per source, giving 78. Within a source, the first empty slot in display order is filled. There is no priority among the two or three sockets. The oldest audio-ready item from that source gets its next free slot; an earlier item still preparing can be overtaken. Other sources cannot borrow this zone.
 
-Use a frameless pixel-inspired instrument panel with a black field and crisp square geometry. Keep socket rings and sidebar instrument markings; make all sidebar markings white and distribute its controls evenly. The reset square matches the Stop square in size. Remove the outer frame, zone separators, and top/bottom rulers. Each signal has one 92%-black (`#141414`) circular touch button without an outline at rest, surrounded by 15 92%-black square or horizontal rectangular subcategory pixels. Pixels fill their assigned grid cells, touching at edges without overlapping. On every call pulse, the main button flashes its main-category color and morphs into a square; active subcategory pixels flash their own subcategory colors instead. While held for listening, the category-colored square and active subcategory pixels remain visible without a center play icon or border. Preserve the outlet layout and category-color assignments. There is no simulated lead, jack, patching gesture or headphone-based interaction.
+Retain the designer's black field, square geometry, category colors and fixed pixel positions. Idle buttons are dark circles. A calling button pulses and morphs toward a square; its related-topic pixels pulse together in their own colors. While held, the main square and related pixels stay visible. No outlet or category text appears on the board. The requested white **QUEUE** beneath the backlog bars is the queue abbreviation. Strips switch fully off/on; the bottom N strips light for N waiting items. Readable Manual and Log support presentation and explanation.
 
-The main face has no visible topic or outlet text. Source identity comes from stable position. The central control morphs between circle and square with the signal; fixed pixel positions identify detected related topics. Sound reinforces the primary category. The readable Manual and Log are available for teaching and explanation. The current restored navigation exposes all three views; do not silently reintroduce the rolled-back gallery-only layout.
+## Touch and timing
 
-## Geometry and meaning
+Hold continuously to hear a prepared headline. Its own reminder stops while held; other calls continue. Natural completion while held counts as Heard in full. Early release, touch cancellation, focus loss or interrupted playback records Interrupted and clears that item; it does not pause or return to the queue. Holding after completion never starts a replacement automatically. Mouse hold and held Space/Enter provide equivalents.
 
-There are 26 fixed outlet zones, in codebook order, read left to right across rows. Each zone has two buttons: **52 total**. Setup also supports three per outlet: **78 total**. New items use a free button within their own outlet zone. Other zones cannot borrow that location. A source's location does not imply importance, political alignment or an assigned topic.
+Setup offers 10 seconds, 30 seconds, 1 minute (default) or 2 minutes from the time a prepared item reaches a tile. Playing audio may finish beyond the deadline. New arrivals never displace current items. The shared queue is untimed and includes audio-ready items awaiting their source’s slots and preparation beyond its available capacity. Each of twelve bars represents one off-board item; full means 12 or more. The log keeps the exact total. A full Haaretz zone can create queue pressure while every other source is empty.
 
-The source roster is ynet, N12, Channel 13, Kan, Channel 14, i24NEWS, Walla, Haaretz, Israel Hayom, Maariv, Hamal, mako, V1, Calcalist, Globes, TheMarker, Bizportal, ICE, Arutz 7, Srugim, Kikar HaShabbat, Behadrei Haredim, 0404, Hidabroot, ONE and Sport 5. A position reserves a brand identity; it does not establish that its live transport is connected.
+Stop cancels all reminder instruments, scheduled auditions and narration immediately. Input, board deadlines and logging continue. The speaker control enables or mutes reminders. A deliberate hold can still start narration.
 
-The page and instrument background, main button and idle subcategory pixels are 92% black (`#141414`). The button is round at rest and flashes the publisher's supplied main-category color as it morphs into a square while calling. Unknown or ambiguous publisher framing uses the Unknown / Unclassified fallback. Related topics are independently inferred by Hebrew/English keyword rules; their fixed square/rectangular positions identify them, and each active pixel flashes its own subcategory color, distinct from the main category. Several can illuminate together. Inferred labels must never silently replace missing publisher framing.
+## Listener and records
 
-## Press to listen
+The former Reset control now means New listener. It acknowledges handover with a brief flash and begins the next numbered listener record. Every tile, waiting item, pitch sequence, intake cursor and response deadline continues. Refresh restores the same listener. This button must not clear the board.
 
-1. A pending notification's large square and related pixels blink together in the same socket for up to 30 seconds.
-2. Press and keep holding any calling tile. Its own flicker stops as the prepared headline plays; other calls continue.
-3. Release to stop immediately. Release before completion records **Interrupted**, clears that tile and allows a waiting item from that source to take its place. It does not pause or requeue the interrupted item.
-4. Only natural playback completion while held records **Heard in full**. Holding after completion does not automatically start a replacement item.
-5. The square **Stop** control stops current headline playback. Touch cancellation, loss of pointer capture, focus loss or hiding the page also stop an unfinished hold.
+Each listener record separates arrivals during that listener, inherited unresolved items, heard outcomes, expiry/interruption and handover. If Listener 1 receives a headline and Listener 2 completes it, only Listener 2 receives the heard credit. Listener 1 retains Handed over. The log defaults to the current listener and allows previous listeners, all listeners in the stream, and combined totals across saved streams. JSON retains full events; CSV follows the selected view. Records stay in this browser, not in Git or the designer checkout.
 
-A mouse hold and a held Space/Enter key on a focused button provide equivalents during development. A short tap is a short attempt, never a command to play a whole headline. Historical shift records remain in archived logs, but new activity is not grouped by shift. The final touch display still needs field testing, especially long presses, accidental release and touch target size.
+## Sound legend
 
-## Recorded instrument codebook
+The current rule is **instrument per outlet**, replacing the older category-to-instrument design. Within each of the three palettes, all 26 outlets use distinct recorded instrument identities. Palettes can reuse recordings across their alternative sets. Drums & percussion is the default. Wood & skin and Mallets & metal emphasize those timbres, supplemented with other percussion to keep all outlet identities distinct.
 
-Instrument assignment follows the **main category**. Related-topic lamps add no extra sounds. These assignments are editable working choices; the requirement to use instrument recordings is the user's decision.
+Same-source arrivals advance eight relative percussion offsets: −5, −3, 0, +2, +4, +7, +9 and +12 semitones, then repeat. Tuned mallets follow the C-major pentatonic sequence. These offsets do not claim every drum has a precise musical note. Each item has its own fixed interval and staggered phase; related topics add quieter extra hits within that independent pattern. Related-topic patterns are listed alongside their colors in the manual. Reminders preserve that item's pitch and pattern until heard, expired or deliberately changed by palette selection. There is no backing orchestration loop.
 
-| Main category | Instrument |
-| --- | --- |
-| Politics & government | Grand piano |
-| Local news | Woodblock |
-| World news | Concert harp |
-| Economics | Harpsichord |
-| Health | Soprano recorder |
-| Science & technology | Vibraphone |
-| Sport | Snare drum |
-| Culture | Marimba |
-| Environment | Kalimba |
-| Weather | Glockenspiel |
-| Security / military — proposed topic | Timpani |
-| Crime / justice — proposed topic | Bass drum |
-| Society / education — proposed topic | Tenor saxophone |
-| Religion / faith — proposed topic | Tubular bells |
-| Publisher category unknown | Claves; no inferred primary category |
+Manual offers low/mid/high auditions for every source and an all-source sequence. Palette changes preserve the board/listener and update unresolved items with a recorded sound-change boundary. Completed items retain their recorded sound metadata. Bundled CC0 VCSL recordings are actual acoustic samples; sample loading failures remain system errors rather than synthetic beep substitutes.
 
-Every unique incoming item advances the musical sequence: **C4 D4 E4 G4 A4 C5 D5 E5 G5 A5**, then repeats. Pitched instruments transpose a recording from the nearest bundled anchor. Drums, woodblock and claves retain their recorded pitch. Timpani is treated as percussion because this selected recording has no verified root pitch. Every item, pitched or unpitched, gets its own three-strike rhythm and independent 2.8–4.18 second repeat cycle. That rhythm repeats unchanged and also drives its white arrival light. The first 78 arrival patterns are distinct. The exact three-strike patterns and cycle lengths are assistant implementation choices; the user requires a distinct recurring rhythm per item.
+## Full legend and analysis provenance
 
-A single item repeats the same recorded tone in its assigned rhythm; it does not play a tune internally. Reminders retain their original instrument, note and rhythm. New items add different patterns; held items stop their own pattern immediately, and completed, interrupted or expired items leave the soundscape. Revisions and new shifts do not restart the sequence. Intake order is this client's observed order, not a guaranteed global chronology between outlets. The manual includes individual instrument auditions, a one-pass instrument palette, and **Run changing demo**. The latter archives the current stream and starts new shuffled category/outlet arrivals every four seconds. It is a changing rehearsal rather than a repeating orchestral clip. Repeated fixture texts remain labelled synthetic.
+Manual contains: outlet zone numbering and socket order; a tile drawing; numbered 7×7 pixel map; all fifteen pixel positions, dimensions and hex colors; all source instrument assignments; pitch examples; every signal state and control; listener/log rules; shared queue and offer timing; and input/analysis meanings. Ten topics come from the user's list, four are marked proposed additions, and Unknown is a fallback. Pixel 15 marks unknown main category; pixels 1–14 show inferred topics.
 
-The source library uses a different octave naming convention: filename C4 sounds at MIDI 72. The runtime anchors use sounding MIDI pitch, verified from the recordings.
+Missing/ambiguous publisher framing remains Unknown. Hebrew/English keyword rules can assign multiple related topics without replacing publisher categories. Direct RSS, public publisher listing, Google News indexed headline, synthetic demo, timed replay and actual paired Android capture retain distinct provenance. Startup snapshots are labelled and excluded by default. Quiet live periods are possible. Connection errors belong to the system, not listener misses.
 
-The 18 bundled WAV recordings come from the **Versilian Community Sample Library**, released as CC0. There are 15 distinct instrument identities, including the unknown-category signal; piano, harpsichord and recorder have two anchors. [Provenance and processing](../references/instruments/manifest.json) includes pinned source paths, checksums and the licence. Audio works from local files with no instrument-service account or runtime audio CDN. A failed load produces a notice and silence, never a replacement electronic beep. Headline narration remains a separate layer.
+## Local collaboration boundary
 
-## Time, backlog and record
+This is the shared implementation. Fetch/pull before editing and follow `DESIGNER-SYNC-WORKFLOW.md`. Physical touchscreen behavior, final Hebrew narration choice and actual publisher app delivery still need field verification.
 
-Pending notification tiles blink in place, with the large square and related pixels flashing together, until pressed by touch or mouse or they expire 30 seconds after being offered. Queued items start their countdown only when offered a socket; new arrivals do not evict existing items. A held, playing headline can finish beyond its offer deadline.
+Current top bar: Stop outside the board; LIVE / DEMO button highlights and switches the active input. Switching input archives the previous stream and preserves its logs. The complete legend shows actual category colors, without the earlier grayscale filter.
 
-The backlog gauge measures prepared items waiting off the board, from zero to 52; its upper marker means the scale is exceeded. The other gauge remains reserved: no invented urgency or importance score is implemented.
+Latest user revision: expiration is selectable (10 seconds, 30 seconds, 1 minute or 2 minutes) from offer; remove the top-left logo. QUEUE stays steady and counts source-capacity overflow, including blocked preparation. Preparing for a free socket does not momentarily light Q.
 
-The log retains every incoming item, publisher framing, related-topic analysis, observed timing, source revisions, shifts and outcomes. It distinguishes heard, expired, interrupted, unresolved and system-error records. An interrupted item remains readable in the log after its button clears. Receiving, offering and listening can occur in different shifts. Unattended events remain separate. JSON and protected CSV exports travel between machines; browser storage itself does not sync through Git.
+## Current listener directory and continuous demo
 
-## Working together
+The Log opens with All listeners, listing every locally saved listener across all input streams, including those who received zero new items. Each row shows start date/time, input, status, incoming/heard/missed totals and an Open listener button. Listener numbers remain local to their original stream; date/time and input distinguish matching numbers. Opening a row switches archive and listener together and clears stale text/status filters. Current-listener and whole-stream selectors remain available. Browser records from a different origin/computer require export/import or the original browser; this directory does not claim cloud access.
 
-Edit `code/switchboard-touch/public/console.css` for the face and printed-manual appearance, `codebook.js` for shared positions/colors/instrument assignments, `console.js` for interaction and rendering, and `musical-sound.js` for sample playback. Edit the TypeScript state/feed sources instead of generated `engine.js` and `classification.js`.
+Demo alternates unused real publisher headlines with newly generated topic-tagged scenarios from the connected feeds, paced at the selected demo cadence. It includes existing feed headlines as demonstration material rather than pretending they arrived simultaneously as pushes. Real outlet, supplied category, link and publication time remain intact. When the pool is empty or feeds are unavailable, newly composed fictional Hebrew fillers keep arrivals going. The text itself announces a fictional demo scenario. A filler’s source position is an assigned rehearsal position, never a statement that the outlet published it. The Log explicitly distinguishes REAL PUBLISHER HEADLINE / paced demo delivery and GENERATED FICTIONAL FILLER.
 
-Run `npm run dev -- --port 8810`; open `http://127.0.0.1:8810/`. No npm or pip application packages need installing. The bundled exercise is synthetic and labelled as rehearsal in the manual and log. Setup selects live RSS or the Android bridge. Twelve RSS addresses have dated verification; the others remain disconnected. Real publisher-app push delivery, final narrator quality and the physical touch screen require field validation.
+A browser-wide demo history preserves used normalized headlines, pending real headlines and the generator’s sequence across new listeners, refreshes and input changes. Duplicate headlines across outlets/polls are not replayed. Fillers vary action, topic, setting, sentence form and participation details; a non-wrapping serial continues composition instead of recycling the fourteen old exercise WAVs. Narration reads the actual new text, using the local Carmit preview route or an available configured voice. Instrument identity, item rhythms, continuous hold and selectable offer-window rules are unchanged. Strict LIVE never adds generated fillers.
 
-The earlier 20-socket interface remains at `/legacy.html` as historical reference. Its cord, alert beeps and older design rules do not describe this default touchscreen face.
+Demo color correction: real feed headlines often omit publisher categories. `public/tile-color.js` keeps publisher fields unchanged but uses an inferred topic color for paced Demo items when possible. The unknown-publisher pixel remains on; Log and CSV identify `demo-inferred-topic`. Known publisher categories always win. Strict Live stays neutral when publisher framing is missing; items with no recognizable topic remain neutral in Demo as well. The category palette itself is unchanged. This is an explicit Demo presentation fallback introduced for the reported beige-button regression.
+
+Steady rhythm / timing update: each item keeps its instrument and pitch; each item runs at its own fixed tempo and phase, with related topics adding distinct quieter extra hits. Timers prepare beats 200 ms ahead and schedule their exact time on the Web Audio clock. Missed background beats are skipped without a catch-up burst. Holding an item, its expiry, speaker mute or Stop cancel its scheduled voices. Pending old burst signals migrate on load; completed archive records keep their original rhythm metadata. Source/listener changes do not scramble an existing item's rhythm.
+
+Setup → Answer window offers 10 seconds, 30 seconds, 1 minute and 2 minutes. The default remains 1 minute, and the selected value persists after refresh. Changing only this setting preserves the board, queue and listener, recalculates pending deadlines from the original offer time and records the change. Shortening may immediately expire an older pending offer; held narration remains protected. New items promoted from the queue receive the selected full window.
+
+Generated main-topic update: every generated scenario has an explicit `raw.demoMainTopic`, matching `primaryCategory` and a non-neutral codebook color. The topic is assigned by the generator, not attributed to a publisher. Missing topics in unresolved older generated items are repaired without changing their socket, deadline, rhythm or listener. Real publisher fields remain intact. Demo now alternates one real headline and one generated scenario while feed headlines are available; during quiet/offline periods it continues generating. The alternating phase persists across refreshes. This 1:1 mix is an implementation choice to prevent category-less real headlines from crowding generated colors out of the presentation.
+Current sound direction supersedes the shared-4/4 experiment: each item repeats at its own fixed 0.5–2.06-second base interval, with a stable staggered start offset. First 78 arrivals have distinct base intervals. The result is an overlapping, raindrop-like texture, not a common downbeat. Related-topic accents use subdivisions of each item's own cycle, retaining the topic-to-pattern mapping and the source instrument/item pitch.
+
+Current light/sound contract: dim category color means an unresolved offer is waiting. A bright main flash follows that item's scheduled main hit; a bright related-topic pixel follows that topic's scheduled accent. The small arrival LED marks any actual scheduled hit from that item. Flashes are driven by scheduled Web Audio voice starts and audio-output timestamps, not an independent flashing animation. Stop, mute, hold and expiry clear their scheduled flashes. While held, the listening tile remains steadily visible. Pixel 15 and the top source-status dots are metadata/status markers, not separate voices. Coincident related accents may share one recorded hit.

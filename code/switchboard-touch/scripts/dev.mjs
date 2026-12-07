@@ -6,12 +6,13 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {registerHooks} from 'node:module';
 import {spawn} from 'node:child_process';
+import {createLocalNarrator} from './local-narrator.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const publicRoot = path.join(root, 'public');
 const args = process.argv.slice(2);
 const portArg = args.indexOf('--port');
-const port = Number(portArg >= 0 ? args[portArg + 1] : process.env.PORT || 5173);
+const port = Number(portArg >= 0 ? args[portArg + 1] : process.env.PORT || 8810);
 if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Use a valid --port.');
 
 // Load local runtime values without printing them. Environment values win.
@@ -138,9 +139,16 @@ function json(res,status,value) {
   res.end(body);
 }
 
+const localNarrator=createLocalNarrator(path.resolve(root,'../../work/runtime-narration'));
 const server = http.createServer(async (req,res) => {
   try {
     const url = new URL(req.url || '/', `http://${req.headers.host || `127.0.0.1:${port}`}`);
+    if(url.pathname==='/api/local-health'&&req.method==='GET')return json(res,200,{localBridge:false,paired:false,voiceConfigured:await localNarrator.available(),narrator:'Mac Carmit / local preview'});
+    if(url.pathname==='/api/local-voice'&&req.method==='POST'){
+      const origin=req.headers.origin;if(origin&&origin!==url.origin)return json(res,403,{error:'Local origin required.'});
+      let bytes=0;const chunks=[];for await(const chunk of req){bytes+=chunk.length;if(bytes>20000)return json(res,413,{error:'Narration request too large.'});chunks.push(chunk);}
+      try{const {text}=JSON.parse(Buffer.concat(chunks).toString('utf8')),audio=await localNarrator.speak(text);res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store'});res.end(audio);}catch(error){json(res,error.status||500,{error:error.message||'Local narration failed.'});}return;
+    }
     const route = routes[url.pathname];
     if (route) {
       const method = req.method || 'GET';

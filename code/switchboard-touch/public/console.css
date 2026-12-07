@@ -98,3 +98,46 @@
 .stop-button,#input-indicator{display:none}
 .console-nav button{border:0}
 .socket-diagram{background:none}
+
+.input-health-panel{border:1px solid #899681;padding:14px 16px;margin:18px 0}.input-health-panel h3{margin:0 0 8px;font-size:1rem}#input-status{margin:0;line-height:1.6;font-size:.85rem}#input-status[data-state=unavailable]{color:#8e3528}#input-indicator{position:relative}#input-indicator:after{content:"";position:absolute;right:3px;bottom:6px;width:5px;height:5px;border-radius:50%;background:#b6a26a}#input-indicator[data-state=connected]:after{background:#a1bf8f}#input-indicator[data-state=unavailable]:after{background:#e48b72}
+
+/* Local lab additions: shared codebook legend and listener controls. */
+.stop-button{display:grid}.listener-change{animation:listener-handover .7s ease-out}@keyframes listener-handover{0%,35%{background:#fff;color:#111311}100%{background:transparent;color:var(--ink)}}
+.full-legend .topic-index{grid-template-columns:repeat(3,minmax(0,1fr))}.full-legend .topic-swatch{min-width:28px;width:28px;height:26px;display:grid;place-items:center;border-radius:0;font:11px ui-monospace,monospace;color:#111;border:1px solid #5a6652}.full-legend .topic-entry{align-items:start}.legend-definitions{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px 22px}.legend-definitions dt{font:12px/1.6 ui-monospace,monospace;text-transform:uppercase}.legend-definitions dd{margin:0;font-size:.9rem}.lamp-map{display:grid;grid-template:repeat(7,1fr)/repeat(7,1fr);width:min(100%,350px);aspect-ratio:1;gap:4px;margin:25px auto}.lamp-map-cell{display:grid;place-items:center;border:1px solid #6f7b63;color:white;font:14px ui-monospace,monospace;text-shadow:0 1px 2px #000}.lamp-map-center{display:grid;place-items:center;padding:8px;text-align:center;border:1px solid #7d8b70;background:#b3aba3;font:11px/1.6 ui-monospace,monospace}.palette-picker{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font:12px ui-monospace,monospace}.palette-picker select{padding:10px;background:var(--paper);color:var(--print);border:1px solid #899681;min-height:44px}.sound-table-wrap{overflow-x:auto}.sound-table{width:100%;border-collapse:collapse;font-size:.85rem;margin:20px 0}.sound-table th{text-align:left;font:11px ui-monospace,monospace;text-transform:uppercase}.sound-table td,.sound-table th{padding:11px 9px;border-bottom:1px solid #9da98f}.sound-table td .paper-button{margin:2px 4px 2px 0;padding:6px 9px;min-height:40px}.control-legend{display:grid;gap:16px}.control-key{display:flex;gap:16px;align-items:start}.control-key>span{flex:0 0 30px}.control-key svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.3}.control-key strong{font-size:.9rem}.control-key p{font-size:.85rem;margin:3px 0}.combined-summary{border-block:1px solid #899681;padding:14px 0;font:12px/1.7 ui-monospace,monospace;letter-spacing:.02em}.log-state.handed-over{background:#d9dacc}
+@media(max-width:900px){.full-legend .topic-index{grid-template-columns:repeat(2,minmax(0,1fr))}.legend-definitions{grid-template-columns:130px minmax(0,1fr)}}@media(max-width:500px){.full-legend .topic-index{grid-template-columns:1fr}.legend-definitions{grid-template-columns:1fr;gap:5px}.legend-definitions dd{margin-bottom:12px}.sound-table td,.sound-table th{padding:9px 5px}.sound-table td:last-child{min-width:180px}}
+
+/* Q identifies the combined queue, underneath its twelve bars. */
+.backlog-counter{grid-template-rows:100px 16px;row-gap:5px;height:121px}
+.backlog-label{font:600 12px/16px ui-monospace,SFMono-Regular,Consolas,monospace;color:#fff;letter-spacing:0;text-align:center}
+
+/* The technical legend must show the actual category colors. */
+.document-view{filter:none}
+
+/* Queue strips are discrete binary lamps, filled from the bottom. */
+.backlog-bar,.backlog-bar.filled{width:36px;height:2.5px;max-height:100%}
+.backlog-bar{background:#333}
+.backlog-bar.filled{background:#fff}
+/* Static logo, global Stop and explicit input-mode switch. */
+.brand-mark{cursor:default}
+.console-nav #stop-button{display:grid;min-width:40px;min-height:40px;width:40px;height:40px;border:1px solid #aaa;border-radius:0;color:#fff}
+.console-nav .mode-button{display:flex;gap:3px;width:auto;min-width:100px;padding:3px;color:#777;font:600 10px/1 ui-monospace,SFMono-Regular,Consolas,monospace;border:1px solid #444;border-radius:0}
+.mode-button span{padding:9px 6px}
+.mode-button[data-mode=live] .mode-live,.mode-button[data-mode=demo] .mode-demo,.mode-button[data-mode=replay] .mode-demo{background:#eee;color:#141414}
+.mode-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:600px){.console-nav{gap:4px;padding-inline:12px}.console-nav nav,.nav-tools{gap:2px}.console-nav button{width:32px;min-width:32px}.console-nav #stop-button{width:32px;min-width:32px;height:36px;min-height:36px}.console-nav .mode-button{min-width:88px}.mode-button span{padding:9px 4px}}
+
+/* Queue lamps display occupancy only, never item flicker or pulse. */
+#backlog-counter,#backlog-bars,.backlog-bar,.backlog-label{animation:none!important;transition:none!important;opacity:1!important;visibility:visible!important}
+
+.backlog-label{font-size:10px;letter-spacing:.02em;white-space:nowrap}
+.listener-directory{border:1px solid #899681;padding:14px;margin-bottom:26px}.listener-directory>summary{cursor:pointer;font:600 13px ui-monospace,monospace}.listener-directory-scroll{max-height:300px;overflow:auto;margin-top:14px}.listener-directory table{width:100%;border-collapse:collapse;font-size:.8rem}.listener-directory th,.listener-directory td{text-align:left;padding:9px 10px;border-bottom:1px solid #b4b8ac;white-space:nowrap}.listener-directory th{position:sticky;top:0;background:var(--paper);z-index:1;font:11px ui-monospace,monospace}.listener-directory .paper-button{padding:5px 10px;min-height:34px}
+
+/* Dim color identifies a waiting item; bright flashes follow its actual scheduled audio. */
+.socket.available .touch-target{background:var(--topic);opacity:.3}
+.socket.available.main-hit .touch-target{opacity:1}
+.socket.calling .related-light.on{opacity:.25}
+.socket.calling .related-light.on.topic-hit{opacity:1}
+.socket.calling .related-light.on[data-topic=unclassified]{opacity:.45}
+.socket.calling .arrival-light{background:#262626;border-color:#555}
+.socket.calling.audio-hit .arrival-light,.socket.playing .arrival-light{background:#fff;border-color:#fff}
+.socket.playing .touch-target,.socket.playing .related-light.on{opacity:1}

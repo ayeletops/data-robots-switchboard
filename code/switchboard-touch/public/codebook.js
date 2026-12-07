@@ -2,7 +2,7 @@ import {OUTLETS} from './outlets.js';
 export {OUTLETS};
 // One editable codebook drives the face, technical manual, log and sound.
 // Topic colors follow the user's supplied swatches; instrument choices remain editable.
-export const CODEBOOK_REVISION='A.7';
+export const CODEBOOK_REVISION='A.7 / R.4';
 export const TOPICS=[
   {id:'politics',name:'Politics & government',color:'#2C2D50',instrument:'piano'},
   {id:'local',name:'Local news',color:'#4C92B7',instrument:'woodblock'},
@@ -28,3 +28,6 @@ const PACKAGES={'com.goldtouch.ynet':'ynet','com.channel2.mobile.ui':'n12','com.
 export function identifyOutlet(value=''){const s=String(value).trim(),lower=s.toLowerCase();return PACKAGES[s]||OUTLETS.find(o=>[o.id,o.name,o.hebrewName,o.displayName].some(v=>v.toLowerCase()===lower))?.id||null;}
 export function socketLayout(slots=2){return OUTLETS.flatMap(o=>Array.from({length:slots},()=>o.id));}
 export function zoneReference(index){return `${String(index+1).padStart(2,'0')}`;}
+
+// Shared tile coordinates: row, column, row span, column span in the 7×7 detail grid.
+export const PIXEL_LAYOUT=[[1,1,1,1],[1,2,1,2],[1,4,1,2],[1,6,1,2],[2,7,1,1],[3,7,1,1],[5,7,1,1],[6,7,1,1],[7,7,1,1],[7,5,1,2],[7,3,1,2],[7,1,1,2],[6,1,1,1],[4,1,1,1],[2,1,1,1]];

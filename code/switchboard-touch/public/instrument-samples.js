@@ -89,5 +89,110 @@ export const INSTRUMENT_SAMPLES=[
     "instrument": "claves",
     "rootMidi": null,
     "url": "/audio/instruments/claves.wav"
+  },
+  {
+    "instrument": "tom high",
+    "rootMidi": null,
+    "url": "/audio/instruments/tom-high.wav"
+  },
+  {
+    "instrument": "frame drum",
+    "rootMidi": null,
+    "url": "/audio/instruments/frame-drum.wav"
+  },
+  {
+    "instrument": "tom low",
+    "rootMidi": null,
+    "url": "/audio/instruments/tom-low.wav"
+  },
+  {
+    "instrument": "darbuka",
+    "rootMidi": null,
+    "url": "/audio/instruments/darbuka.wav"
+  },
+  {
+    "instrument": "conga",
+    "rootMidi": null,
+    "url": "/audio/instruments/conga.wav"
+  },
+  {
+    "instrument": "cajon",
+    "rootMidi": null,
+    "url": "/audio/instruments/cajon.wav"
+  },
+  {
+    "instrument": "bongo high",
+    "rootMidi": null,
+    "url": "/audio/instruments/bongo-high.wav"
+  },
+  {
+    "instrument": "bongo low",
+    "rootMidi": null,
+    "url": "/audio/instruments/bongo-low.wav"
+  },
+  {
+    "instrument": "stick click",
+    "rootMidi": null,
+    "url": "/audio/instruments/stick-click.wav"
+  },
+  {
+    "instrument": "hand clap",
+    "rootMidi": null,
+    "url": "/audio/instruments/hand-clap.wav"
+  },
+  {
+    "instrument": "hi-hat",
+    "rootMidi": null,
+    "url": "/audio/instruments/hi-hat.wav"
+  },
+  {
+    "instrument": "cowbell",
+    "rootMidi": null,
+    "url": "/audio/instruments/cowbell.wav"
+  },
+  {
+    "instrument": "cabasa",
+    "rootMidi": null,
+    "url": "/audio/instruments/cabasa.wav"
+  },
+  {
+    "instrument": "shaker",
+    "rootMidi": null,
+    "url": "/audio/instruments/shaker.wav"
+  },
+  {
+    "instrument": "tambourine",
+    "rootMidi": null,
+    "url": "/audio/instruments/tambourine.wav"
+  },
+  {
+    "instrument": "agogo",
+    "rootMidi": null,
+    "url": "/audio/instruments/agogo.wav"
+  },
+  {
+    "instrument": "rope snare",
+    "rootMidi": null,
+    "url": "/audio/instruments/rope-snare.wav"
+  },
+  {
+    "instrument": "slit drum",
+    "rootMidi": null,
+    "url": "/audio/instruments/slit-drum.wav"
+  },
+  {
+    "instrument": "concert bass drum",
+    "rootMidi": null,
+    "url": "/audio/instruments/concert-bass-drum.wav"
+  },
+  {
+    "instrument": "muted hand drum",
+    "rootMidi": null,
+    "url": "/audio/instruments/muted-hand-drum.wav"
+  },
+  {
+    "instrument": "tom stick",
+    "rootMidi": null,
+    "url": "/audio/instruments/tom-stick.wav"
   }
 ];
