@@ -4,7 +4,7 @@ A dense, text-free touchscreen news board. **Press and continuously hold an illu
 
 Start with the [designer handoff](docs/DESIGNER-HANDOFF.md) and [PDR: tools and analysis layers](docs/PDR.md).
 
-The prototype has 26 fixed outlet zones and 52 touch buttons (78 optional), a publisher main-category halo, independently analysed related-topic lights, anonymous listener shifts, a cumulative news log and a blueprint manual. The person control starts/ends a shift; the square Stop control stops headline playback. Current navigation exposes Board / Manual / Log; input selection is in Setup.
+The prototype has 26 fixed outlet zones and 52 touch buttons (78 optional). The background, main button and idle perimeter pixels rest at 92% black (`#141414`); each button morphs into a square on a colored call pulse. Fifteen square or horizontal rectangular subcategory pixels fill their separate layout cells without overlapping. When active, each pixel flashes its own subcategory color, distinct from the main category color. The app also has anonymous listener shifts, a cumulative news log and a blueprint manual. The person control starts/ends a shift; the square Stop control stops headline playback. Current navigation exposes Board / Manual / Log; input selection is in Setup.
 
 Alerts use **recordings of actual acoustic instruments**: piano, drums, harp, marimba and others. Arrival order creates a pentatonic sequence; each item repeats its own stable tone and rhythm, with unpitched percussion retaining its natural pitch. New arrivals add patterns; held or finished items stop calling. Recordings are bundled locally under CC0, with [source provenance and checksums](references/instruments/manifest.json). Use **Manual → Run changing demo** for shuffled arrivals every four seconds, or audition instruments individually. Narrated Hebrew exercise headlines use a separate temporary test voice.
 
@@ -33,7 +33,7 @@ The offer window defaults to 60 seconds, with 30 available in Setup. Waiting ite
 | `docs/DESIGNER-HANDOFF.md` | Current interaction, visual and sound specification |
 | `docs/PDR.md` | Tools used at each analysis/code layer, limitations and verification |
 | `code/switchboard-touch/public/console.css` | Touchscreen and technical manual styling |
-| `code/switchboard-touch/public/codebook.js` | Shared topic colors, instruments, musical scale and source positions |
+| `code/switchboard-touch/public/codebook.js` | Shared topic-to-light mapping, instruments, musical scale and source positions |
 | `code/switchboard-touch/public/console.js` | Hold-to-listen interaction, manual, log and operator controls |
 | `code/switchboard-touch/public/musical-sound.js` | Recorded instrument loading and playback |
 | `code/switchboard-touch/lib/` | Queue state and RSS/topic analysis sources |

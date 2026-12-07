@@ -1,0 +1,36 @@
+{
+  "name": "Operator1",
+  "savedOn": "2026-12-07",
+  "userDecision": "Preserve the current switchboard design under the name Operator1 and restore it when the user asks for Operator1.",
+  "snapshotDescription": "Black switchboard with 95%-black main circles, 15 white subcategory indicators, and synchronized category-color flashes.",
+  "files": [
+    {
+      "snapshot": "snapshot/README.md",
+      "target": "README.md"
+    },
+    {
+      "snapshot": "snapshot/docs/DESIGNER-HANDOFF.md",
+      "target": "docs/DESIGNER-HANDOFF.md"
+    },
+    {
+      "snapshot": "snapshot/code/switchboard-touch/public/codebook.js",
+      "target": "code/switchboard-touch/public/codebook.js"
+    },
+    {
+      "snapshot": "snapshot/code/switchboard-touch/public/console.css",
+      "target": "code/switchboard-touch/public/console.css"
+    },
+    {
+      "snapshot": "snapshot/code/switchboard-touch/public/console.js",
+      "target": "code/switchboard-touch/public/console.js"
+    },
+    {
+      "snapshot": "snapshot/code/switchboard-touch/public/index.html",
+      "target": "code/switchboard-touch/public/index.html"
+    },
+    {
+      "snapshot": "snapshot/code/switchboard-touch/public/narrator-panel.css",
+      "target": "code/switchboard-touch/public/narrator-panel.css"
+    }
+  ]
+}

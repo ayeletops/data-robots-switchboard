@@ -6,9 +6,9 @@ Current direction, 7 December 2026. This revision implements the user's latest d
 
 A crowded, text-free listening board gives a gallery visitor many simultaneous demands on their attention. The visitor takes an anonymous shift, then chooses which illuminated button to hold. A headline plays only while that button is held. Other incoming signals continue. Listening costs time and sustained physical attention; the board keeps receiving news across shifts.
 
-Keep the dense black instrument-panel language, precise circular geometry, fine rules, small lamps and analogue backlog gauge. The center of each signal is a touch button, not a cable socket. The pressed center and steady halo show which item is playing. There is no simulated lead, jack, patching gesture or headphone-based interaction.
+Use a pixel-inspired instrument-panel language with a black field, crisp square geometry, fine rules and an analogue backlog gauge. Each signal has one 92%-black (`#141414`) circular touch button without an outline at rest, surrounded by 15 92%-black square or horizontal rectangular subcategory pixels. Pixels fill their assigned grid cells, touching at edges without overlapping. On every call pulse, the main button flashes its main-category color and morphs into a square; active subcategory pixels flash their own subcategory colors instead. A small white center mark shows which item is playing. Preserve the outlet layout and category-color assignments. There is no simulated lead, jack, patching gesture or headphone-based interaction.
 
-The main face has no visible topic or outlet text. Source identity comes from stable position. Primary topic identity uses the large colored halo; the smaller lights at fixed angles show related topics. Sound reinforces the primary category. The readable Manual and Log are available for teaching and explanation. The current restored navigation exposes all three views; do not silently reintroduce the rolled-back gallery-only layout.
+The main face has no visible topic or outlet text. Source identity comes from stable position. The central control morphs between circle and square with the signal; fixed pixel positions identify detected related topics. Sound reinforces the primary category. The readable Manual and Log are available for teaching and explanation. The current restored navigation exposes all three views; do not silently reintroduce the rolled-back gallery-only layout.
 
 ## Geometry and meaning
 
@@ -16,7 +16,7 @@ There are 26 fixed outlet zones, in codebook order, read left to right across ro
 
 The source roster is ynet, N12, Channel 13, Kan, Channel 14, i24NEWS, Walla, Haaretz, Israel Hayom, Maariv, Hamal, mako, V1, Calcalist, Globes, TheMarker, Bizportal, ICE, Arutz 7, Srugim, Kikar HaShabbat, Behadrei Haredim, 0404, Hidabroot, ONE and Sport 5. A position reserves a brand identity; it does not establish that its live transport is connected.
 
-The main halo uses the publisher's single unambiguous supplied category. Unknown or ambiguous publisher framing remains neutral. Related topics are independently inferred by Hebrew/English keyword rules, with their method retained in the log. Several can illuminate together. Inferred labels must never silently replace missing publisher framing.
+The background, main button and idle subcategory pixels are 92% black (`#141414`); the button is round at rest and flashes the publisher's supplied main-category color as it morphs into a square while calling. Unknown or ambiguous publisher framing uses the Unknown / Unclassified fallback. Related topics are independently inferred by Hebrew/English keyword rules; their fixed square/rectangular positions identify them, and each active pixel flashes its own subcategory color, distinct from the main category. Several can illuminate together. Inferred labels must never silently replace missing publisher framing.
 
 ## Press to listen
 
