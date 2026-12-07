@@ -9,6 +9,14 @@ const ready = (s, externalId, at) => {
   return audioReady(n, n.items.at(-1).id, at);
 };
 
+test('default session offers twenty sockets before queuing additional ready items', () => {
+  let s = createSession(0);
+  for (let i = 0; i < 21; i++) s = ready(s, String(i), i + 1);
+  assert.equal(s.items.filter(item => item.status === 'pending').length, 20);
+  assert.equal(new Set(s.items.filter(item => item.status === 'pending').map(item => item.socket)).size, 20);
+  assert.equal(s.items[20].status, 'queued');
+});
+
 test('deduplicates by source, outlet and external id; archives revisions without changing narrated text', () => {
   const initial = createSession(100);
   const one = arrive(initial, 'a', 101);

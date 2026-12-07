@@ -1,6 +1,6 @@
 # Switchboard touchscreen prototype
 
-The current presentation is a real browser application for a touch-enabled Android smart TV. It is the digital prototype of the final physical board; touching a lit audio socket represents plugging the headphones into that socket. The final exhibit still requires fabrication, actual jack/audio electronics, and hardware testing.
+The current presentation is a real browser application for a touch-enabled Android smart TV. It is the digital prototype of the final physical board; drag the orange headphone cord to a lit socket or touch the socket directly to connect. The final exhibit still requires fabrication, actual jack/audio electronics, and hardware testing.
 
 ## Start on this Mac
 
@@ -14,7 +14,7 @@ Open **http://127.0.0.1:8766/** on the Mac. Keep the launcher open. The launcher
 
 On the touch TV, join the same trusted network as the Mac and open `http://<Mac-network-address>:8766/`. Pair once at `/pair`. Get the private pairing code by opening **http://127.0.0.1:8766/api/local-pairing** in the paired Mac browser. The code is not embedded in source or the published page. Keep the Mac awake during the presentation. No display connection or Android app is needed for the browser demo itself.
 
-Use **Setup → Test Hebrew voice**, then **Begin listening**. Touch a lit socket to connect. Touch another lit socket to interrupt and switch, or use **Disconnect**. **End session** makes the ledger available for review. Caught means playback actually finished, not that someone understood it. Source/group/removal events are preserved as input evidence separately from playable items.
+Use **Setup → Test Hebrew voice**, then **Begin listening**. Drag the orange cord to a lit socket or touch the socket to connect. Choose another lit socket to interrupt and switch, or use **Disconnect**. **End session** makes the ledger available for review. Caught means playback actually finished, not that someone understood it. Source/group/removal events are preserved as input evidence separately from playable items.
 
 ## Modes and explicit prototype rules
 
@@ -39,7 +39,7 @@ Run `node scripts/export-alert-preview.mjs` to create an 8.77s WAV under the pro
 
 ## Reset and single headphone cord
 
-The circular reset control stops the run and clears counts/queue while preserving exportable session logs. Exactly one headphone cord follows the currently playing socket. Switching moves the same cord; disconnect, finish and stop park it unplugged. No cable trail accumulates. The detailed listening history stays in the log. Heard increments only on completed playback. Default answer window25s, current browser setting90s; timer begins on offer, not while queued, and never interrupts a playing item.
+The circular reset control stops the run and clears counts/queue while preserving exportable session logs. Drag the orange headphone cord to a lit socket, or touch a socket directly. Exactly one headphone cord follows the currently playing socket. Switching moves the same cord; disconnect, finish and stop park it unplugged. No cable trail accumulates. The detailed listening history stays in the log. Heard increments only on completed playback. Default answer window25s, current browser setting90s; timer begins on offer, not while queued, and never interrupts a playing item.
 
 ## Voice
 

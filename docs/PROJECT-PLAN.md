@@ -2,7 +2,7 @@
 
 4 December 2026. This document summarizes current decisions rather than carrying forward older concept history.
 
-1. **Digital prototype:** browser on a touch-enabled Android smart TV; Mac supplies local collection, text-to-speech and archives. Current12 sockets, single headphone cord, binary lamps, radar alerts, FIFO backlog, counters and retained logs are implemented.
+1. **Digital prototype:** browser on a touch-enabled Android smart TV; Mac supplies local collection, text-to-speech and archives. Current 20 sockets in a compact 4×5 grid, single headphone cord, binary lamps, radar alerts, FIFO backlog, counters and retained logs are implemented.
 2. **Inputs:** five verified publisher RSS feeds plus explicitly disconnected Haaretz/Channel13. RSS checks every30s with20s API cache; publisher latency is additional. Android listener/bridge is built, but complete genuine publisher-push coverage is unverified. Rehearsal is synthetic. Recorded replay preserves observation timing and is labelled.
 3. **Text and voice:** RSS/captured alerts are already text, so this pipeline needs TTS, not Whisper transcription. Category assignment is publisher metadata/transparent keyword baseline with unclassified fallback. No invented intensity or importance score. Carmit is temporary; ElevenLabs account/key, narrator audition and pronunciation approval remain outstanding.
 4. **Interaction:** a ready item gets a free socket or FIFO queue position. Offered items have a configurable answer window. Selecting another socket interrupts the previous narration. Heard requires completed playback. Logs preserve arrival/source times, revisions and state changes; Reset keeps archives. Source errors are technical errors, not visitor misses.

@@ -1,12 +1,19 @@
-import * as E from '/engine.js';
+import * as E from '/engine.js?v=3';
 import {classifyCategory} from '/classification.js';
 import {OUTLETS} from '/outlets.js';
-import {SOURCE_CODES,outletId,pulseOn,boardSummary,headphoneConnection,headphoneCablePath} from '/board-view.js';
+import {SOURCE_CODES,outletId,pulseOn,boardSummary,headphoneConnection,headphoneConnectionPath,headphoneCablePath} from '/board-view.js?v=10';
 import {createNarratorPanel} from '/narrator-panel.js';
 import {OUTLET_PITCHES,CATEGORY_PATTERNS,playNotificationSound} from '/notification-sound.js';
 
 const $ = id => document.getElementById(id);
-const SOCKET_COUNT=12,SOCKET_COLUMNS=4;
+const SOCKET_COUNT=20,SOCKET_COLUMNS=5;
+const SVG_NS='http://www.w3.org/2000/svg';
+const createSvgElement=(tag,attributes={})=>{const element=document.createElementNS(SVG_NS,tag);for(const [key,value]of Object.entries(attributes))element.setAttribute(key,String(value));return element;};
+const cableOverlay=createSvgElement('svg',{class:'patch-cable cable-connection-overlay','aria-hidden':'true',preserveAspectRatio:'none'});
+const cableOverlayGroup=createSvgElement('g',{class:'patch-cord cable-connection'});
+for(const name of ['cord-shadow','cord-outline','cord-jacket','cord-shade','cord-ridge'])cableOverlayGroup.append(createSvgElement('path',{class:name}));
+cableOverlay.append(cableOverlayGroup);cableOverlay.hidden=true;document.body.append(cableOverlay);
+let cableDrag=null;
 const CATEGORY = {
   'current-affairs':{name:'Current affairs',color:'#ff733e',pulse:2.4},
   politics:{name:'Politics',color:'#ffe45b',pulse:3.0},
@@ -80,13 +87,13 @@ function selectedRecord(){if(!ledgerSessionId||ledgerSessionId===session?.id)ret
 function sessionRecords(){const records=new Map();try{for(let i=0;i<localStorage.length;i++){const key=localStorage.key(i);if(key?.startsWith(ARCHIVE_PREFIX)){const record=JSON.parse(localStorage.getItem(key)||'null');if(record?.session?.id)records.set(record.session.id,record);}}}catch{storageOK=false;}if(session)records.set(session.id,currentRecord());return [...records.values()].sort((a,b)=>b.session.startedAt-a.session.startedAt);}
 function refreshSessionPicker(){const picker=$('log-session');picker.replaceChildren();for(const record of sessionRecords()){const option=document.createElement('option');option.value=record.session.id;option.textContent=`${new Date(record.session.startedAt).toLocaleString()} · ${record.session.items.length} items${record.session.id===session?.id?' · latest':''}`;picker.append(option);}if(!ledgerSessionId||!Array.from(picker.options).some(x=>x.value===ledgerSessionId))ledgerSessionId=session?.id||picker.options[0]?.value||null;if(ledgerSessionId)picker.value=ledgerSessionId;}
 function update(next){if(next!==session){session=next;for(const [id,audio] of audioCache){const item=session?.items.find(x=>x.id===id);if(!item||!['queued','pending','playing'].includes(item.status)){if(audio.url)URL.revokeObjectURL(audio.url);audioCache.delete(id);}}save();}render();}
-function snapshot(record=selectedRecord()){return record?{...record.session,presentation:{...record.settings,sourceMeta:record.sourceMeta,exportedAt:new Date().toISOString(),meaningOfHeard:'Audio playback completed; comprehension is not measured.',meaningOfMissed:'Expired or abandoned (interrupted) in summary; detailed statuses remain separate.',meaningOfWaiting:'Ready items queued outside the offered sockets.',cableMeaning:'One headphone cord follows the currently playing socket, then rests unplugged; connection history remains only in the log.'}}:null;}
+function snapshot(record=selectedRecord()){return record?{...record.session,presentation:{...record.settings,sourceMeta:record.sourceMeta,exportedAt:new Date().toISOString(),meaningOfHeard:'Audio playback completed; comprehension is not measured.',meaningOfMissed:'Expired or abandoned (interrupted) in summary; detailed statuses remain separate.',meaningOfWaiting:'Ready items queued outside the offered sockets.',cableMeaning:'Drag the orange headphone cord to a lit socket, or select the socket directly. One cord follows the currently playing socket and rests unplugged afterward; connection history remains only in the log.'}}:null;}
 function download(name,type,content){const u=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
 
 for(let i=0;i<SOCKET_COUNT/SOCKET_COLUMNS;i++){const module=document.createElement('div');module.className='socket-module';module.setAttribute('role','group');module.setAttribute('aria-label',`Socket bank ${i+1}`);$('sockets').append(module);}
 for(let i=0;i<SOCKET_COUNT;i++){
   const button=document.createElement('button');button.className='socket-cell';button.dataset.socket=i;button.setAttribute('aria-label',`Socket ${i+1}, empty`);
-  button.innerHTML=`<span class="socket-label sr-only">${pad(i+1)}</span><span class="lamp" aria-hidden="true"></span><span class="jack" aria-hidden="true"></span><span class="socket-meta sr-only">OPEN LINE</span><span class="call-timer" aria-hidden="true"></span>`;
+  button.innerHTML=`<span class="lamp" aria-hidden="true"></span><span class="jack" aria-hidden="true"></span><span class="socket-meta sr-only">OPEN LINE</span><span class="call-timer" aria-hidden="true"></span>`;
   button.addEventListener('click',()=>selectSocket(i));$('sockets').children[Math.floor(i/SOCKET_COLUMNS)].append(button);
 }
 for(const pattern of CATEGORY_PATTERNS){const span=document.createElement('span');span.textContent=`${pattern.name} ${pattern.code}`;span.title=pattern.label;$('category-legend').append(span);const option=document.createElement('option');option.value=pattern.id;option.textContent=`${pattern.name} · ${pattern.label}`;$('test-sound-category').append(option);}
@@ -133,22 +140,79 @@ function render(){
 function updatePatchCable(current){
   const cable=$('patch-cable'),board=cable.parentElement.getBoundingClientRect();if(!board.width||!board.height)return;
   cable.setAttribute('viewBox',`0 0 ${board.width} ${board.height}`);
-  const connection=headphoneConnection(session,running),jack=connection?$('sockets').querySelector(`[data-socket="${connection.socket}"] .jack`):null;
-  const rect=jack?.getBoundingClientRect(),to=rect?{x:rect.left+rect.width/2-board.left,y:rect.top+rect.height/2-board.top}:{x:board.width*.18,y:board.height-49};
-  const ns='http://www.w3.org/2000/svg',make=(tag,attributes)=>{const element=document.createElementNS(ns,tag);for(const [key,value]of Object.entries(attributes))element.setAttribute(key,String(value));return element;};
-  let group=cable.firstElementChild;
+  const connection=headphoneConnection(session,running),to={x:board.width/2,y:board.height/2-14};
+  let group=cable.querySelector('.patch-cord');
   if(!group){
-    group=make('g',{class:'patch-cord headphone-cord'});
-    for(const name of ['cord-shadow','cord-outline','cord-jacket','cord-ridge'])group.append(make('path',{class:name}));
-    const plug=make('g',{class:'cord-connector connector-to'});
-    plug.append(make('ellipse',{cx:1,cy:6,rx:13,ry:9,class:'connector-shadow'}),make('rect',{x:-10,y:-7,width:20,height:11,rx:3,class:'connector-collar'}),make('rect',{x:-8,y:1,width:16,height:25,rx:5,class:'cord-plug'}),make('rect',{x:-5,y:23,width:10,height:12,rx:3,class:'connector-boot'}));
-    for(const cy of [9,14,19,26,30])plug.append(make('line',{x1:cy<23?-6:-4,x2:cy<23?6:4,y1:cy,y2:cy,class:'connector-rib'}));
-    plug.append(make('line',{x1:-5,x2:-5,y1:5,y2:21,class:'connector-glint'}));group.append(plug);cable.replaceChildren(group);
+    group=createSvgElement('g',{class:'patch-cord headphone-cord'});
+    for(const name of ['cord-shadow','cord-outline','cord-jacket','cord-shade','cord-ridge'])group.append(createSvgElement('path',{class:name}));
+    cable.replaceChildren(group);
   }
   group.dataset.active=String(Boolean(connection));cable.dataset.socket=connection?String(connection.socket):'unplugged';
-  const d=headphoneCablePath({to,width:board.width,height:board.height});for(const path of group.querySelectorAll('path'))path.setAttribute('d',d);
-  group.querySelector('.connector-to').setAttribute('transform',`translate(${to.x} ${to.y})`);cable.removeAttribute('hidden');
+  const d=headphoneCablePath({to,width:board.width,height:board.height,centered:true});for(const path of group.querySelectorAll(':scope > path'))path.setAttribute('d',d);
+  cable.removeAttribute('hidden');
+  if(cableDrag)drawCableConnection(cableDrag.endpoint);
+  else if(connection)drawCableConnection(socketCenter(connection.socket));
+  else cableOverlay.hidden=true;
 }
+
+function cableOrigin(){
+  const rect=$('patch-cable').parentElement.getBoundingClientRect();
+  return {x:rect.left+rect.width/2,y:rect.bottom};
+}
+function socketCenter(index){
+  const jack=document.querySelector(`.socket-cell[data-socket="${index}"] .jack`);
+  if(!jack)return null;
+  const rect=jack.getBoundingClientRect();
+  return {x:rect.left+rect.width/2,y:rect.top+rect.height/2};
+}
+function drawCableConnection(endpoint){
+  if(!endpoint){cableOverlay.hidden=true;return;}
+  const origin=cableOrigin();
+  cableOverlay.setAttribute('viewBox',`0 0 ${window.innerWidth} ${window.innerHeight}`);
+  const path=headphoneConnectionPath(origin,endpoint);
+  for(const element of cableOverlayGroup.querySelectorAll(':scope > path'))element.setAttribute('d',path);
+  cableOverlay.hidden=false;
+}
+function socketUnderPointer(x,y){return document.elementFromPoint(x,y)?.closest('.socket-cell')||null;}
+function moveCableDrag(event){
+  if(!cableDrag||event.pointerId!==cableDrag.pointerId)return;
+  const socket=socketUnderPointer(event.clientX,event.clientY),index=socket?Number(socket.dataset.socket):null;
+  const target=socket&&running&&session?.items.some(item=>item.socket===index&&item.status==='pending')?socket:null;
+  cableDrag.target?.classList.remove('cable-target');
+  target?.classList.add('cable-target');
+  cableDrag.target=target;
+  cableDrag.endpoint=target?socketCenter(index):{x:event.clientX,y:event.clientY};
+  drawCableConnection(cableDrag.endpoint);
+}
+function endCableDrag(event,drop){
+  if(!cableDrag||event.pointerId!==cableDrag.pointerId)return;
+  const target=drop?socketUnderPointer(event.clientX,event.clientY):null;
+  const socket=target?Number(target.dataset.socket):null;
+  cableDrag.target?.classList.remove('cable-target');
+  cableDrag=null;
+  headphonePanel.classList.remove('dragging');
+  if(Number.isInteger(socket)){
+    if(!running||!session)selectSocket(socket);
+    else if(!session.items.some(item=>item.socket===socket&&item.status==='pending'))notify('Choose a lit socket with a waiting call.');
+    else selectSocket(socket);
+  }
+  updatePatchCable(active());
+}
+
+const headphonePanel=document.querySelector('.headphone-panel');
+headphonePanel.setAttribute('aria-label','Orange cable. Drag to a lit socket to connect; sockets are also selectable.');
+headphonePanel.addEventListener('pointerdown',event=>{
+  if(cableDrag||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+  event.preventDefault();
+  cableDrag={pointerId:event.pointerId,endpoint:{x:event.clientX,y:event.clientY},target:null};
+  headphonePanel.classList.add('dragging');
+  headphonePanel.setPointerCapture(event.pointerId);
+  drawCableConnection(cableDrag.endpoint);
+});
+headphonePanel.addEventListener('pointermove',moveCableDrag);
+headphonePanel.addEventListener('pointerup',event=>endCableDrag(event,true));
+headphonePanel.addEventListener('pointercancel',event=>endCableDrag(event,false));
+headphonePanel.addEventListener('lostpointercapture',event=>endCableDrag(event,false));
 
 function bell(level,topic,outlet){
   if(settings.ring==='off')return;
@@ -376,7 +440,7 @@ if(!['radar','telemetry'].includes(settings.sound))settings.sound='radar';
 $('input-mode').value=settings.mode;$('voice-mode').value=settings.voice;$('waiting-seconds').value=String(settings.waiting);$('arrival-seconds').value=String(settings.interval);$('ring-level').value=settings.ring;$('notification-sound').value=settings.sound;$('start-backlog').checked=settings.backlog;
 for(const checkbox of document.querySelectorAll('#feed-choices input'))checkbox.checked=settings.feeds.includes(checkbox.value);
 settings.feeds=settings.feeds.filter(id=>OUTLETS.some(x=>x.id===id&&x.rssAvailable));if(!settings.feeds.length)settings.feeds=OUTLETS.filter(x=>x.rssAvailable).map(x=>x.id);
-// Older twelve-socket archives remain reviewable; a new six-socket run starts separately.
+// Sessions created for a different socket count remain archived and reviewable.
 if(session&&!session.endedAt&&session.config.socketCount!==SOCKET_COUNT){session=E.endSession(session,Date.now());save();}
 const narratorPanel=createNarratorPanel({initialSelection:settings.narrator||null,onSelect:chooseNarrator,onAudition:auditionNarrator});
 $('narrator-button').addEventListener('click',()=>{if(running||starting)return;narratorPanel.setSelection(settings.narrator||null);narratorPanel.open();});

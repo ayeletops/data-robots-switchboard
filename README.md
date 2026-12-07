@@ -1,6 +1,6 @@
 # DATA ROBOTS — News Switchboard
 
-A touchscreen prototype for a physical news switchboard. Put on headphones, watch incoming lamps, and choose which news to hear. One cord follows the active socket. More news arrives while you listen.
+A touchscreen prototype for a physical news switchboard. Put on headphones, watch incoming lamps, and choose which news to hear by dragging the orange cord to a lit socket or tapping the socket. One cord follows the active socket. More news arrives while you listen.
 
 **Designer: start with [the handoff](docs/DESIGNER-HANDOFF.md).** The narrator and physical fabrication are still in development.
 
@@ -22,7 +22,7 @@ For the Android touch TV, use the Mac's LAN address on port8766, pair at `/pair`
 
 ## Current behavior
 
-- Twelve compact sockets (4×3), one narration at a time, single headphone cord.
+- Twenty compact sockets (4×5), one narration at a time, single headphone cord.
 - Binary on/off lamps; outlet blink patterns and distinct radar-sound registers; category beep rhythms. No importance ranking.
 - Total received / Heard / Missed, plus a separate FIFO waiting meter. Heard means playback finished. Missed includes expired and interrupted items; logs retain the distinction.
 - Offered items expire after a configurable answer window (default25s; the author's test browser uses90s). Queued items have no timer; playing items cannot expire mid-sentence.

@@ -4,14 +4,14 @@ Current direction, 4 December 2026. User has explicitly authorized this GitHub s
 
 ## Experience
 
-A news switchboard with the atmosphere of a phone exchange / war room / COMINT listening post. It should communicate pressure, divided attention and missed information. Touch a lit socket to hear its Hebrew headline; switching interrupts the previous item. Only one item can play at a time.
+A news switchboard with the atmosphere of a phone exchange / war room / COMINT listening post. It should communicate pressure, divided attention and missed information. Drag the headphone cord to a lit socket or touch the socket to hear its Hebrew headline; switching interrupts the previous item. Only one item can play at a time.
 
 ## Confirmed visual and interaction decisions
 
 - Use the latest dark telephone-exchange reference: worn dark metal, brass jack rims, ivory numbered tags and small domed lamps.
-- Twelve smaller sockets in a 4×3 touchscreen grid. This is the implemented demo layout; final fabricated grid still open.
+- Twenty closely spaced sockets in a 4×5 touchscreen grid, without row divider lines or visible number tags. This is the implemented demo layout; final fabricated grid still open.
 - Lights are on/off only. No category/outlet color or brightness encoding.
-- Exactly one headphone cord. It follows the active socket and rests unplugged after finish, disconnect or stop. No accumulated cables or listening trail.
+- Exactly one headphone cord. It can be dragged to a lit socket and follows the active socket; it rests unplugged after finish, disconnect or stop. No accumulated cables or listening trail.
 - Main-board text stays minimal: legends, Total received / Heard / Missed and the separate waiting meter. Setup, narrator chooser and session records stay in dialogs behind icon controls.
 - No priority ranking or personalized editorial ordering. Ready items queue FIFO when all sockets are occupied.
 - Analogue gauges were requested, but the creator will define their parameters later. Do not invent intensity, relevance or anxiety scores.

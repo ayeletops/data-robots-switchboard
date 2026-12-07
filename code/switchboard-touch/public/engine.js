@@ -96,7 +96,7 @@ function rawCopy(raw                 )                  {
 
 export function createSession(now        , config                         = {})          {
   validTime(now);
-  const settings = { socketCount: 12, waitingMs: 25_000, ...config };
+  const settings = { socketCount: 20, waitingMs: 25_000, ...config };
   if (!Number.isInteger(settings.socketCount) || settings.socketCount < 1 || settings.socketCount > 64 || !Number.isFinite(settings.waitingMs) || settings.waitingMs <= 0) throw new Error("Invalid session configuration.");
   return {
     schemaVersion: 1, id: `session-${now.toString(36)}`, startedAt: now, updatedAt: now, endedAt: null,

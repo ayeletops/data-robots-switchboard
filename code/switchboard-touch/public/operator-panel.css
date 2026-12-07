@@ -17,21 +17,16 @@ dialog{background:#252c30;background-image:var(--operator-noise);color:#e0dcc6;b
 /* Keep operational labels readable on a television. */
 .meters label{font-size:.875rem!important;letter-spacing:.045em!important}.source-legend{font-size:.875rem!important;line-height:1.65!important}#category-legend span{font-size:.875rem!important}.legend>.engraved,.backlog-heading{font-size:.8rem!important}
 /* Rubber patch leads trace the chronological listening route, socket to socket. */
-.patch-cord .cord-outline{stroke:#111413;stroke-width:12px}
-.patch-cord .cord-jacket{stroke:#a89a77;stroke-width:9px}
-.patch-cord .cord-ridge{stroke:#eee3c3;stroke-width:2px;opacity:.34;transform:translate(-1px,-1px)}
-.patch-cord[data-active="false"] .cord-jacket{stroke:#8c8064;stroke-width:9px}
-.patch-cord[data-active="false"] .cord-ridge{stroke:#c7b997;opacity:.3}
-.patch-cord[data-active="true"] .cord-jacket{stroke:#d2bf91;stroke-width:9px}
-.patch-cord .connector-shadow{fill:#050909;opacity:.7;stroke:none;transform:translate(3px,3px)}
-.patch-cord .connector-collar{fill:#aa9c78;stroke:#302e24;stroke-width:1.5px}
-.patch-cord .cord-plug,.patch-cord[data-active="false"] .cord-plug,.patch-cord[data-active="true"] .cord-plug{fill:#353a35;stroke:#111915;stroke-width:1.5px}
-.patch-cord .connector-boot{fill:#252e28;stroke:#111915;stroke-width:1px}
-.patch-cord .connector-rib{stroke:#131c16;stroke-width:1.2px;opacity:.85}
-.patch-cord .connector-glint{stroke:#a5af95;stroke-width:1px;opacity:.35}
-/* Twelve compact jacks; the complete socket cell remains a generous touch target. */
-.socket-grid{grid-template-rows:repeat(3,1fr)}
-.socket-module,.socket-module:nth-child(2){grid-template-columns:repeat(4,minmax(0,1fr));padding:0 14px}
+.patch-cord .cord-shadow{stroke:#71361f;stroke-width:12px;opacity:.26;transform:translate(1px,2px);filter:blur(1px)}
+.patch-cord .cord-outline{stroke:#99441f;stroke-width:9.5px}
+.patch-cord .cord-jacket{stroke:#e46d31;stroke-width:7.6px}
+.patch-cord .cord-shade{stroke:#a84b23;stroke-width:1.1px;opacity:.72;transform:translate(.55px,1.1px)}
+.patch-cord .cord-ridge{stroke:#ffc28c;stroke-width:1.1px;opacity:.82;transform:translate(-.65px,-1.1px)}
+.patch-cord[data-active="false"] .cord-jacket{stroke:#e46d31}
+.patch-cord[data-active="true"] .cord-jacket{stroke:#e46d31}
+/* Compact jacks; the complete socket cell remains a generous touch target. */
+.socket-grid{grid-template-rows:repeat(4,auto)}
+.socket-module,.socket-module:nth-child(2){grid-template-columns:repeat(5,minmax(0,1fr));padding:0 14px}
 .socket-cell{min-height:112px;padding:12px 6px 13px;gap:16px}
 .jack,.socket-module:nth-child(2) .jack,.socket-cell.playing .jack{width:42px;height:42px}
 .jack:after{width:27px;height:27px}
@@ -47,7 +42,51 @@ dialog{background:#252c30;background-image:var(--operator-noise);color:#e0dcc6;b
 @media(max-width:760px){.socket-module,.socket-module:nth-child(2){grid-template-columns:repeat(4,minmax(0,1fr));padding:0 6px}.socket-cell{min-height:108px}.socket-label,.socket-label.sr-only{left:calc(50% - 48px)!important;width:22px!important;font-size:.8rem!important}.patchfield{min-height:390px}}
 @media(max-width:499px){.socket-module,.socket-module:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))}.socket-cell{min-height:108px}.patchfield{min-height:714px}.socket-label,.socket-label.sr-only{left:calc(50% - 58px)!important}}
 
+/* Use one continuous field for the evenly spaced sockets. */
+.socket-grid{position:absolute;inset:0;height:auto;margin:0;grid-template-rows:repeat(4,minmax(0,1fr))}
+.socket-module,.socket-module:nth-child(2){padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.socket-module:before,.socket-module:after{display:none}
+.socket-cell{min-height:0;padding:8px 6px;gap:10px;justify-content:center}
+.patchfield{min-height:450px}
+@media(min-width:1700px){.patchfield{min-height:482px}}
+@media(max-width:760px){.patchfield{min-height:420px}}
+@media(max-width:499px){.patchfield{min-height:420px}}
+.patchfield:after{display:none}
+.backlog-layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr);align-items:stretch;margin-top:16px}
+.backlog-panel{margin:0}
+.headphone-panel{position:relative;min-width:0;min-height:96px}
+
+/* Five sockets per row; hide printed numbers while retaining accessible names. */
+.socket-module,.socket-module:nth-child(2){grid-template-columns:repeat(5,minmax(0,1fr))}
+.socket-label{display:none!important}
+
 /* One headphone lead follows the live connection; no cable history is drawn. */
-.headphone-cord .cord-jacket,.headphone-cord[data-active="false"] .cord-jacket,.headphone-cord[data-active="true"] .cord-jacket{stroke:#747667;stroke-width:8px}
-.headphone-cord .cord-ridge,.headphone-cord[data-active="false"] .cord-ridge,.headphone-cord[data-active="true"] .cord-ridge{stroke:#bdbea9;stroke-width:1.5px;opacity:.35}
-.headphone-cord .cord-outline{stroke-width:11px}
+
+:root{--operator-panel:#e8e4d8}
+body{background:#121714;background-image:radial-gradient(ellipse at 50% 12%,#34382e 0,#171d1b 46%,#0b100f 100%)}
+.cabinet{background:#d1cfc5;background-image:var(--operator-noise),linear-gradient(105deg,#fffdf0 0,#edece3 7%,#d1d1c9 46%,#f0eee3 92%,#acada7 100%);border-color:#f6f2e6;box-shadow:0 25px 48px #000b,inset 0 1px 0 #fff,inset 0 -5px 10px #73766c77}
+.faceplate{background:#e2e0d6;background-image:var(--operator-noise),linear-gradient(112deg,#fbf9ed 0,#e8e6db 48%,#d4d4ca);border-color:#9c9b91;box-shadow:inset 0 1px 0 #fff,inset 0 -6px 10px #77796d44,0 1px 2px #0008}
+.patchfield{background:#d1d1c8;background-image:var(--operator-noise),radial-gradient(ellipse at 48% 26%,#eeece3 0,#dbd9d0 58%,#c1c2b9 100%);border-color:#52554f;box-shadow:inset 0 0 0 2px #a5a59b,inset 0 2px 8px #34383077,inset 0 -1px 0 #fff9}
+.backlog-layout{position:relative;isolation:isolate;transform:perspective(800px) rotateX(6deg);transform-origin:center top;transform-style:preserve-3d;background:#d7d5ca;background-image:var(--operator-noise),linear-gradient(180deg,#fffdf1 0,#e8e6db 10%,#d0d0c6 66%,#b9bbb2 100%);border-radius:2px;box-shadow:0 9px 14px #0009,0 3px 0 #74766c,inset 0 1px 0 #fff,inset 0 -6px 0 #7f817744}
+.backlog-layout:before{content:'';position:absolute;inset:0;z-index:2;border:1px solid #77796e66;box-shadow:inset 0 1px 0 #fff;pointer-events:none}
+.backlog-layout:after{content:'';position:absolute;left:1px;right:1px;bottom:-8px;height:9px;z-index:-1;background:linear-gradient(180deg,#bcbdb3,#777a72);border:1px solid #62655e;box-shadow:0 4px 5px #0008;transform:skewX(-1deg);pointer-events:none}
+.backlog-panel{position:relative;z-index:1;background:#eceae0;background-image:var(--operator-noise),linear-gradient(180deg,#f8f6ec,#e2e0d6);border-color:#888980;box-shadow:inset 0 2px 5px #0005,inset 0 1px 0 #fff,0 1px 2px #0006}
+.headphone-panel{z-index:1;cursor:grab;touch-action:none}
+.headphone-panel.dragging{cursor:grabbing}
+.socket-cell.cable-target{outline:2px solid #e8783b;outline-offset:-4px}
+.cable-connection-overlay{position:fixed;inset:0;z-index:1000;width:100vw;height:100vh;overflow:hidden;pointer-events:none}
+.cable-connection-overlay[hidden]{display:none}
+.meters span{color:#2d322d;text-shadow:0 1px 0 #fff9}
+.meters label{color:#464a43;text-shadow:0 1px 0 #fff9}
+.power>span{border-color:#74766c;background:#65695f;box-shadow:0 0 0 3px #eceae0}
+.backlog-heading{color:#42473f;text-shadow:0 1px 0 #fff8}
+.backlog-heading strong{color:#282d28;text-shadow:0 1px 0 #fff9}
+.queue-scale{color:#666b62}
+.legend{color:#464b43;border-top-color:#9b9b91;box-shadow:inset 0 1px 0 #fff}
+.legend>.engraved,.source-legend>span:first-child{color:#555c52}
+#category-legend span,.source-legend{color:#41473f}
+@keyframes headphone-cable-sway{0%,100%{transform:rotate(-2.1deg) translateX(-1.5px)}50%{transform:rotate(2.1deg) translateX(1.5px) translateY(-1px)}}
+.headphone-panel .patch-cord{transform-box:view-box;transform-origin:50% 100%;animation:headphone-cable-sway 3.2s ease-in-out infinite;will-change:transform}
+@media(prefers-reduced-motion:reduce){.headphone-panel .patch-cord{animation:none}}
+.headphone-panel .patch-cable{overflow:hidden}
+.meters label,.backlog-heading>span,.queue-scale span,.legend>.engraved,.source-legend>span:first-child{display:inline-block;padding:2px 6px;border:1px solid #050505;border-radius:1px;background:linear-gradient(#252525,#080808);color:#fff;font-weight:700;text-shadow:none;box-shadow:inset 0 1px 0 #ffffff22,0 1px 2px #0005}

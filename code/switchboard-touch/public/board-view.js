@@ -46,7 +46,17 @@ export function headphoneConnection(session,running){
   const item=session.items.find(x=>x.id===session.activeId&&x.status==='playing');
   return item&&Number.isInteger(item.socket)?{itemId:item.id,socket:item.socket}:null;
 }
-export function headphoneCablePath({to,width,height}){
+export function headphoneConnectionPath(from,to){
+  const dx=to.x-from.x,dy=to.y-from.y;
+  const bend=Math.min(150,Math.max(32,Math.abs(dx)*.16)),lift=Math.min(150,Math.max(32,Math.abs(dy)*.25));
+  const side=Math.sign(from.x-to.x)||1;
+  return `M ${from.x} ${from.y} C ${from.x+side*bend} ${from.y-lift}, ${to.x+side*bend} ${to.y+lift}, ${to.x} ${to.y}`;
+}
+export function headphoneCablePath({to,width,height,centered=false}){
+  if(centered){
+    const centerX=to.x,centerY=height*.4,loopX=Math.min(43,width*.3),loopY=Math.min(29,height*.3),bottom=height+4;
+    return `M ${centerX} ${bottom} C ${centerX-loopX*.18} ${bottom-19}, ${centerX-loopX*1.03} ${centerY+loopY*.7}, ${centerX-loopX*.9} ${centerY+loopY*.18} C ${centerX-loopX*.75} ${centerY-loopY*.64}, ${centerX+loopX*.94} ${centerY-loopY*.84}, ${centerX+loopX*.86} ${centerY-loopY*.15} C ${centerX+loopX*.8} ${centerY+loopY*.45}, ${centerX+loopX*.23} ${centerY+loopY*.72}, ${centerX+loopX*.45} ${centerY+loopY*.12} C ${centerX+loopX*.64} ${centerY+loopY*.42}, ${centerX+loopX*.4} ${centerY+loopY*.54}, ${centerX+loopX*.18} ${centerY+loopY*.25} C ${centerX+loopX*.02} ${centerY+loopY*.04}, ${centerX+loopX*.31} ${centerY-loopY*.08}, ${centerX+loopX*.45} ${centerY+loopY*.12}`;
+  }
   const origin=width*.52,bottom=height-12,mid=(origin+to.x)/2;
   return `M ${origin} ${height+5} C ${origin} ${bottom-14}, ${mid} ${bottom}, ${to.x} ${bottom} C ${to.x-34} ${bottom}, ${to.x} ${to.y+80}, ${to.x} ${to.y+28}`;
 }
