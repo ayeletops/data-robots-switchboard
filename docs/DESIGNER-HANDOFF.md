@@ -1,5 +1,9 @@
 # Designer handoff
 
+**7 December update:** Start with [the current PDR](PDR.md), which supersedes the earlier visual and interaction specifications below. The current prototype uses 26 fixed outlet zones with 52 sockets (78 optional), category halos and related-topic lamps, pentatonic arrival notes with category instruments, anonymous shifts, a cumulative log, and a blueprint manual. The restored version has visible Board / Manual / Log navigation and input selection in Setup. Run `npm run dev -- --port 8810` and open `http://127.0.0.1:8810/`. The earlier interface is preserved at `/legacy.html`.
+
+The rest of this document records the earlier prototype for context.
+
 Current direction, 4 December 2026. User has explicitly authorized this GitHub sharing; the prototype's final voice and physical design are still open.
 
 ## Experience

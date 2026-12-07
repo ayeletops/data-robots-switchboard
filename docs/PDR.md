@@ -1,0 +1,82 @@
+# PDR — System design and analysis tools
+
+Working implementation, 7 December 2026. The current app is on the local `feature/operator-console` branch. The design is a reviewable prototype; the exact codebook and instrument timbres are editable choices.
+
+## Layers and their tools
+
+| Layer | Tool / implementation | Input and output | What its result means |
+| --- | --- | --- | --- |
+| Publisher RSS intake | Node 24 server; Python standard-library HTTPS compatibility transport; TypeScript XML/Atom parser in `lib/news-feeds.ts` | Publisher XML → dated items with source ID, title, text, link and supplied categories | Published RSS items, not proof of app-push delivery |
+| Android push intake | Existing Java `NotificationListenerService`, Python HTTP bridge and SQLite archive | App notifications → preserved posted/updated/removed events | Actual device receipt requires installed official apps, notification access and a paired bridge; those publisher delivery tests remain outstanding |
+| Publisher main category | Explicit normalized section dictionary in `analyzeTopics` | A single unambiguous recognized publisher category, or an explicitly supplied feed section → primary category | Publisher framing. Missing or ambiguous framing stays unknown; the text classifier cannot fill it silently |
+| Related-topic analysis | Independent Hebrew/English regular-expression rules in `analyzeTopics`; generated into browser `classification.js` | Available headline/summary → several related-topic IDs with method `transparent-keyword-multitag-v1` | Transparent keyword estimates. Negation, ambiguous names, incomplete headlines and context can produce mistakes; no numerical confidence is invented |
+| Source identity / spatial code | Editable `public/codebook.js`, dated `outlets.js` generated from the TypeScript registry | Exact source IDs/names and known app packages → one of 26 fixed source zones | Identity rather than editorial priority; two or three sockets per zone |
+| Queue / availability | Pure TypeScript state machine in `lib/switchboard.ts`, generated as `public/engine.js` | Received → preparing → queued → offered → playing → heard/interrupted/expired/error | FIFO among eligible ready items within source zones. New items do not evict offered ones. Response clock starts at offer; playing audio is protected |
+| Operator shifts | Pure `public/operator-state.js` | Shift start/end plus item events → anonymous shift records and event attribution | A new shift inherits the ongoing board. Unattended events are separate. Heard means successful playback completion, not comprehension |
+| Musical note assignment | Deterministic `noteForArrival` in `public/codebook.js` | Unique intake ordinal → C4 D4 E4 G4 A4 C5 D5 E5 G5 A5, then repeat | Arrival-order musical sequence. Retries, source revisions and repeated reminders retain the original item's note; a new shift does not restart it |
+| Category instrument | `public/musical-sound.js`, native Web Audio oscillators and amplitude envelopes | Publisher primary category → one synthesized instrument family | An editable sound vocabulary. Unknown main category uses neutral sine. Related topics add lights rather than notes |
+| Recurring alert scheduling | Browser scheduler in `public/console.js` | Offered unanswered items → staggered reminders | Targets 2.5-second repeats, with rate and gain control as load grows. Queued items do not call before receiving a socket |
+| Spoken headlines | Bundled synthetic Hebrew WAV fixtures; optional existing Mac Carmit, browser SpeechSynthesis or configured ElevenLabs route | Item text → narration | Carmit is a temporary test voice. Cloud narration uses the configured account and selected account voice; provider keys stay server-side |
+| Live face / Blueprint / log | Browser-native HTML, CSS, SVG and JavaScript | Same source/category codebook → text-free face, technical manual and readable history | No separate copied manual palette: the codebook drives both. Exact visual mappings remain open to designer revision |
+| Persistence / export | Browser `localStorage`, JSON and formula-escaped CSV | Stream, items, original text, revisions, shifts and events → browser archives / downloads | Local to this browser and origin. Browser data is not cross-device cloud backup; export before moving computers |
+| Local build / verification | Node built-in TypeScript stripping and `node:test`; Python standard library for recorder checks | Source → browser modules and optional bundled Worker build | No application npm/pip dependencies. Runtime-generated files remain reproducible from source |
+| Shared development | Git branch, source documentation and checked-in original rehearsal assets | Reviewable changes → designer collaboration | Credentials, caches, recordings and installed runtimes stay excluded by `.gitignore` |
+
+## Publisher category and inferred tags
+
+RSS permits multiple flat category tags without identifying a primary one. This version recognizes a main category only when there is one unambiguous mapped publisher category or an explicit publisher/feed section. It preserves the original category strings separately. The legacy single-category classifier remains for compatibility, but the new face and instruments use the distinct `primaryCategory` field.
+
+The related-topic baseline evaluates all topic rules independently. It requires no external analysis service or account. It is deliberately labelled as rule-based analysis in the log. A future model can replace this layer behind the same fields while retaining method/version, source text coverage and publisher provenance.
+
+The working vocabulary has the user's ten categories, plus four clearly marked proposed additions. Source-sector groupings do not automatically become item topics.
+
+## Timing and recording boundaries
+
+The new face defaults to 52 sockets and a 60-second offer window; Setup supports 78 sockets and 30 seconds. These are implementation settings for review, not claims that the final exhibition values were selected.
+
+RSS polls establish a baseline, excluding old headlines unless the operator explicitly includes a labelled startup backlog. Newly observed entries in a poll are ordered by supplied publication time before ingestion. The musical ordinal therefore records this client's intake order; it does not establish a perfect real-time chronology across publishers. Rehearsal fixtures and imported recordings retain their synthetic/replay provenance.
+
+All received items enter the archive before preparation. Infrastructure errors remain errors, not visitor misses. Global archives survive new shifts. Each transition records its operator association or unattended state. Receiving, offering and hearing an item can happen in different shifts.
+
+The latest gallery-only layout with a square Stop button and front-panel Live/Demo selector was saved under the ignored project `work/revisions/` folder, then rolled back at the user's request. The current visible version restores the board/manual/log navigation; input selection remains in Setup. Do not describe the saved layout as shipped.
+
+## Files a designer is likely to edit
+
+- `code/switchboard-touch/public/console.css`: geometry, material, colors and responsive layout.
+- `code/switchboard-touch/public/codebook.js`: topic colors, source lookup, musical scale and instrument assignments.
+- `code/switchboard-touch/public/index.html`: page and manual structure.
+- `code/switchboard-touch/public/console.js`: live interaction, manual drawing, news log and operator controls.
+- `code/switchboard-touch/public/musical-sound.js`: synthesized instrument envelopes and harmonics.
+- `code/switchboard-touch/lib/news-feeds.ts`: source registry and analysis rules.
+- `code/switchboard-touch/lib/switchboard.ts`: queue and listening state rules.
+
+The earlier designer interface remains at `/legacy.html`; its original CSS is retained. `engine.js` and `classification.js` are generated by the build—edit their TypeScript sources.
+
+## Run and check
+
+Requires Node.js 24+, Python 3.9+, and a browser. The new rehearsal face works with bundled original Hebrew speech files and needs no account.
+
+```sh
+npm run dev -- --port 8810
+npm run build
+npm test
+npm run test:recorder
+```
+
+Open `http://127.0.0.1:8810/`. Live narration on the standalone Node port requires a Hebrew device voice or configured cloud narrator; the paired Mac bridge is a separate existing route. The older `npm run demo` launcher uses ports 5173/8766 and can encounter another running project on those ports; use the explicit dev port for this working branch.
+
+Rebuild the original rehearsal speech on a Mac with the installed Carmit voice:
+
+```sh
+python3 code/switchboard-touch/scripts/export-rehearsal-audio.py
+```
+
+The exporter checks for real audio frames and refuses to claim empty speech files are valid. Generated WAV files are kept in `public/audio/` so a collaborator can run rehearsal without installing the voice.
+
+## Verification and limits
+
+The restored implementation builds and all 74 application tests and six recorder tests pass. New checks cover fixed zones and queue promotion, shift inheritance/unattended attribution, note stability, primary-versus-related provenance, 78-socket restore, interruption handling, CSV protection and real frames in every bundled speech file. Browser inspection confirmed shift start, socket selection, completed Hebrew playback, matching manual and a heard entry in the log.
+
+The most recent user-directed layout restoration keeps visible board/manual/log navigation, verified in the browser. The user subsequently authorized pushing this restored version for designer collaboration.
+
+Twelve of the 26 source brands have a dated RSS address verified on 7 December; the other brands remain explicitly disconnected rather than substituted. The mako feed is counted once as mako, not reused as N12. Actual publisher-app push receipt, final Hebrew narrator quality, television touch input and physical audio routing remain unverified.

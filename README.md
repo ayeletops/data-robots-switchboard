@@ -1,5 +1,23 @@
 # DATA ROBOTS — News Switchboard
 
+## Current working version — 7 December 2026
+
+Start with the [PDR and layer/tool map](docs/PDR.md). The restored prototype has 26 fixed outlet zones, 52 sockets (78 optional), a publisher main-category halo, inferred related-topic lamps, pentatonic arrival notes with category instruments, anonymous listener shifts, a cumulative news log, and a blueprint manual.
+
+Requires Node.js 24+, Python 3.9+ and a browser; no npm/pip packages need installing. Run:
+
+```sh
+npm run dev -- --port 8810
+```
+
+Open **http://127.0.0.1:8810/**. Bundled Hebrew rehearsal speech works without an account. Live input selection is in Setup; Board / Manual / Log navigation is visible in this restored version. The gallery-only revision with separate Stop and Live/Demo controls was rolled back at the user's request.
+
+The default offer window is 60 seconds, with 30 seconds available in Setup. Waiting items remain in the backlog; playing items are protected from expiry. Only completed playback counts as heard. Main-category identity comes from publisher metadata; the related-topic layer uses transparent keyword rules. Twelve of 26 outlet brands have dated RSS verification; RSS is distinct from captured app notifications. See the PDR for current limits and test commands.
+
+## Earlier prototype documentation
+
+The following describes the earlier 20-socket interface, preserved at **/legacy.html**, and its optional Mac/Android bridge. Its older geometry, source list and sound code do not describe the current default face. The current PDR supersedes those details.
+
 A touchscreen prototype for a physical news switchboard. Put on headphones, watch incoming lamps, and choose which news to hear by dragging the orange cord to a lit socket or tapping the socket. One cord follows the active socket. More news arrives while you listen.
 
 **Designer: start with [the handoff](docs/DESIGNER-HANDOFF.md).** The narrator and physical fabrication are still in development.

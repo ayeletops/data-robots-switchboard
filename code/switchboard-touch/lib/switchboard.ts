@@ -10,6 +10,12 @@ export interface RawNotification {
   outlet: string;
   text: string;
   category: string;
+  outletId?: string;
+  primaryCategory?: string | null;
+  primaryCategoryMethod?: string;
+  publisherCategories?: string[];
+  relatedTopics?: string[];
+  analysisMethod?: string;
   title?: string;
   publishedAt?: string;
   url?: string;
@@ -50,6 +56,8 @@ export interface SessionEvent {
 export interface SessionConfig {
   socketCount: number;
   waitingMs: number;
+  /** Optional fixed source identity for each socket; repeated IDs form a zone. */
+  socketOutlets?: string[];
 }
 
 export interface Session {
@@ -97,7 +105,8 @@ function rawCopy(raw: RawNotification): RawNotification {
 export function createSession(now: number, config: Partial<SessionConfig> = {}): Session {
   validTime(now);
   const settings = { socketCount: 20, waitingMs: 25_000, ...config };
-  if (!Number.isInteger(settings.socketCount) || settings.socketCount < 1 || settings.socketCount > 64 || !Number.isFinite(settings.waitingMs) || settings.waitingMs <= 0) throw new Error("Invalid session configuration.");
+  if (!Number.isInteger(settings.socketCount) || settings.socketCount < 1 || settings.socketCount > 104 || !Number.isFinite(settings.waitingMs) || settings.waitingMs <= 0) throw new Error("Invalid session configuration.");
+  if (settings.socketOutlets && (settings.socketOutlets.length !== settings.socketCount || settings.socketOutlets.some(id => typeof id !== "string" || !id))) throw new Error("Invalid outlet zone configuration.");
   return {
     schemaVersion: 1, id: `session-${now.toString(36)}`, startedAt: now, updatedAt: now, endedAt: null,
     activeId: null, config: settings, items: [], events: [{ id: 1, type: "session-started", at: now }],
@@ -138,9 +147,12 @@ function offerOldest(session: Session, at: number): number {
     .sort((a, b) => a.item.arrivedAt - b.item.arrivedAt || a.index - b.index);
   let offered = 0;
   for (const { item } of queued) {
-    if (offered >= available.length) break;
+    if (!available.length) break;
+    const position = available.findIndex(socket => !session.config.socketOutlets || session.config.socketOutlets[socket] === (item.outletId || item.outlet));
+    if (position < 0) continue;
     item.status = "pending";
-    item.socket = available[offered++];
+    item.socket = available.splice(position, 1)[0];
+    offered++;
     item.offeredAt = at;
     item.expiresAt = at + session.config.waitingMs;
     event(session, "offered", at, item.id, "oldest-ready-arrival");
@@ -205,7 +217,8 @@ export function tick(session: Session, now: number): Session {
   if (!expired.length && !canOffer) return session;
   const next = copy(session);
   expirePending(next, at);
-  offerOldest(next, at);
+  const offered = offerOldest(next, at);
+  if (!expired.length && !offered) return session;
   return next;
 }
 
@@ -294,7 +307,8 @@ export function restoreSession(snapshot: string | unknown, now: number): Session
   const parsed = typeof snapshot === "string" ? JSON.parse(snapshot) : snapshot;
   if (!parsed || typeof parsed !== "object") throw new Error("Invalid session snapshot.");
   const s = parsed as Session;
-  if (s.schemaVersion !== 1 || typeof s.id !== "string" || !Number.isFinite(s.startedAt) || !Number.isFinite(s.updatedAt) || !Array.isArray(s.items) || !Array.isArray(s.events) || !s.config || !Number.isInteger(s.config.socketCount) || s.config.socketCount < 1 || s.config.socketCount > 64 || !Number.isFinite(s.config.waitingMs) || s.config.waitingMs <= 0 || !(s.endedAt === null || Number.isFinite(s.endedAt)) || !(s.activeId === null || typeof s.activeId === "string")) throw new Error("Unsupported or damaged session snapshot.");
+  if (s.schemaVersion !== 1 || typeof s.id !== "string" || !Number.isFinite(s.startedAt) || !Number.isFinite(s.updatedAt) || !Array.isArray(s.items) || !Array.isArray(s.events) || !s.config || !Number.isInteger(s.config.socketCount) || s.config.socketCount < 1 || s.config.socketCount > 104 || !Number.isFinite(s.config.waitingMs) || s.config.waitingMs <= 0 || !(s.endedAt === null || Number.isFinite(s.endedAt)) || !(s.activeId === null || typeof s.activeId === "string")) throw new Error("Unsupported or damaged session snapshot.");
+  if (s.config.socketOutlets && (s.config.socketOutlets.length !== s.config.socketCount || s.config.socketOutlets.some(id => typeof id !== "string" || !id))) throw new Error("Invalid outlet zone configuration.");
   const ids = new Set<string>();
   const sockets = new Set<number>();
   for (const item of s.items) {

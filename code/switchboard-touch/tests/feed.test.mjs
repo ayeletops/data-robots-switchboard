@@ -35,10 +35,10 @@ test('classification is transparent and publisher source categories can override
 test('plain text never returns script or styling markup',()=>{assert.equal(plainText('&lt;script&gt;alert(1)&lt;/script&gt;<style>bad</style><p>שלום</p>'),'שלום');});
 test('missing article links do not collapse unrelated undated entries to the feed URL',()=>{const rows=parseFeed('<rss><channel><item><title>first</title></item><item><title>second</title></item></channel></rss>',source);assert.equal(rows.length,2);assert.equal(rows[0].url,null);});
 test('nested Atom XHTML preserves text order',()=>{const rows=parseFeed('<feed><entry><id>a</id><title>one <b>two</b> three</title></entry></feed>',source);assert.equal(rows[0].title,'one two three');});
-test('registry is exactly the seven requested outlets, with unsupported RSS explicitly disconnected',()=>{
-  assert.deepEqual(OUTLETS.map(s=>s.id),['ynet','n12','haaretz','walla','maariv','channel14','channel13']);
+test('registry contains the 26 requested brands, with unsupported RSS explicitly disconnected',()=>{
+  assert.equal(OUTLETS.length,26);assert.equal(new Set(OUTLETS.map(s=>s.id)).size,26);
   assert.deepEqual(CLIENT_OUTLETS,OUTLETS);
-  assert.deepEqual(FEEDS.map(s=>s.id),['ynet','n12','walla','maariv','channel14']);
+  assert.equal(FEEDS.length,12);assert.equal(FEEDS.some(s=>s.id==='n12'),false);assert.ok(FEEDS.some(s=>s.id==='mako'));
   assert.ok(FEEDS.every(s=>s.url.startsWith('https://')));
   assert.equal(OUTLETS.find(s=>s.id==='haaretz').rssStatus,'blocked');assert.equal(OUTLETS.find(s=>s.id==='channel13').rssStatus,'unverified');
   assert.ok(OUTLETS.every(s=>s.pushStatus==='collector-test-required'));assert.equal(OUTLETS.some(s=>/hayadan|rehearsal|simulated/.test(s.id)),false);
