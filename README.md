@@ -4,6 +4,8 @@ A dense touchscreen news instrument. **Press and continuously hold a calling til
 
 The [complete technical legend](outputs/manual/complete-legend.html) explains every source position, category color, fifteen topic pixels, sound assignment, rhythm accent, signal and control. It is also available in the application's Manual tab. Start with the [designer handoff](docs/DESIGNER-HANDOFF.md) and [PDR: tools and analysis layers](docs/PDR.md).
 
+For a designer-friendly launch with no terminal commands, use [START-HERE.md](START-HERE.md): open the project in desktop VS Code and press F5. The launch configuration uses VS Code’s included Node runtime.
+
 ## Run locally
 
 Requires **Node.js 24+**, **Python 3.9+** and a browser. No npm/pip application packages need installing.

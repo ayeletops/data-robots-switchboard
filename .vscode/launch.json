@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Start news switchboard",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "${execPath}",
+      "env": {
+        "ELECTRON_RUN_AS_NODE": "1",
+        "SWITCHBOARD_HTTP_TRANSPORT": "native"
+      },
+      "program": "${workspaceFolder}/scripts/start-vscode.cjs",
+      "cwd": "${workspaceFolder}",
+      "console": "internalConsole",
+      "internalConsoleOptions": "neverOpen",
+      "skipFiles": ["<node_internals>/**"],
+      "serverReadyAction": {
+        "pattern": "Switchboard local preview: (https?://[^\\s]+)",
+        "uriFormat": "%s",
+        "action": "openExternally"
+      }
+    }
+  ]
+}
