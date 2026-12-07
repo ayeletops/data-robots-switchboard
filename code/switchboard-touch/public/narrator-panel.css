@@ -2,3 +2,5 @@
 
 /* Account administration stays neutral alongside the dark operator panel. */
 .narrator-panel{background:#17191a;color:#f0f0ea;border:1px solid #555b5c;outline:0;box-shadow:0 20px 80px #000b}.narrator-heading,.narrator-toolbar,.narrator-sample,.narrator-footer{background:#202324;border-color:#464a4b}.narrator-list{background:#121415}.narrator-card,.narrator-empty{background:#242829;border-color:#505657;box-shadow:none}.narrator-panel button,.narrator-panel .narrator-use,.narrator-panel .narrator-audition{background:#343a3c;color:#f6f6f0;border-color:#747b7d;box-shadow:none}.narrator-note{color:#c1c7c5}.narrator-preview-link{color:#d2e2e5}.narrator-card.is-selected{outline-color:#ddd}.narrator-panel button:focus-visible,.narrator-panel a:focus-visible,.narrator-panel input:focus-visible{outline-color:#eee}.narrator-other input{accent-color:#bccdd2}
+
+*{font-family:Helvetica,Arial,sans-serif!important}

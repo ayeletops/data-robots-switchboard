@@ -141,3 +141,5 @@
 .socket.calling .arrival-light{background:#262626;border-color:#555}
 .socket.calling.audio-hit .arrival-light,.socket.playing .arrival-light{background:#fff;border-color:#fff}
 .socket.playing .touch-target,.socket.playing .related-light.on{opacity:1}
+
+*{font-family:Helvetica,Arial,sans-serif!important}
