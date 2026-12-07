@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {OUTLETS,INDICATOR_TOPICS,PIXEL_LAYOUT,CODEBOOK_REVISION} from '../public/codebook.js';
+import {OUTLETS,INDICATOR_TOPICS,PIXEL_LAYOUT,contrastInk} from '../public/codebook.js';
 import {topicRhythmLabel} from '../public/item-signal.js';
 import {sourceSound} from '../public/source-sounds.js';
 import {SIGNAL_STATES,CONTROL_KEYS} from '../public/manual-data.js';
@@ -11,11 +11,11 @@ const esc=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').re
 let source=readFileSync(path.join(publicRoot,'index.html'),'utf8');
 let manual=source.slice(source.indexOf('<section id="manual-view"'),source.indexOf('<section id="log-view"')).replace(' hidden>','>').replace(' role="tabpanel" aria-labelledby="tab-manual"','');
 function fill(id,content){const re=new RegExp(`(<([a-z]+)[^>]*\\bid="${id}"[^>]*>)[\\s\\S]*?(<\\/\\2>)`);if(!re.test(manual))throw new Error('Missing legend container: '+id);manual=manual.replace(re,(_,open,tag,close)=>open+content+close);}
-fill('manual-revision',esc(CODEBOOK_REVISION));fill('manual-mode','OFFLINE TECHNICAL LEGEND');fill('manual-listener','Listener numbers and live status are displayed in the running application.');fill('panel-capacity','26 ZONES / 52 OR 78 TILES');
+fill('manual-listener','Listener numbers and live status are displayed in the running application.');
 fill('blueprint-panel',OUTLETS.map((o,i)=>`<div class="blueprint-zone"><span>${i+1}</span><i></i><i></i></div>`).join(''));
 fill('position-index',OUTLETS.map((o,i)=>`<div><span class="zone-ref">${String(i+1).padStart(2,'0')}</span> ${esc(o.name)}</div>`).join(''));
-fill('lamp-map','<span class="lamp-map-center" style="grid-area:3 / 3 / span 3 / span 3">MAIN CATEGORY / HOLD TO LISTEN</span>'+INDICATOR_TOPICS.map((t,i)=>{const [r,c,rs,cs]=PIXEL_LAYOUT[i];return `<span class="lamp-map-cell" style="grid-area:${r}/${c}/span ${rs}/span ${cs};background:${t.color}">${i+1}</span>`;}).join(''));
-fill('topic-index',INDICATOR_TOPICS.map((t,i)=>{const [r,c,rs,cs]=PIXEL_LAYOUT[i];return `<div class="topic-entry${t.proposed?' proposed':''}"><span class="topic-swatch" style="--swatch:${t.color}">${i+1}</span><div><strong>${esc(t.name)}</strong><small>Pixel ${i+1} · ${t.color} · row ${r}, column ${c} · ${rs}×${cs} cells${t.proposed?' · proposed extra':''}</small><small>Related-topic accents: ${esc(topicRhythmLabel(t.id))}</small></div></div>`;}).join(''));
+fill('lamp-map','<span class="lamp-map-center" style="grid-area:3 / 3 / span 3 / span 3">Main category / hold to listen</span>'+INDICATOR_TOPICS.map((t,i)=>{const [r,c,rs,cs]=PIXEL_LAYOUT[i];return `<span class="lamp-map-cell" style="grid-area:${r}/${c}/span ${rs}/span ${cs};background:${t.color};color:${contrastInk(t.color)}">${i+1}</span>`;}).join(''));
+fill('topic-index',INDICATOR_TOPICS.map((t,i)=>{const [r,c,rs,cs]=PIXEL_LAYOUT[i];return `<div class="topic-entry${t.proposed?' proposed':''}"><span class="topic-swatch" style="--swatch:${t.color};color:${contrastInk(t.color)}">${i+1}</span><div><strong>${esc(t.name)}</strong><small>Pixel ${i+1} · ${t.color} · row ${r}, column ${c} · ${rs}×${cs} cells${t.proposed?' · proposed extra':''}</small><small>Related-topic accents: ${esc(topicRhythmLabel(t.id))}</small></div></div>`;}).join(''));
 manual=manual.replace(/<label class="palette-picker">[\s\S]*?<\/label>/,'<p><strong>Three trial palettes:</strong> Drums & percussion; Wood & skin; Mallets & metal. Use the running application for per-source low/mid/high auditions.</p>');
 manual=manual.replace('<th>Fixed instrument</th><th>Try the same instrument at different pitches</th>','<th>Drums & percussion</th><th>Wood & skin</th><th>Mallets & metal</th>');
 fill('source-sound-index',OUTLETS.map((o,i)=>`<tr><td>${String(i+1).padStart(2,'0')}</td><td>${esc(o.name)}</td>${['drums','wood','metal'].map(p=>`<td>${esc(sourceSound(o.id,p).instrument)}</td>`).join('')}</tr>`).join(''));

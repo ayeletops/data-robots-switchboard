@@ -22,6 +22,13 @@ export const TOPICS=[
 export const UNKNOWN={id:'unclassified',name:'Publisher category unknown',color:'#B3ABA3',instrument:'claves'};
 export const INDICATOR_TOPICS=[...TOPICS,UNKNOWN];
 export const topic=id=>TOPICS.find(t=>t.id===id)||UNKNOWN;
+export function contrastInk(color){
+  const hex=/^#([\da-f]{6})$/i.exec(color)?.[1];
+  if(!hex)throw new TypeError(`Expected a six-digit hex color, received ${color}`);
+  const channels=[0,2,4].map(offset=>parseInt(hex.slice(offset,offset+2),16)/255).map(channel=>channel<=.04045?channel/12.92:((channel+.055)/1.055)**2.4);
+  const luminance=.2126*channels[0]+.7152*channels[1]+.0722*channels[2];
+  return luminance>.179?'#000000':'#ffffff';
+}
 export const SCALE={name:'C major pentatonic',notes:[60,62,64,67,69,72,74,76,79,81]};
 export function noteForArrival(index){const midi=SCALE.notes[Math.max(0,index)%SCALE.notes.length];return {midi,frequency:440*2**((midi-69)/12),name:['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'][midi%12]+(Math.floor(midi/12)-1)};}
 const PACKAGES={'com.goldtouch.ynet':'ynet','com.channel2.mobile.ui':'n12','com.haaretz':'haaretz','com.walla':'walla','com.globalbit.maariv.app':'maariv','com.gaiamobile.channel20':'channel14','com.applicaster.iReshet':'channel13','com.applicaster.il.ch1':'kan'};

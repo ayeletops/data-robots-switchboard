@@ -13,5 +13,6 @@ These images and animation were provided by the creator for private design discu
 - `pixel-mosaic-warm-palette-reference.jpg`: warm, high-contrast pixel palette.
 - `pixel-art-panels-reference.jpg`: grouped square-art panels and color blocking.
 - `pixel-tile-wrap-reference-01.jpg` through `pixel-tile-wrap-reference-05.jpg`: user-provided examples of central squares surrounded by touching mosaic tiles, including varied rectangular tile sizes.
+- `typewriter-fair-flyer-reference.jpg`: warm paper, typewriter text and ASCII-like framed dividers for the Complete board legend and The listening record pages.
 
 Older synth-specific references remain omitted; these new references inform the pixel geometry and motion only.

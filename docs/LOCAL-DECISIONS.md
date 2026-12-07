@@ -46,6 +46,10 @@ Current sound direction supersedes the shared-4/4 experiment: each item repeats 
 
 Current light/sound contract: dim category color means an unresolved offer is waiting. A bright main flash follows that item's scheduled main hit; a bright related-topic pixel follows that topic's scheduled accent. The small arrival LED marks any actual scheduled hit from that item. Flashes are driven by scheduled Web Audio voice starts and audio-output timestamps, not an independent flashing animation. Stop, mute, hold and expiry clear their scheduled flashes. While held, the listening tile remains steadily visible. Pixel 15 and the top source-status dots are metadata/status markers, not separate voices. Coincident related accents may share one recorded hit.
 
+## User decision — document page visual direction
+
+The user selected the typewriter-fair-flyer reference for **Complete board legend** and **The listening record**: warm paper, black monospaced lettering and ASCII-like framed/dashed dividers. Keep the live switchboard visually distinct, and preserve the actual category colors in the legend. The local reference copy is `references/visual/typewriter-fair-flyer-reference.jpg`.
+
 Narration bug report and fix: the user reported that the designer heard instruments but no speech after the update, and requested a fix. Preserve the designer’s font-only commit. Confirmed regressions: new Demo text needs synthesis while readiness still skipped Demo; the setup speech test used an old bundled WAV; the legacy launcher checked/proxied port 5173 after the app moved to 8810. Fix the actual narration test, delayed-voice/fallback behavior, truthful readiness and retries, and correct launcher wiring. Do not silently replace new headlines with unrelated recorded speech or pretend a missing voice is available.
 
 User wording update: do not include “תרחיש דמיוני להדגמה” in generated headlines or narration. Keep generated/fictional status in Log and export metadata only. Existing unresolved generated copy is cleaned on restore without replaying earlier headlines; finished history remains unchanged.
