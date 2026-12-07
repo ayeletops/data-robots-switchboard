@@ -1,4 +1,4 @@
-/** One master stop owns alerts, auditions and speech, including pending audio unlocks. */
+/** Own alert enablement and cancel stale audio across stream changes and page teardown. */
 export function createAudioControl({prepare,stopAlerts,stopNarration}){
   let enabled=false,generation=0;
   return {
@@ -10,6 +10,7 @@ export function createAudioControl({prepare,stopAlerts,stopNarration}){
       enabled=true;return true;
     },
     mute(){generation++;enabled=false;stopAlerts();},
+    resetStream(){generation++;stopAlerts();stopNarration();},
     stop(){this.mute();stopNarration();},
   };
 }
