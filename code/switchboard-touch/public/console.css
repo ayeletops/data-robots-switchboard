@@ -65,3 +65,12 @@
 .socket.playing .touch-target{filter:drop-shadow(0 0 1px #141414)}
 .socket.playing .touch-target:after{filter:drop-shadow(0 0 1px #141414)}
 .instrument{box-shadow:0 18px 50px #14141444}
+
+.instrument,.signal-rail,.outlet-zone,.bottom-ruler{border:0}
+.instrument{box-shadow:none}
+.signal-rail:after,.screw{display:none}
+.signal-rail i{border:0}
+.outlet-zone.highlight{outline:0}
+.bottom-ruler{background:none}
+.console-nav button{border:0}
+.socket-diagram{background:none}
