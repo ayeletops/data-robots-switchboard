@@ -86,14 +86,15 @@
 .instrument-rail{--ink:#fff;--line:#fff;justify-content:space-evenly;gap:0;color:#fff}
 .instrument-rail button:disabled{opacity:1}
 .instrument-rail button:focus-visible{outline-color:#fff}
-.backlog-counter{display:grid;place-items:center;flex:0 0 auto;width:48px;height:116px;border:1px solid #fff;background:transparent}
+.backlog-counter{display:grid;place-items:center;flex:0 0 auto;width:48px;height:116px;background:transparent}
 .backlog-bars{display:grid;grid-template-rows:repeat(12,minmax(0,1fr));justify-items:center;align-items:center;gap:6px;width:40px;height:100px}
 .backlog-bar{display:block;width:calc(100% - 4px);height:var(--bar-thickness);max-height:100%;background:#fff}
 .backlog-bar.filled{width:100%}
 .rail-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
-.reset-button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid #fff;border-radius:0;background:none;color:var(--ink)}
+.reset-button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:0;background:none;color:var(--ink)}
 .reset-button svg{width:44px;height:44px}
 .reset-button:hover{background:#ffffff1a}
 @media(max-width:800px){.backlog-counter{flex:0 0 auto;height:116px}.backlog-bars{height:100px}}
+.stop-button,#input-indicator{display:none}
 .console-nav button{border:0}
 .socket-diagram{background:none}
