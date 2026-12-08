@@ -1,0 +1,3 @@
+Bundled synthetic Hebrew rehearsal headlines. Generated locally with the installed macOS Carmit test voice, 7 December 2026. These headlines are invented fixtures, not publisher notifications. Carmit is a temporary audition voice, not the selected final narrator. No provider account is needed to play these files. Source fixture texts: ../console.js (DEMOS). Recreate with macOS say and afconvert as documented in docs/PDR.md.
+
+The instruments/ subfolder contains processed CC0 acoustic recordings from VCSL, separate from the synthetic spoken fixtures above. Provenance, source URLs, licence and source/output hashes: references/instruments/ at the repository root.

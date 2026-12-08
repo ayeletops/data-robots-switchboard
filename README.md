@@ -63,3 +63,11 @@ This repository contains the shared implementation on `feature/operator-console`
 User wording update: do not include “תרחיש דמיוני להדגמה” in generated headlines or narration. Keep generated/fictional status in Log and export metadata only. Existing unresolved generated copy is cleaned on restore without replaying earlier headlines; finished history remains unchanged.
 
 Test headline narration now reads an actual current headline rather than a canned greeting. The canned spoken greeting has been removed. The old generated announcement is also removed at the final synthesis boundary, covering queued generated text as well as new arrivals. Generated/fictional disclosure remains in Log and export metadata only. Both local previews receive this fix.
+
+## Shared website
+
+GitHub Pages entry point: `docs/index.html`; its complete board assets are in `docs/site/`. Rebuild with `npm run build:pages` after updating the app. The publication source is `feature/operator-console`, folder `/docs`.
+
+Public headline APIs run at https://switchboard-web-eight.vercel.app/; their complete source and deployment instructions are in `code/web-hosting/README.md`. Pages supplies the board files; the hosted service supplies public headlines. Hosted speech uses an available Hebrew browser voice or a configured cloud narrator. Android phone pushes still require the collector connection.
+
+GitHub Pages updates when its publishing branch is pushed with rebuilt assets. The separate API service needs its own Vercel deployment after server changes. Personal browser logs, device archives, account keys and installed runtimes are excluded from Git.

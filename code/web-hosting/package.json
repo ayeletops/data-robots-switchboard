@@ -1,0 +1,7 @@
+{
+  "name":"data-robots-news-service",
+  "private":true,
+  "type":"module",
+  "engines":{"node":"24.x"},
+  "scripts":{"build":"node scripts/build.mjs","test":"node --test tests/*.test.mjs"}
+}

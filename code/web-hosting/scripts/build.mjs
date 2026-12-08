@@ -1,0 +1,11 @@
+import {mkdir,copyFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const source=path.resolve(root,'../switchboard-touch');
+await import(path.join(source,'scripts/build-prototype.mjs'));
+await mkdir(path.join(root,'server'),{recursive:true});
+await mkdir(path.join(root,'public'),{recursive:true});
+await copyFile(path.join(source,'dist/server/index.js'),path.join(root,'server/index.js'));
+await copyFile(path.join(source,'public/favicon.svg'),path.join(root,'public/favicon.svg'));
+console.log('Built the web service from the shared project source.');
