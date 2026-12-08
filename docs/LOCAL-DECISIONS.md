@@ -79,3 +79,21 @@ User request — 8 December 2026: add a counter at the bottom right of the board
 User decision — 8 December 2026: counter words and the bottom-left readout use a Cambria-like serif that every device can show. Assistant proposal accepted by the user: Caladea (SIL OFL 1.1, metric-compatible with Cambria), bundled at public/fonts/ (and docs/site/fonts/) with its licence as Caladea-OFL.txt, downloaded from the google/fonts repository. Counter numbers stay Helvetica. Bottom texts are 11px with 0.05em letter-spacing; all bottom text is white; numbers centred over their labels. `.ttf` was added to the MIME tables in dev.mjs and build-prototype.mjs so local and hosted builds serve the font.
 
 User trial — 8 December 2026: the counter numbers and words and the bottom-left readout now try Avenir (installed on Apple devices only; other systems fall back to Helvetica/Arial). Avenir is commercial and is not bundled. The Caladea files remain for switching back; Nunito Sans is the assistant-proposed free bundled alternative if Avenir is kept. User asked to push this state to Git.
+
+User revision — 8 December 2026: Set Conditions follows the board's visual language: Avenir, white on black, clear type hierarchy, open spacing, no rectangular frames, and essential copy only. Avenir remains a system font with Helvetica/Arial fallback; it is not bundled. All existing settings and source route information remain available.
+
+User revision — 8 December 2026: slow socket blinking only; leave notification sound rhythms unchanged. Visual pulses sample actual scheduled sound starts with at least 1.2 seconds between flashes per item, lasting 220 ms. Not every sound now has a corresponding flash. Items keep independent timing; hold, mute, expiry and stream changes clear the visual throttle alongside queued flashes.
+
+User typography revision — 8 December 2026: use tracking 50 (0.05em) across all interface text, including Set Conditions, board readouts and counters. This supersedes earlier title-specific negative tracking and wider uppercase tracking.
+
+User revision — 8 December 2026: remove dropdown underlines and rectangular pressed/open frames. Set Conditions now uses borderless, touch and keyboard operable listbox menus backed by the existing form selects; disabled options are gray. Unavailable source routes and sources reporting a failed check are gray; failed feeds are disabled and unchecked in the form until a successful check; background polling still retries the current input configuration. Remove the notification-sound setting; the main speaker button controls mute, and instrument alerts remain the active sound type. Apply is a white 88 × 88 px square with black text.
+
+User revision — 8 December 2026: remove Console Notice, including its popup and floating alert button. Setup retains its inline connection errors and validation; nonvisual status announcements remain for assistive technology.
+
+User clarification — 8 December 2026: unavailable sources cannot be marked. Disable and uncheck them, including feeds that failed the latest connection check. A later successful check enables selection again; Select All skips unavailable sources.
+
+User copy revision — 8 December 2026: remove the “Changes start a new stream, except the answer window.” sentence from Set Conditions.
+
+User revision — 8 December 2026: replace Close in Set Conditions with an X (accessible label: Close settings). Restore Apply to white text on black, without the white square, at the bottom of the form.
+
+Source-selection correction — 8 December 2026: the previous UI only disabled sources that already had a failed report; unchecked sources had never been checked. Set Conditions now checks all 26 routes when opened. Pending, failed, empty and unconfigured routes are gray, unchecked and disabled. Successful non-empty routes become selectable; Select All skips unavailable inputs. The current board keeps its input configuration until Apply. Connection checks do not inject their headlines into the board.

@@ -320,3 +320,7 @@
 @font-face{font-family:Caladea;src:url('fonts/Caladea-Bold.ttf') format('truetype');font-weight:700;font-style:normal;font-display:swap}
 /* Trial: bottom texts and counter numbers in Avenir (Apple devices); others fall back to Helvetica/Arial. Caladea faces above are kept for switching back. */
 .listener-counts dt,.listener-counts dd,.listen-readout,.listen-readout *{font-family:Avenir,'Avenir Next',Helvetica,Arial,sans-serif!important}
+
+/* Shared tracking: design-tool value 50 = 50/1000 em. */
+:root{--interface-tracking:.05em}
+*{letter-spacing:var(--interface-tracking)!important}
