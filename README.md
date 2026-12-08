@@ -1,60 +1,65 @@
 # DATA ROBOTS — News Switchboard
 
-A touchscreen prototype for a physical news switchboard. Put on headphones, watch incoming lamps, and choose which news to hear by dragging the orange cord to a lit socket or tapping the socket. One cord follows the active socket. More news arrives while you listen.
+A dense touchscreen news instrument. **Press and continuously hold a calling tile to listen.** Completion while held counts as Heard; releasing early records Interrupted. Each of 26 media outlets has a fixed zone with two slots (52 total), or three in Setup (78 total).
 
-**Designer: start with [the handoff](docs/DESIGNER-HANDOFF.md).** The narrator and physical fabrication are still in development.
+The [complete technical legend](outputs/manual/complete-legend.html) explains every source position, category color, fifteen topic pixels, sound assignment, rhythm accent, signal and control. It is also available in the application's Manual tab. Start with the [designer handoff](docs/DESIGNER-HANDOFF.md) and [PDR: tools and analysis layers](docs/PDR.md).
 
-![Current prototype](outputs/switchboard-demo/headphone-cord-preview.jpg)
+For a designer-friendly launch with no terminal commands, use [START-HERE.md](START-HERE.md): open the project in desktop VS Code and press F5. The launch configuration uses VS Code’s included Node runtime.
 
-## Run the demo
+## Run locally
 
-Requires **Node.js 24+**, **Python 3.9+**, and a browser. No application npm/pip packages are required. On a Mac with the installed Hebrew Carmit voice:
+Requires **Node.js 24+**, **Python 3.9+** and a browser. No npm/pip application packages need installing.
 
 ```sh
-npm run demo
+npm run dev
 ```
 
-Open **http://127.0.0.1:8766/**. Keep the launcher running. For the Mac shortcut, run `chmod +x "Start Switchboard.command"` once after cloning, then double-click **Start Switchboard.command**. Setup → Test Hebrew voice → Begin listening. Rehearsal uses invented examples; Live RSS uses published headlines.
+Open **http://localhost:8810/**. Use `npm run dev -- --port 8814` to choose another port. Enable the speaker to hear notification instruments. Setup → Answer window offers **10 seconds, 30 seconds, 1 minute and 2 minutes**; the default is one minute. The choice survives refresh. Changing only the window preserves the board/listener and recalculates pending deadlines from the original offer time.
 
-On another OS, `npm run dev` serves the UI at http://127.0.0.1:5173; narration needs a Hebrew browser voice or a configured ElevenLabs account. Sound-code previews work without a narrator key. The Mac-specific Carmit service requires macOS.
+```sh
+npm run build
+npm test
+npm run test:recorder
+npm run manual:export
+```
 
-For the Android touch TV, use the Mac's LAN address on port8766, pair at `/pair`, and keep the Mac awake. Obtain the private pairing code from `/api/local-pairing` in the paired loopback Mac browser. Do not share that code or expose the bridge publicly.
+## Narration setup for designers
+
+In VS Code, open this repository and run **`npm run dev` in its terminal**, then use **http://localhost:8810/**. VS Code Live Server and double-clicking the HTML serve only files; they do not start the Mac speech backend.
+
+**Setup → Test narration** now synthesizes and plays new text through the selected narrator. A completed test confirms that route, rather than merely playing an old bundled WAV. Automatic mode tries available local/cloud routes and can fall back to a Hebrew browser voice. Delayed browser voices are awaited; temporarily unready new items stay in preparation and retry.
+
+For a hosted URL, the user's browser must provide a Hebrew voice or the host must configure a speech provider. A website cannot use the developer's private Mac speech server automatically. When no route is available, Demo and Live report narration unavailable rather than claiming readiness. The instrument samples alone do not prove that speech works. Press and **keep holding** a lit cube to hear its headline.
 
 ## Current behavior
 
-- Twenty compact sockets (4×5), one narration at a time, single headphone cord.
-- Binary on/off lamps; outlet blink patterns and distinct radar-sound registers; category beep rhythms. No importance ranking.
-- Total received / Heard / Missed, plus a separate FIFO waiting meter. Heard means playback finished. Missed includes expired and interrupted items; logs retain the distinction.
-- Offered items expire after a configurable answer window (default25s; the author's test browser uses90s). Queued items have no timer; playing items cannot expire mid-sentence.
-- Reset clears the board and preserves browser session logs, exportable as JSON/CSV.
-- Input modes: labelled rehearsal, live RSS, recorded replay and Android-captured notifications.
+- **Position** identifies source. The next free slot in that outlet's fixed zone receives its oldest audio-ready item. Another outlet cannot borrow it. No position indicates urgency or priority.
+- **Main tile color** follows the publisher category; **small pixels** show related-topic analysis. Generated demo scenarios always have an explicit main topic and matching color. Paced real headlines in Demo may use a labelled inferred color while preserving unknown publisher framing. Strict Live keeps missing framing neutral.
+- **Instrument** identifies the outlet. Each trial palette has 26 different recorded instruments, mostly drums/percussion. Same-source items vary pitch. Every item has its own fixed interval and staggered phase, creating an overlapping raindrop-like texture. Related topics add extra hits within that item's cycle. There is no shared downbeat.
+- **Bright flashes** follow the actual scheduled audio. Dim color means waiting. The main tile flashes its main beats; related pixels flash their own accents. Source-status dots and the unknown-publisher pixel are status markers, not extra voices.
+- Waiting items stay off-board until their own source has a free socket. The Log retains exact waiting counts; the board has no queue meter. New items never evict an offered item.
+- **New listener** keeps every tile, queue item, deadline and sound pattern. The Log lists every saved listener across all streams, including empty records, plus combined totals. Received/inherited/handed-over/heard outcomes stay distinct.
+- **LIVE / DEMO** shows and switches input while preserving the current speaker setting. There is no Stop button or queue meter. Use the speaker to mute reminders; release a held tile to end narration. Waiting records remain in the Log.
 
-## Sources and voice
+Demo alternates real publisher headlines and fresh generated fictional scenarios, with generation continuing during feed gaps. Used headline history, generator position and mixing phase persist across listener changes and refreshes. Real titles retain source/link/publication time and paced-demo provenance; generated status is shown in the Log and exports and is not attributed as publisher reporting. Strict Live never adds fillers.
 
-Selected outlets: **ynet, N12, Haaretz, Walla, Maariv, Channel14, Channel13**. Five RSS connections are verified: ynet/N12/Walla/Maariv/Channel14. Haaretz is blocked; Channel13 RSS remains unconnected. RSS polling is near-live and is not complete phone-push coverage. [Latest check](docs/FEED-CHECK.md).
+Instrument recordings are bundled under CC0 with [source provenance and checksums](references/instruments/manifest.json). The [raindrop audio example](outputs/switchboard-demo/raindrop-rhythms.wav) uses the same rhythm map and bundled samples. Current narration reads the actual item text; the local Mac preview supports installed Carmit through say/afconvert, while device/configured cloud and paired-collector routes remain separate.
 
-**Carmit is a temporary test narrator; its Hebrew pronunciation has been rejected as final quality.** The ElevenLabs account narrator picker is built but no account/key is supplied. To connect your own account, copy `code/switchboard-touch/.env.example` to `.env.local` in that same app folder, enter values locally, and restart the UI server. Never commit keys. The creator chooses the final voice after auditioning Hebrew.
-
-[Listen to radar alerts](outputs/switchboard-demo/radar-alerts-preview.wav): seven outlet registers with two-short rhythm, followed by four category patterns at the Walla register. The preview uses the same medium level as the prototype.
-
-## Project map
+## Files and collaboration
 
 | Path | Purpose |
 | --- | --- |
-| `docs/DESIGNER-HANDOFF.md` | Current design direction, decisions, files to edit |
-| `docs/PROJECT-PLAN.md` | Current build plan and deferred decisions |
-| `code/switchboard-touch/` | UI, state engine, RSS/TTS APIs, tests |
-| `code/notification-capture/` | Android listener source and Mac bridge |
-| `code/switchboard/controller-patch/` | Six-jack hardware starter; not final12-socket firmware |
-| `references/visual/` | User-provided discussion references, not shipped interface assets |
-| `outputs/switchboard-demo/` | Current screenshot and generated alert sample |
+| `code/switchboard-touch/public/codebook.js` | Source positions, category colors and pixel geometry |
+| `code/switchboard-touch/public/source-sounds.js` | Instrument mapping and trial palettes |
+| `code/switchboard-touch/public/item-signal.js` | Independent item rhythm and topic accents |
+| `code/switchboard-touch/public/signal-visuals.js` | Audio-timed bright flashes |
+| `code/switchboard-touch/public/operator-state.js` | Listener attribution, queue reporting and exports |
+| `code/switchboard-touch/public/demo-stream.js` | Non-repeating mixed demo |
+| `code/switchboard-touch/lib/` | Feed adapters, classification and queue engine |
+| `docs/DESIGNER-SYNC-WORKFLOW.md` | Shared Git workflow and separate experimental copy |
 
-```sh
-npm test
-npm run build
-npm run test:recorder
-```
+This repository contains the shared implementation on `feature/operator-console`. Runtime caches, browser records, credentials and installed tools are excluded. Browser logs belong to the browser and origin; export JSON/CSV before transferring computers. Live publishers need internet; real phone pushes need installed apps and a paired collector. Physical touchscreen behavior and the final exhibition narrator still need field testing. Historical layouts/snapshots are reference material and may describe superseded interactions.
 
-The touchscreen engine/sound/API suite has62 passing checks. Android publisher capture, actual TV input/audio and the final physical board still need field testing. The hardware starter is not an implemented audio-switching circuit.
+User wording update: do not include “תרחיש דמיוני להדגמה” in generated headlines or narration. Keep generated/fictional status in Log and export metadata only. Existing unresolved generated copy is cleaned on restore without replaying earlier headlines; finished history remains unchanged.
 
-This repository is a clean designer-sharing snapshot. It excludes local archives, recordings, runtime audio caches, account credentials, debug signing keys, installed SDKs and the private hosting repository's Git history/configuration. The hosted preview is owner-private and does not automatically grant a designer access. No third-party reference-image reuse licence is granted here.
+Test headline narration now reads an actual current headline rather than a canned greeting. The canned spoken greeting has been removed. The old generated announcement is also removed at the final synthesis boundary, covering queued generated text as well as new arrivals. Generated/fictional disclosure remains in Log and export metadata only. Both local previews receive this fix.

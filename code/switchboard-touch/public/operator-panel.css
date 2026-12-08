@@ -90,3 +90,5 @@ body{background:#121714;background-image:radial-gradient(ellipse at 50% 12%,#343
 @media(prefers-reduced-motion:reduce){.headphone-panel .patch-cord{animation:none}}
 .headphone-panel .patch-cable{overflow:hidden}
 .meters label,.backlog-heading>span,.queue-scale span,.legend>.engraved,.source-legend>span:first-child{display:inline-block;padding:2px 6px;border:1px solid #050505;border-radius:1px;background:linear-gradient(#252525,#080808);color:#fff;font-weight:700;text-shadow:none;box-shadow:inset 0 1px 0 #ffffff22,0 1px 2px #0005}
+
+*{font-family:Helvetica,Arial,sans-serif!important}

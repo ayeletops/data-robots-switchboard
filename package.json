@@ -12,6 +12,8 @@
     "build": "npm --prefix code/switchboard-touch run build",
     "test": "npm --prefix code/switchboard-touch test",
     "test:recorder": "python3 code/switchboard-touch/tests/test_recorder.py",
-    "preview:sounds": "node code/switchboard-touch/scripts/export-alert-preview.mjs"
+    "preview:sounds": "node code/switchboard-touch/scripts/export-alert-preview.mjs",
+    "manual:export": "node code/switchboard-touch/scripts/export-manual.mjs",
+    "test:hosted": "node code/switchboard-touch/scripts/check-worker.mjs"
   }
 }

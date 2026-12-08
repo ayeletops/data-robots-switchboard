@@ -1,4 +1,4 @@
-export const NARRATOR_AUDITION_TEXT='שלום. זו בדיקת קריינות למרכזיית החדשות. יעל ויונתן נפגשו בתל אביב. צה״ל, בג״ץ ובנק ישראל. בשעה שמונה ושלושים, חמישה עשר אחוזים, ואלפיים עשרים ושש.';
+export const NARRATOR_AUDITION_TEXT='יעל ויונתן נפגשו בתל אביב. צה״ל, בג״ץ ובנק ישראל. בשעה שמונה ושלושים, חמישה עשר אחוזים, ואלפיים עשרים ושש.';
 
 const selectionKey=selection=>selection?.engine==='cloud'&&selection.voiceId?`cloud:${selection.voiceId}`:'';
 const isHebrew=value=>/^(he|heb)(?:[-_]|$)|hebrew|עברית/i.test(String(value||''));

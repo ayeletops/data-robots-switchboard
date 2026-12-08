@@ -35,21 +35,21 @@ test('classification is transparent and publisher source categories can override
 test('plain text never returns script or styling markup',()=>{assert.equal(plainText('&lt;script&gt;alert(1)&lt;/script&gt;<style>bad</style><p>שלום</p>'),'שלום');});
 test('missing article links do not collapse unrelated undated entries to the feed URL',()=>{const rows=parseFeed('<rss><channel><item><title>first</title></item><item><title>second</title></item></channel></rss>',source);assert.equal(rows.length,2);assert.equal(rows[0].url,null);});
 test('nested Atom XHTML preserves text order',()=>{const rows=parseFeed('<feed><entry><id>a</id><title>one <b>two</b> three</title></entry></feed>',source);assert.equal(rows[0].title,'one two three');});
-test('registry is exactly the seven requested outlets, with unsupported RSS explicitly disconnected',()=>{
-  assert.deepEqual(OUTLETS.map(s=>s.id),['ynet','n12','haaretz','walla','maariv','channel14','channel13']);
+test('registry contains the 26 requested brands, with unsupported RSS explicitly disconnected',()=>{
+  assert.equal(OUTLETS.length,26);assert.equal(new Set(OUTLETS.map(s=>s.id)).size,26);
   assert.deepEqual(CLIENT_OUTLETS,OUTLETS);
-  assert.deepEqual(FEEDS.map(s=>s.id),['ynet','n12','walla','maariv','channel14']);
+  assert.equal(FEEDS.length,26);assert.equal(FEEDS.find(s=>s.id==='n12').format,'publisher-page');assert.ok(FEEDS.some(s=>s.id==='mako'));
   assert.ok(FEEDS.every(s=>s.url.startsWith('https://')));
   assert.equal(OUTLETS.find(s=>s.id==='haaretz').rssStatus,'blocked');assert.equal(OUTLETS.find(s=>s.id==='channel13').rssStatus,'unverified');
   assert.ok(OUTLETS.every(s=>s.pushStatus==='collector-test-required'));assert.equal(OUTLETS.some(s=>/hayadan|rehearsal|simulated/.test(s.id)),false);
 });
-test('unsupported requested RSS outlets return clear per-source errors without fabricated items or requests',async()=>{
-  const original=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw new Error('unsupported feed should not fetch');};
-  try{const data=await getFeeds(['haaretz','channel13']);assert.equal(calls,0);assert.equal(data.items.length,0);assert.equal(data.sources.length,2);assert.ok(data.sources.every(s=>!s.ok&&!s.rssAvailable&&s.error.includes('RSS not connected')));}finally{globalThis.fetch=original;}
+test('unavailable indexed inputs return clear per-source errors without fabricated items',async()=>{
+  const original=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;return new Response('',{status:403});};
+  try{const data=await getFeeds(['haaretz','themarker']);assert.equal(calls,2);assert.equal(data.items.length,0);assert.equal(data.sources.length,2);assert.ok(data.sources.every(s=>!s.ok&&!s.rssAvailable&&s.error.includes('HTTP 403')));}finally{globalThis.fetch=original;}
 });
 test('one unavailable outlet does not prevent verified outlets delivering real parsed entries',async()=>{
-  const original=globalThis.fetch;let calls=0;globalThis.fetch=async url=>{calls++;assert.match(String(url),/ynet\.co\.il/);return new Response('<rss><channel><item><guid>live-test</guid><title>דיווח מהמקור</title></item></channel></rss>');};
-  try{const data=await getFeeds(['ynet','haaretz']);assert.equal(calls,1);assert.equal(data.items.length,1);assert.equal(data.items[0].source,'ynet');assert.equal(data.items[0].inputKind,'rss');assert.equal(data.sources.find(s=>s.id==='ynet').ok,true);assert.equal(data.sources.find(s=>s.id==='haaretz').ok,false);}finally{globalThis.fetch=original;}
+  const original=globalThis.fetch;let calls=0;globalThis.fetch=async url=>{calls++;if(String(url).includes('news.google.com'))return new Response('',{status:403});assert.match(String(url),/ynet\.co\.il/);return new Response('<rss><channel><item><guid>live-test</guid><title>דיווח מהמקור</title></item></channel></rss>');};
+  try{const data=await getFeeds(['ynet','haaretz']);assert.equal(calls,2);assert.equal(data.items.length,1);assert.equal(data.items[0].source,'ynet');assert.equal(data.items[0].inputKind,'rss');assert.equal(data.sources.find(s=>s.id==='ynet').ok,true);assert.equal(data.sources.find(s=>s.id==='haaretz').ok,false);}finally{globalThis.fetch=original;}
 });
 
 const voiceRequest = (text, headers={}) => new Request('https://switchboard.test/api/voice',{method:'POST',headers:{'content-type':'application/json',...headers},body:JSON.stringify({text})});

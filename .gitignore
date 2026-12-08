@@ -24,3 +24,9 @@
 /outputs/switchboard-demo/*
 !/outputs/switchboard-demo/headphone-cord-preview.jpg
 !/outputs/switchboard-demo/radar-alerts-preview.wav
+
+# Share the generated portable legend and current acoustic rhythm example.
+!/outputs/manual/
+/outputs/manual/*
+!/outputs/manual/complete-legend.html
+!/outputs/switchboard-demo/raindrop-rhythms.wav

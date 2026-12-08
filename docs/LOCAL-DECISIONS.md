@@ -1,0 +1,59 @@
+# Local decisions and proposals
+
+## Confirmed user decisions
+
+- Earlier fixes were developed in a separately named local folder. On 7 December 2026 the user explicitly requested integration and a verified push to the shared branch; that instruction supersedes the earlier local-only restriction for this update.
+- Dense, text-free board; fixed outlet positions, publisher main category and analyzed related topics; technical Manual and readable Log for presentations.
+- Touchscreen only, continuously press to listen; actual instrument recordings and item-specific recurring sound until heard or disappearance.
+- New listener preserves every tile and queued item. Personal logs plus a combined total.
+- Instrument identity follows the media outlet, mostly drums/percussion; different item pitches.
+- Shared backlog includes a source whose own slots are full even when other sources are empty.
+- Full manual legend. Add Q beneath the backlog counter to mean Queue.
+- Queue strips are binary lamps, filling bottom-up one per item. Move Stop into the top bar, remove the top-left logo, add a LIVE / DEMO indicator/button and show real legend colors.
+- User observed repeated instruments; remove shared instruments between outlets within each selected palette.
+
+## Current implementation choices, open to revision
+
+- Two slots per outlet by default; three available. Fixed first-empty slot order, oldest audio-ready item within source. This is not editorial priority.
+- Selectable 10 / 30 / 60 / 120-second offer window, starting after audio preparation. Backlog is untimed. Only preparation beyond available source capacity counts toward it; preparation for a free socket does not. Twelve bars saturate at 12+.
+- Three trial palettes, each 26 unique identities. Palettes may share recordings across alternatives; Wood/Metal are timbral emphases with other percussion filling the set.
+- Eight relative drum offsets and pentatonic tuned notes; independent per-item beats with topic-specific extra hits.
+- Brief flash acknowledges listener handover; refresh preserves listener identity.
+- Ten user topics plus four explicitly proposed additions and Unknown fallback.
+
+## Parked / unimplemented
+
+Final exhibition instrumentation, physical display testing, final narrator, any replacement of keyword tagging by a model, and accelerated replay for denser live presentation. Do not silently treat these as decided features.
+
+Latest user revision: expiration is selectable (10 seconds, 30 seconds, 1 minute or 2 minutes) from offer; remove the top-left logo. Q stays steady and counts source-capacity overflow, including blocked preparation. Preparing for a free socket does not momentarily light Q.
+
+## User revision — listener history and endless mixed demo
+
+- Show all past listeners, including every saved input stream, from one directory.
+- Demo should not repeat notifications: use real feed material and generate fillers to keep it running.
+- Spell the counter label QUEUE, replacing Q.
+
+Implementation: real and generated headlines alternate, with fresh fictional fillers in a regular alternating mix. Deduplicate normalized titles and persist history/pending pool/generator serial across refresh and listener changes. Fictional status is present in the Log and exports only; source positions are rehearsal assignments. Local Hebrew composition rules provide fresh text without a paid model. This is the chosen implementation of the requested generation layer, not a claim that AI analysis or external LLM integration was requested.
+
+Demo color correction: real feed headlines often omit publisher categories. `public/tile-color.js` keeps publisher fields unchanged but uses an inferred topic color for paced Demo items when possible. The unknown-publisher pixel remains on; Log and CSV identify `demo-inferred-topic`. Known publisher categories always win. Strict Live stays neutral when publisher framing is missing; items with no recognizable topic remain neutral in Demo as well. The category palette itself is unchanged. This is an explicit Demo presentation fallback introduced for the reported beige-button regression.
+
+Steady rhythm / timing update: each item keeps its instrument and pitch; each item runs at its own fixed tempo and phase, with related topics adding distinct quieter extra hits. Timers prepare beats 200 ms ahead and schedule their exact time on the Web Audio clock. Missed background beats are skipped without a catch-up burst. Holding an item, its expiry, speaker mute or Stop cancel its scheduled voices. Pending old burst signals migrate on load; completed archive records keep their original rhythm metadata. Source/listener changes do not scramble an existing item's rhythm.
+
+Setup → Answer window offers 10 seconds, 30 seconds, 1 minute and 2 minutes. The default remains 1 minute, and the selected value persists after refresh. Changing only this setting preserves the board, queue and listener, recalculates pending deadlines from the original offer time and records the change. Shortening may immediately expire an older pending offer; held narration remains protected. New items promoted from the queue receive the selected full window.
+
+Generated main-topic update: every generated scenario has an explicit `raw.demoMainTopic`, matching `primaryCategory` and a non-neutral codebook color. The topic is assigned by the generator, not attributed to a publisher. Missing topics in unresolved older generated items are repaired without changing their socket, deadline, rhythm or listener. Real publisher fields remain intact. Demo now alternates one real headline and one generated scenario while feed headlines are available; during quiet/offline periods it continues generating. The alternating phase persists across refreshes. This 1:1 mix is an implementation choice to prevent category-less real headlines from crowding generated colors out of the presentation.
+Current sound direction supersedes the shared-4/4 experiment: each item repeats at its own fixed 0.5–2.06-second base interval, with a stable staggered start offset. First 78 arrivals have distinct base intervals. The result is an overlapping, raindrop-like texture, not a common downbeat. Related-topic accents use subdivisions of each item's own cycle, retaining the topic-to-pattern mapping and the source instrument/item pitch.
+
+Current light/sound contract: dim category color means an unresolved offer is waiting. A bright main flash follows that item's scheduled main hit; a bright related-topic pixel follows that topic's scheduled accent. The small arrival LED marks any actual scheduled hit from that item. Flashes are driven by scheduled Web Audio voice starts and audio-output timestamps, not an independent flashing animation. Stop, mute, hold and expiry clear their scheduled flashes. While held, the listening tile remains steadily visible. Pixel 15 and the top source-status dots are metadata/status markers, not separate voices. Coincident related accents may share one recorded hit.
+
+Narration bug report and fix: the user reported that the designer heard instruments but no speech after the update, and requested a fix. Preserve the designer’s font-only commit. Confirmed regressions: new Demo text needs synthesis while readiness still skipped Demo; the setup speech test used an old bundled WAV; the legacy launcher checked/proxied port 5173 after the app moved to 8810. Fix the actual narration test, delayed-voice/fallback behavior, truthful readiness and retries, and correct launcher wiring. Do not silently replace new headlines with unrelated recorded speech or pretend a missing voice is available.
+
+User wording update: do not include “תרחיש דמיוני להדגמה” in generated headlines or narration. Keep generated/fictional status in Log and export metadata only. Existing unresolved generated copy is cleaned on restore without replaying earlier headlines; finished history remains unchanged.
+
+Test headline narration now reads an actual current headline rather than a canned greeting. The canned spoken greeting has been removed. The old generated announcement is also removed at the final synthesis boundary, covering queued generated text as well as new arrivals. Generated/fictional disclosure remains in Log and export metadata only. Both local previews receive this fix.
+
+Designer launch/hosting: the user requested both a shareable internet link and a no-command VS Code launch. `.vscode/launch.json` runs `scripts/start-vscode.cjs` using the desktop editor's included Node runtime via ELECTRON_RUN_AS_NODE; Node 24+ is checked, a free local port is selected, and the browser opens via serverReadyAction. No installed runtime is copied into project assets. The hosted Worker now collects all public assets recursively, including recently added narration/demo modules. `check-worker.mjs` follows the actual module graph, verifies all instrument WAVs and checks the hosted API. A hosted URL uses browser Hebrew speech or a configured cloud voice, not the developer’s private Mac narrator.
+
+Hosting verification: the current Sites account exposes only custom/workspace audiences and external_visitor_invites_enabled=false. The prepared hosted copy is NOT a working designer-share URL, and no invitation was sent. Do not claim publication or external access. The VS Code route remains independently available.
+
+User revision — 7 December 2026: switching LIVE/DEMO must not turn the speaker off. Remove Stop completely from the UI and remove the QUEUE meter. Implementation: resetStream cancels prior-stream audio and stale unlocks while retaining enabled/muted state. Remove control markup, handlers, styles and legend entries, plus the obsolete queue-meter demo. Internal source-capacity waiting and its Log records remain to avoid silently dropping notifications; the request was applied to the board display.
