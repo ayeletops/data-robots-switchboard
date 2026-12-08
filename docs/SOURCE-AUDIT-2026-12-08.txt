@@ -1,0 +1,64 @@
+NEWS SOURCE AUDIT — 8 December 2026
+
+Two checks: 2026-12-08T07:47:43.060Z and 2026-12-08T07:49:03.970Z (UTC).
+All 26 configured sources returned non-empty headline sets in both checks.
+Three newly observed article IDs between snapshots. This verifies retrieval, not receipt of every mobile push.
+
+DIRECT PUBLISHER ACCESS BLOCKED; INDEXED FALLBACK WORKING:
+- Kan News: direct HTTP 403 from the app environment; Google News indexed RSS currently returns headlines. Indexing can lag or omit phone alerts. This is not proof that a paid subscription fixes access.
+- Haaretz: direct HTTP 403 from the app environment; Google News indexed RSS currently returns headlines. Indexing can lag or omit phone alerts. This is not proof that a paid subscription fixes access.
+- TheMarker: direct HTTP 403 from the app environment; Google News indexed RSS currently returns headlines. Indexing can lag or omit phone alerts. This is not proof that a paid subscription fixes access.
+- Behadrei Haredim: direct HTTP 403 from the app environment; Google News indexed RSS currently returns headlines. Indexing can lag or omit phone alerts. This is not proof that a paid subscription fixes access.
+
+PUBLISHER-PAGE CONNECTIONS (NOT VERIFIED DIRECT RSS):
+- N12: 60 headlines; publisher timestamps parsed for 0/60 items.
+- Channel 13: 60 headlines; publisher timestamps parsed for 0/60 items.
+- Hamal: 29 headlines; publisher timestamps parsed for 26/29 items.
+- V1: 60 headlines; publisher timestamps parsed for 60/60 items.
+- Calcalist: 60 headlines; publisher timestamps parsed for 0/60 items.
+- Bizportal: 60 headlines; publisher timestamps parsed for 0/60 items.
+- ICE: 60 headlines; publisher timestamps parsed for 0/60 items.
+- 0404: 50 headlines; publisher timestamps parsed for 0/50 items.
+- Hidabroot: 60 headlines; publisher timestamps parsed for 0/60 items.
+- Sport 5: 60 headlines; publisher timestamps parsed for 0/60 items.
+
+DIRECT RSS WORKING:
+- ynet: 30 headlines.
+- Channel 14: 10 headlines.
+- i24NEWS: 49 headlines.
+- Walla: 13 headlines.
+- Israel Hayom: 100 headlines.
+- Maariv: 20 headlines.
+- mako: 20 headlines.
+- Globes: 15 headlines.
+- Arutz 7: 20 headlines.
+- Srugim: 50 headlines.
+- Kikar HaShabbat: 49 headlines.
+- ONE: 53 headlines.
+
+CONFIRMED RSS ENDPOINT PROBLEM:
+Calcalist’s official RSS directory still advertises two checked GeneralRSS URLs. Both returned HTTP 404; the current page-based fallback works.
+Official directory: https://z.calcalist.co.il/mvc/long/2018/OrganizationalStructure/rss/Index.html
+
+PROPOSED REPAIR PRIORITIES (not implemented):
+1. Obtain a permitted direct publisher feed/API for Kan, Haaretz, TheMarker and Behadrei Haredim, or use actual phone-notification capture. Keep the indexed fallback labelled accurately.
+2. Improve publication-time extraction for N12, Channel 13, Calcalist, Bizportal, ICE, 0404, Hidabroot and Sport 5. Never invent timestamps.
+3. Replace Calcalist’s broken advertised RSS endpoints if a current supported feed can be identified.
+4. Separate connection-success, headline freshness and actual mobile-push coverage in source status.
+
+MODE / PUSH LIMITS:
+The board observed during the Haaretz report was in DEMO. Demo selects and paces real headlines and adds generated stories; it is not a display of every incoming item.
+LIVE polls configured feeds every 30 seconds. Its initial snapshot is a baseline unless deliberately included; source capacity and narration preparation can also delay offers.
+Haaretz currently uses Google News indexing, not direct subscription to the Haaretz app’s push service. Exact missing-headline comparison awaits the user’s headline.
+
+TOUCH CODE REVIEW:
+console.js bindHoldToListen uses pointerdown, pointerup, pointercancel and lostpointercapture, with pointer capture and primary-pointer handling.
+Touch interaction is press AND HOLD to listen; release stops narration. console.css disables tile touch scrolling, selection and long-press callouts.
+This confirms touch support in code, not a physical test on the exhibition touchscreen TV. No application code changed during this audit.
+
+Evidence: work/source-audit-2026-12-08/ (saved response JSON and publisher page snapshots).
+
+USER CLARIFICATION / EXACT ALERT CHECK:
+User confirms the alert was missed in LIVE, not Demo.
+Alert: לאחר הודעת הרב הירש, הרב לנדו הורה ליו״ר יהדות התורה להתקדם במו״מ עם ישר
+Comparison: {"checkedAt": "2026-12-08T07:52:33.471Z", "modeReportedByUser": "LIVE", "transport": "indexed-rss", "itemsChecked": 100, "exactAlertMatches": 0, "headlinesMentioningLandau": [], "headlinesMentioningHirsch": ["הרב הירש הודיע שלא יתנגד להצטרפות יהדות התורה לממשלת איזנקוט"], "scope": "Absence checked in the configured current feed; not proof of absence from every Haaretz service."}

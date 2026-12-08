@@ -66,6 +66,8 @@ Test headline narration now reads an actual current headline rather than a canne
 
 ## Shared website
 
+Open and share the board: https://ayeletops.github.io/data-robots-switchboard/
+
 GitHub Pages entry point: `docs/index.html`; its complete board assets are in `docs/site/`. Rebuild with `npm run build:pages` after updating the app. The publication source is `feature/operator-console`, folder `/docs`.
 
 Public headline APIs run at https://switchboard-web-eight.vercel.app/; their complete source and deployment instructions are in `code/web-hosting/README.md`. Pages supplies the board files; the hosted service supplies public headlines. Hosted speech uses an available Hebrew browser voice or a configured cloud narrator. Android phone pushes still require the collector connection.
