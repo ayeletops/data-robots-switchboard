@@ -131,7 +131,7 @@ const voice = await import('../app/api/voice/route.ts');
 const health = await import('../app/api/health/route.ts');
 const voicesAPI = await import('../app/api/voices/route.ts');
 const routes = {'/api/voices':{GET:voicesAPI.GET}, '/api/feeds':{GET:feeds.GET}, '/api/voice':{POST:voice.POST}, '/api/health':{GET:health.GET}};
-const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.wav':'audio/wav','.mp3':'audio/mpeg'};
+const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.wav':'audio/wav','.mp3':'audio/mpeg','.ttf':'font/ttf'};
 
 function json(res,status,value) {
   const body = JSON.stringify(value);

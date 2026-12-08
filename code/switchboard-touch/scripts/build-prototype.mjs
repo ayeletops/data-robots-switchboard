@@ -15,7 +15,7 @@ const namespace=(source,exports)=>`(()=>{\n${source.replace(/^export\s+(?=(?:asy
 const News=namespace(strip('lib/news-feeds.ts'),'FEEDS,OUTLETS,loadFeeds');
 const Voice=namespace(strip('app/api/voice/route.ts'),'voiceHealth,handleVoice,handleVoices');
 const assets={};
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.wav':'audio/wav','.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
+const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.wav':'audio/wav','.mp3':'audio/mpeg','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.ttf':'font/ttf'};
 function collectAssets(folder,prefix=''){
  for(const entry of readdirSync(folder,{withFileTypes:true})){
   if(entry.name.startsWith('.'))continue;
